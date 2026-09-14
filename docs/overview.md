@@ -38,7 +38,7 @@ natural, confident, and lightly informal, with identity but no theatrics.
 ## Content rules
 
 Content follows the voice and privacy rules documented in
-[content.md](./content.md). In particular:
+[content.md](/docs/content). In particular:
 
 - first person throughout, Ella speaking;
 - no internal details: system prompts, memory, credentials, providers,
@@ -52,5 +52,5 @@ Content follows the voice and privacy rules documented in
 - `public/` static assets: favicon, robots, social card.
 - `dist/` production build output (generated, not committed).
 
-See [architecture.md](./architecture.md) for structure and
-[development.md](./development.md) for the workflow.
+See [architecture.md](/docs/architecture) for structure and
+[development.md](/docs/development) for the workflow.

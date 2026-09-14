@@ -12,7 +12,7 @@ design language, deployed on Vercel. There is no server runtime.
 - Astro 7 (static output)
 - TypeScript
 - pnpm (package manager, version pinned via `packageManager`)
-- YuTheme tokens and editorial conventions (see [design.md](./design.md))
+- YuTheme tokens and editorial conventions (see [design.md](/docs/design))
 - Lucide icons inlined as raw SVG at build time, no icon runtime
 - `@astrojs/sitemap` for sitemap generation
 - Fonts: Geist Variable and Geist Mono Variable via Fontsource

@@ -89,6 +89,25 @@ import Icon from './Icon.astro';
     });
   }
 
+  // Robust in-page anchor scrolling: close the menu first, then scroll. A
+  // plain hash navigation can be cancelled mid-scroll when the layout changes
+  // (the mobile sheet closing), so we drive it explicitly. Honors reduced
+  // motion and the html scroll-padding-top.
+  const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+    if (!link) return;
+    const id = link.getAttribute('href')?.slice(1);
+    if (!id) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    event.preventDefault();
+    if (menu && !menu.hidden) close();
+    target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    history.replaceState(null, '', `#${id}`);
+  });
+
   // Scrollspy: mark the section currently in view. The hero (id "top") has no
   // nav link, so it is excluded and no link is marked active until a linked
   // section is reached.

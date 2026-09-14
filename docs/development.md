@@ -39,7 +39,7 @@ Co-authored-by: Ella Mizuki
 ```
 
 This is required for the pipeline to run; see
-[deployment.md](./deployment.md).
+[deployment.md](/docs/deployment).
 
 ## Branch protection
 

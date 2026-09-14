@@ -88,6 +88,35 @@ import Icon from './Icon.astro';
       }
     });
   }
+
+  // Scrollspy: mark the section currently in view.
+  const sections = document.querySelectorAll<HTMLElement>('main section[id]');
+  const navLinks = document.querySelectorAll<HTMLAnchorElement>('a[data-nav-link], .nav-desktop a');
+
+  const setActive = (id: string) => {
+    navLinks.forEach((link) => {
+      const target = link.getAttribute('href')?.slice(1);
+      const active = target === id;
+      link.classList.toggle('is-active', active);
+      if (active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  };
+
+  if (sections.length) {
+    const update = () => {
+      const probe = window.scrollY + window.innerHeight * 0.4;
+      let current: string | null = null;
+      sections.forEach((section) => {
+        if (section.offsetTop <= probe) current = section.id;
+      });
+      setActive(current ?? sections[0].id);
+    };
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+  }
 </script>
 
 <style>
@@ -134,34 +163,63 @@ import Icon from './Icon.astro';
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .wordmark-mark::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        115deg,
-        transparent 30%,
-        rgba(214, 168, 79, 0.35) 50%,
-        transparent 70%
-      );
-      transform: translateX(-140%);
-      animation: mark-sweep 6s ease-in-out infinite;
-      pointer-events: none;
-    }
-  }
+      .wordmark-mark::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          115deg,
+          transparent 22%,
+          rgba(214, 168, 79, 0.45) 46%,
+          rgba(255, 253, 247, 0.55) 50%,
+          rgba(214, 168, 79, 0.45) 54%,
+          transparent 78%
+        );
+        transform: translateX(-160%) skewX(-14deg);
+        animation: mark-sweep 5.5s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+        pointer-events: none;
+        z-index: 1;
+      }
 
-  @keyframes mark-sweep {
-    0%,
-    70% {
-      transform: translateX(-140%);
+      .wordmark-mark::before {
+        content: '';
+        position: absolute;
+        inset: -40%;
+        background: radial-gradient(
+          circle at 50% 50%,
+          rgba(214, 168, 79, 0.28),
+          transparent 60%
+        );
+        opacity: 0;
+        animation: mark-glow 3.4s ease-in-out infinite;
+        pointer-events: none;
+      }
     }
-    100% {
-      transform: translateX(140%);
-    }
-  }
 
-  .nav-desktop {
-    display: none;
+    @keyframes mark-sweep {
+      0% {
+        transform: translateX(-160%) skewX(-14deg);
+      }
+      58% {
+        transform: translateX(-160%) skewX(-14deg);
+      }
+      86% {
+        transform: translateX(160%) skewX(-14deg);
+      }
+      100% {
+        transform: translateX(160%) skewX(-14deg);
+      }
+    }
+
+    @keyframes mark-glow {
+      0%,
+      100% {
+        opacity: 0;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
   }
 
   .nav-desktop ul {
@@ -186,6 +244,23 @@ import Icon from './Icon.astro';
   .nav-desktop a:hover {
     color: var(--text-strong);
     background: var(--yu-bg-surface-hover);
+  }
+
+  .nav-desktop a.is-active {
+    color: var(--action-primary);
+  }
+
+  .nav-desktop a.is-active::after {
+    content: '';
+    position: absolute;
+    inset: auto 0.75rem 10px;
+    height: 1px;
+    background: var(--action-primary);
+    opacity: 0.55;
+  }
+
+  .nav-desktop a {
+    position: relative;
   }
 
   .nav-toggle {
@@ -253,6 +328,10 @@ import Icon from './Icon.astro';
   .mobile-menu a:focus-visible {
     color: var(--text-strong);
     background: var(--yu-bg-surface-hover);
+  }
+
+  .mobile-menu a.is-active {
+    color: var(--action-primary);
   }
 
   @media (min-width: 900px) {

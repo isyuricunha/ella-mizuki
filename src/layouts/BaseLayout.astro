@@ -84,6 +84,42 @@ const jsonLd = {
       <slot />
     </main>
     <Footer />
+
+    <script>
+      // Progressive enhancement gate: reveal styles only apply when JS runs.
+      document.documentElement.classList.add('js');
+
+      // Scroll reveal: fade sections in as they enter the viewport.
+      const revealEls = document.querySelectorAll<HTMLElement>('[data-reveal]');
+
+      const show = (el: HTMLElement) => el.classList.add('is-visible');
+
+      if (
+        revealEls.length &&
+        'IntersectionObserver' in window &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                show(entry.target as HTMLElement);
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+        );
+        revealEls.forEach((el) => observer.observe(el));
+
+        // Safety net: never leave content hidden if the observer stalls.
+        window.setTimeout(() => {
+          document.querySelectorAll<HTMLElement>('[data-reveal]').forEach(show);
+        }, 3000);
+      } else {
+        revealEls.forEach(show);
+      }
+    </script>
   </body>
 </html>
 

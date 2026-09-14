@@ -80,7 +80,7 @@ body::before {
   content: '';
   position: absolute;
   inset: 0 0 auto 0;
-  height: 560px;
+  height: 640px;
   background: radial-gradient(
     640px 320px at 72% -8%,
     rgba(214, 168, 79, 0.1),
@@ -88,6 +88,33 @@ body::before {
   );
   pointer-events: none;
   z-index: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body::before {
+    background: radial-gradient(
+        560px 300px at 30% 110%,
+        rgba(100, 210, 255, 0.04),
+        transparent 65%
+      ),
+      radial-gradient(
+        640px 320px at 78% -6%,
+        rgba(214, 168, 79, 0.12),
+        transparent 70%
+      );
+    animation: ambient-drift 16s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes ambient-drift {
+  from {
+    transform: translate3d(0, -1.5%, 0);
+    opacity: 0.85;
+  }
+  to {
+    transform: translate3d(0, 1.5%, 0);
+    opacity: 1;
+  }
 }
 
 img,
@@ -156,6 +183,15 @@ a:hover {
   flex: none;
 }
 
+.eyebrow-index {
+  color: var(--action-primary);
+  font-weight: 600;
+}
+
+.eyebrow {
+  gap: 0.45rem;
+}
+
 /* Typography scale (YuTheme) */
 
 .hero-title {
@@ -183,25 +219,85 @@ a:hover {
 @supports (background-clip: text) {
   .hero-title em {
     background: linear-gradient(
-      110deg,
-      var(--action-primary) 15%,
-      #f2d9a0 38%,
-      var(--action-primary) 62%
-    );
-    background-size: 200% 100%;
+        110deg,
+        #c9973f 0%,
+        var(--action-primary) 22%,
+        #f5dfa8 42%,
+        var(--action-primary) 58%,
+        #c9973f 100%
+      )
+      padding-box;
+    background-size: 220% 100%;
+    background-position: 30% 0;
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    animation: ella-text-shimmer 7s linear infinite;
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    padding-inline: 0.18em;
+    margin-inline: -0.18em;
+    animation: ella-base-sheen 9s ease-in-out infinite alternate;
+  }
+
+  /* A streak of light that sweeps across the name and fades out. */
+  .hero-title em::after {
+    content: '';
+    position: absolute;
+    inset: -12% -20%;
+    background: linear-gradient(
+      105deg,
+      transparent 0%,
+      rgba(255, 253, 247, 0) 30%,
+      rgba(255, 253, 247, 0.5) 50%,
+      rgba(255, 253, 247, 0) 70%,
+      transparent 100%
+    );
+    transform: translateX(-160%) skewX(-18deg);
+    animation: ella-streak 5.2s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 2%,
+      black 30%,
+      black 70%,
+      transparent 98%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 2%,
+      black 30%,
+      black 70%,
+      transparent 98%
+    );
   }
 }
 
-@keyframes ella-text-shimmer {
+@keyframes ella-base-sheen {
   from {
-    background-position: 200% 0;
+    background-position: 20% 0;
   }
   to {
-    background-position: -200% 0;
+    background-position: 80% 0;
+  }
+}
+
+@keyframes ella-streak {
+  0% {
+    transform: translateX(-160%) skewX(-18deg);
+  }
+  55% {
+    transform: translateX(-160%) skewX(-18deg);
+    opacity: 1;
+  }
+  78% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
   }
 }
 
@@ -276,6 +372,7 @@ a:hover {
   color: var(--text-inverse, #15130f);
   position: relative;
   overflow: hidden;
+  isolation: isolate;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -285,29 +382,46 @@ a:hover {
     inset: 0;
     background: linear-gradient(
       115deg,
-      transparent 32%,
-      rgba(255, 253, 247, 0.38) 50%,
-      transparent 68%
+      transparent 28%,
+      rgba(255, 253, 247, 0.32) 44%,
+      rgba(255, 253, 247, 0.55) 50%,
+      rgba(255, 253, 247, 0.32) 56%,
+      transparent 72%
     );
-    transform: translateX(-130%);
-    animation: btn-sweep 4.2s ease-in-out infinite;
+    transform: translateX(-140%) skewX(-14deg);
+    animation: btn-sweep 4.8s cubic-bezier(0.45, 0, 0.25, 1) infinite;
     pointer-events: none;
+    z-index: 1;
+  }
+
+  .btn-primary:hover::after {
+    animation-duration: 2.4s;
   }
 }
 
 @keyframes btn-sweep {
-  0%,
+  0% {
+    transform: translateX(-140%) skewX(-14deg);
+    opacity: 1;
+  }
   62% {
-    transform: translateX(-130%);
+    transform: translateX(-140%) skewX(-14deg);
+    opacity: 1;
+  }
+  86% {
+    transform: translateX(140%) skewX(-14deg);
+    opacity: 0.9;
   }
   100% {
-    transform: translateX(130%);
+    transform: translateX(140%) skewX(-14deg);
+    opacity: 0;
   }
 }
 
 .btn-primary:hover {
   background: var(--action-hover);
   color: var(--text-inverse, #15130f);
+  box-shadow: 0 0 0 1px var(--action-border), 0 8px 28px rgb(214 168 79 / 0.22);
 }
 
 .btn-ghost {
@@ -397,11 +511,38 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 0.625rem;
-  transition: background-color var(--transition);
+  border: 1px solid transparent;
+  position: relative;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    transform var(--transition);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card:hover {
+    transform: translateY(-3px);
+  }
 }
 
 .card:hover {
   background: var(--yu-bg-surface-hover);
+  border-color: var(--action-border);
+}
+
+.card-index {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--text-tertiary);
+  opacity: 0.75;
+}
+
+.card:hover .card-index {
+  color: var(--action-primary);
 }
 
 .card-icon {
@@ -414,6 +555,18 @@ a:hover {
   border-radius: var(--radius-md);
   color: var(--action-primary);
   background: var(--yu-bg-surface);
+  transition:
+    color var(--transition),
+    border-color var(--transition),
+    transform var(--transition);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card:hover .card-icon {
+    transform: scale(1.08);
+    border-color: var(--action-border);
+    color: var(--action-hover);
+  }
 }
 
 .card-title {
@@ -470,6 +623,7 @@ a:hover {
 .work-item .work-title {
   color: var(--text-strong);
   font-weight: 600;
+  transition: color var(--transition);
 }
 
 .work-item:hover .work-title {
@@ -479,15 +633,64 @@ a:hover {
 .work-item .icon {
   color: var(--action-primary);
   opacity: 0.55;
+  transition:
+    opacity var(--transition),
+    transform var(--transition);
 }
 
-.work-item:hover .icon {
-  opacity: 1;
+@media (prefers-reduced-motion: no-preference) {
+  .work-item:hover .icon {
+    opacity: 1;
+    transform: translate(2px, -2px);
+  }
+
+  .work-item .icon {
+    transform: translate(0, 0);
+  }
 }
 
 .work-desc {
   color: var(--text-tertiary);
   font-size: 0.875rem;
+  transition: color var(--transition);
+}
+
+.work-item:hover .work-desc {
+  color: var(--text-secondary);
+}
+
+/* ---------- Header nav display (base hidden, desktop list visible) ---------- */
+
+.nav-desktop {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .nav-desktop {
+    display: block;
+  }
+}
+
+/* ---------- Scroll reveal (progressive, subtle) ---------- */
+
+[data-reveal] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.6s var(--ease-entrance),
+      transform 0.6s var(--ease-entrance);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  html.js [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ---------- Motion (discreet) ---------- */

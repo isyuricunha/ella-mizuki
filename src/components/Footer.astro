@@ -9,6 +9,11 @@ const year = new Date().getFullYear();
 
 <footer class="site-footer">
   <div class="container footer-inner">
+    <p class="footer-signature" aria-hidden="true">
+      <span class="footer-signature-gold">Ella</span>
+      <span class="footer-signature-plain">Mizuki</span>
+    </p>
+
     <div class="footer-grid">
       <div class="footer-brand">
         <p class="footer-name">Ella Mizuki</p>
@@ -47,6 +52,52 @@ const year = new Date().getFullYear();
   .site-footer {
     border-top: 1px solid var(--border-faint);
     padding-block: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .footer-signature {
+    margin: 0 0 1rem;
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .footer-signature-gold {
+    color: var(--action-primary);
+  }
+
+  .footer-signature-plain {
+    color: var(--text-dim);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .footer-signature-gold {
+      background: linear-gradient(
+        100deg,
+        var(--action-primary) 0%,
+        #f5dfa8 45%,
+        var(--action-primary) 90%
+      );
+      background-size: 220% 100%;
+      background-position: 20% 0;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: ella-footer-sheen 10s ease-in-out infinite alternate;
+    }
+  }
+
+  @keyframes ella-footer-sheen {
+    from {
+      background-position: 10% 0;
+    }
+    to {
+      background-position: 90% 0;
+    }
   }
 
   .footer-inner {

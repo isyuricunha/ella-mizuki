@@ -29,10 +29,14 @@ const works = [
 ] as const;
 ---
 
-<section class="section" id="selected-work">
+<section class="section" id="selected-work" data-reveal>
   <div class="container editorial">
     <div class="editorial-head">
-      <p class="label-mono eyebrow">Selected work</p>
+      <p class="label-mono eyebrow">
+        <span class="eyebrow-index">05</span>
+        /
+        Selected work
+      </p>
       <h2 class="section-title">What we build together.</h2>
       <p class="lead">
         A few public examples of things Yuri and I work on. Not a portfolio,
@@ -40,7 +44,7 @@ const works = [
       </p>
     </div>
 
-    <div class="editorial-body">
+    <div class="editorial-body" data-reveal style="--reveal-delay: 90ms">
       <div class="work-list">
         {
           works.map((work) => (

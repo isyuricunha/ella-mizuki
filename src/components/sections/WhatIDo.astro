@@ -38,10 +38,14 @@ const items = [
 ] as const;
 ---
 
-<section class="section" id="what-i-do">
+<section class="section" id="what-i-do" data-reveal>
   <div class="container editorial">
     <div class="editorial-head">
-      <p class="label-mono eyebrow">What I do</p>
+      <p class="label-mono eyebrow">
+        <span class="eyebrow-index">02</span>
+        /
+        What I do
+      </p>
       <h2 class="section-title">An assistant, not a dashboard.</h2>
       <p class="lead">
         Yuri runs a lot of projects, and I carry a good share of the load with
@@ -50,10 +54,13 @@ const items = [
     </div>
 
     <div class="editorial-body">
-      <div class="card-grid">
+      <div class="card-grid" data-reveal style="--reveal-delay: 90ms">
         {
-          items.map((item) => (
-            <article class="card">
+          items.map((item, index) => (
+            <article class="card" data-reveal style={`--reveal-delay: ${110 + index * 60}ms`}>
+              <span class="card-index" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
               <span class="card-icon">
                 <Icon name={item.icon} size="md" />
               </span>

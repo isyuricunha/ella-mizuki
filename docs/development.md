@@ -30,24 +30,16 @@ check` with zero errors, and a successful `pnpm build`.
 
 ## Git identity
 
-Repository commits must be authored with Yuri's GitLab identity because the
-CI runner requires identity verification that Ella's account does not have:
+Repository commits are authored with the project owner's GitLab identity so
+that CI jobs run with identity verification, and every commit carries a
+co-author trailer:
 
-```sh
-git config user.name "Yuri"
-git config user.email "isyuricunha@duck.com"
+```text
+Co-authored-by: Ella Mizuki
 ```
 
-Every commit also carries a co-author trailer:
-
-```
-Co-authored-by: Ella Mizuki <ella@yuricunha.com>
-```
-
-Pushes are made over SSH from the machine that owns the checkout. CI
-pipelines are triggered manually with Yuri's GitLab profile (see
-[deployment.md](./deployment.md)); pipelines triggered by Ella's SSH identity
-fail with "Identity verification is required in order to run CI jobs".
+This is required for the pipeline to run; see
+[deployment.md](./deployment.md).
 
 ## Branch protection
 

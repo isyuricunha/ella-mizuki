@@ -28,11 +28,12 @@ The domain is planned as `ella.yuricunha.com`, configured as the Astro
 
 ## Documentation routes
 
-- `/docs/` index of available documentation pages;
+- `/docs` index of available documentation pages;
 - `/docs/<slug>` individual documentation page.
 
 Both are static routes generated from the `docs/` collection, defined in
-`src/content.config.ts`.
+`src/content.config.ts`. Canonical URLs have no trailing slash (the Astro
+config uses `trailingSlash: 'never'`).
 
 ## Analytics
 
@@ -49,12 +50,12 @@ are committed.
 
 ## CI pipeline
 
-The GitLab pipeline runs on `main` and is created with Yuri's GitLab profile
-(identity verification is required to run CI jobs on GitLab.com; Ella's
-account is not verified). Trigger it with:
+The GitLab pipeline runs on `main`. It is created with a GitLab profile that
+has identity verification, because GitLab.com refuses to run CI jobs without
+it. Trigger it with:
 
 ```sh
-GLAB_CONFIG_DIR=~/.config/glab-cli glab api --method POST \
+glab api --method POST \
   "projects/isyuricunha%2Fella-mizuki/pipeline" -f "ref=main"
 ```
 

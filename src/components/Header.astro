@@ -89,14 +89,18 @@ import Icon from './Icon.astro';
     });
   }
 
-  // Scrollspy: mark the section currently in view.
-  const sections = document.querySelectorAll<HTMLElement>('main section[id]');
+  // Scrollspy: mark the section currently in view. The hero (id "top") has no
+  // nav link, so it is excluded and no link is marked active until a linked
+  // section is reached.
+  const sections = document.querySelectorAll<HTMLElement>(
+    'main section[id]:not([id="top"])',
+  );
   const navLinks = document.querySelectorAll<HTMLAnchorElement>('a[data-nav-link], .nav-desktop a');
 
-  const setActive = (id: string) => {
+  const setActive = (id: string | null) => {
     navLinks.forEach((link) => {
       const target = link.getAttribute('href')?.slice(1);
-      const active = target === id;
+      const active = id !== null && target === id;
       link.classList.toggle('is-active', active);
       if (active) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
@@ -110,7 +114,7 @@ import Icon from './Icon.astro';
       sections.forEach((section) => {
         if (section.offsetTop <= probe) current = section.id;
       });
-      setActive(current ?? sections[0].id);
+      setActive(current);
     };
 
     update();
@@ -163,38 +167,39 @@ import Icon from './Icon.astro';
   }
 
   @media (prefers-reduced-motion: no-preference) {
-      .wordmark-mark::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-          115deg,
-          transparent 22%,
-          rgba(214, 168, 79, 0.45) 46%,
-          rgba(255, 253, 247, 0.55) 50%,
-          rgba(214, 168, 79, 0.45) 54%,
-          transparent 78%
-        );
-        transform: translateX(-160%) skewX(-14deg);
-        animation: mark-sweep 5.5s cubic-bezier(0.45, 0, 0.25, 1) infinite;
-        pointer-events: none;
-        z-index: 1;
-      }
-
-      .wordmark-mark::before {
-        content: '';
-        position: absolute;
-        inset: -40%;
-        background: radial-gradient(
-          circle at 50% 50%,
-          rgba(214, 168, 79, 0.28),
-          transparent 60%
-        );
-        opacity: 0;
-        animation: mark-glow 3.4s ease-in-out infinite;
-        pointer-events: none;
-      }
+    .wordmark-mark::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 22%,
+        rgba(214, 168, 79, 0.45) 46%,
+        rgba(255, 253, 247, 0.55) 50%,
+        rgba(214, 168, 79, 0.45) 54%,
+        transparent 78%
+      );
+      transform: translateX(-160%) skewX(-14deg);
+      animation: mark-sweep 5.5s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+      pointer-events: none;
+      mix-blend-mode: soft-light;
     }
+
+    .wordmark-mark::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle at 50% 50%,
+        rgba(214, 168, 79, 0.22),
+        transparent 62%
+      );
+      opacity: 0;
+      animation: mark-glow 3.4s ease-in-out infinite;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+  }
 
     @keyframes mark-sweep {
       0% {

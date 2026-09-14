@@ -242,8 +242,27 @@ a:hover {
   color: var(--action-primary);
 }
 
+/*
+ * The accent wrapper clips the shimmer streak without ever cutting the italic
+ * glyphs: it gets vertical padding that preserves ascenders/descenders, and
+ * the overflow is contained here instead of on the em itself.
+ */
+.hero-accent {
+  display: inline-block;
+  position: relative;
+  padding-block: 0.28em;
+  margin-block: -0.28em;
+  overflow: clip;
+}
+
+.hero-accent .hero-title em,
+.hero-accent em {
+  position: relative;
+  z-index: 1;
+}
+
 @supports (background-clip: text) {
-  .hero-title em {
+  .hero-accent em {
     background: linear-gradient(
         110deg,
         #c9973f 0%,
@@ -251,53 +270,51 @@ a:hover {
         #f5dfa8 42%,
         var(--action-primary) 58%,
         #c9973f 100%
-      )
-      padding-box;
+      );
     background-size: 220% 100%;
     background-position: 30% 0;
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    position: relative;
-    display: inline-block;
-    overflow: hidden;
-    padding-inline: 0.18em;
-    margin-inline: -0.18em;
     animation: ella-base-sheen 9s ease-in-out infinite alternate;
   }
+}
 
-  /* A streak of light that sweeps across the name and fades out. */
-  .hero-title em::after {
-    content: '';
-    position: absolute;
-    inset: -12% -20%;
-    background: linear-gradient(
-      105deg,
-      transparent 0%,
-      rgba(255, 253, 247, 0) 30%,
-      rgba(255, 253, 247, 0.5) 50%,
-      rgba(255, 253, 247, 0) 70%,
-      transparent 100%
-    );
-    transform: translateX(-160%) skewX(-18deg);
-    animation: ella-streak 5.2s cubic-bezier(0.45, 0, 0.25, 1) infinite;
-    pointer-events: none;
-    mix-blend-mode: screen;
-    -webkit-mask-image: linear-gradient(
-      90deg,
-      transparent 2%,
-      black 30%,
-      black 70%,
-      transparent 98%
-    );
-    mask-image: linear-gradient(
-      90deg,
-      transparent 2%,
-      black 30%,
-      black 70%,
-      transparent 98%
-    );
-  }
+/*
+ * A streak of light that sweeps across the name, clipped by the wrapper so it
+ * never spills onto the surrounding words.
+ */
+.hero-accent::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 253, 247, 0) 30%,
+    rgba(255, 253, 247, 0.5) 50%,
+    rgba(255, 253, 247, 0) 70%,
+    transparent 100%
+  );
+  transform: translateX(-120%);
+  animation: ella-streak 5.2s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 2%,
+    black 30%,
+    black 70%,
+    transparent 98%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 2%,
+    black 30%,
+    black 70%,
+    transparent 98%
+  );
 }
 
 @keyframes ella-base-sheen {
@@ -311,18 +328,18 @@ a:hover {
 
 @keyframes ella-streak {
   0% {
-    transform: translateX(-160%) skewX(-18deg);
+    transform: translateX(-120%);
   }
   55% {
-    transform: translateX(-160%) skewX(-18deg);
+    transform: translateX(-120%);
     opacity: 1;
   }
   78% {
-    transform: translateX(220%) skewX(-18deg);
+    transform: translateX(160%);
     opacity: 0.85;
   }
   100% {
-    transform: translateX(220%) skewX(-18deg);
+    transform: translateX(160%);
     opacity: 0;
   }
 }
@@ -417,7 +434,7 @@ a:hover {
     transform: translateX(-140%) skewX(-14deg);
     animation: btn-sweep 4.8s cubic-bezier(0.45, 0, 0.25, 1) infinite;
     pointer-events: none;
-    z-index: 1;
+    mix-blend-mode: soft-light;
   }
 
   .btn-primary:hover::after {

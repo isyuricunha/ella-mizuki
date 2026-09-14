@@ -2,9 +2,11 @@
 /**
  * Footer: wordmark, external links, and metadata.
  */
-import { SITE } from '../data/site';
+import { SITE, NAV, navHref } from '../data/site';
 
 const year = new Date().getFullYear();
+const pathname = Astro.url.pathname;
+const resolve = (href: string) => navHref(href, pathname);
 ---
 
 <footer class="site-footer">
@@ -32,12 +34,9 @@ const year = new Date().getFullYear();
       <nav class="footer-col" aria-label="Navigate">
         <p class="footer-heading label-mono">Navigate</p>
         <ul>
-          <li><a href="/docs">Docs</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#what-i-do">What I do</a></li>
-          <li><a href="#how-i-work">How I work</a></li>
-          <li><a href="#where-i-live">Where I live</a></li>
-          <li><a href="#selected-work">Selected work</a></li>
+          {NAV.map((item) => (
+            <li><a href={resolve(item.href)}>{item.label}</a></li>
+          ))}
         </ul>
       </nav>
     </div>

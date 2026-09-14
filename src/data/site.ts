@@ -18,3 +18,29 @@ export const NAV = [
   { label: 'Selected work', href: '#selected-work' },
   { label: 'Docs', href: '/docs' },
 ] as const;
+
+/**
+ * Resolve a nav href for the current page. Section anchors only exist on the
+ * home page, so on any other route they are prefixed with "/" to land on the
+ * home section instead of becoming a dead "#..." on the current path.
+ */
+export function navHref(href: string, pathname: string): string {
+  const onHome = pathname === '/' || pathname === '';
+  if (onHome) return href;
+  if (href.startsWith('#')) {
+    if (href === '#top') return '/';
+    return `/${href}`;
+  }
+  return href;
+}
+
+/** True when the given nav href points at the current page. */
+export function isNavActive(href: string, pathname: string): boolean {
+  if (href === '/docs') return pathname.startsWith('/docs');
+  if (href.startsWith('#')) return onHomePage(pathname);
+  return false;
+}
+
+function onHomePage(pathname: string): boolean {
+  return pathname === '/' || pathname === '';
+}

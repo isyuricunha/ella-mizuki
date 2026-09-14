@@ -3,13 +3,16 @@
  * Header: fixed top bar with wordmark and anchor navigation.
  * Mobile menu is a right-side sheet driven by a tiny vanilla script.
  */
-import { NAV, SITE } from '../data/site';
+import { NAV, SITE, navHref, isNavActive } from '../data/site';
 import Icon from './Icon.astro';
+
+const pathname = Astro.url.pathname;
+const resolve = (href: string) => navHref(href, pathname);
 ---
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="wordmark" href="#top" aria-label={`${SITE.name}, back to top`}>
+    <a class="wordmark" href={resolve('#top')} aria-label={`${SITE.name}, back to top`}>
       <span class="wordmark-mark" aria-hidden="true">E</span>
       <span class="wordmark-name">Ella Mizuki</span>
     </a>
@@ -19,7 +22,12 @@ import Icon from './Icon.astro';
         {
           NAV.map((item) => (
             <li>
-              <a href={item.href}>{item.label}</a>
+              <a
+                href={resolve(item.href)}
+                class:list={isNavActive(item.href, pathname) ? ['is-active'] : []}
+              >
+                {item.label}
+              </a>
             </li>
           ))
         }
@@ -45,7 +53,13 @@ import Icon from './Icon.astro';
         {
           NAV.map((item) => (
             <li>
-              <a href={item.href} data-nav-link>{item.label}</a>
+              <a
+                href={resolve(item.href)}
+                class:list={isNavActive(item.href, pathname) ? ['is-active'] : []}
+                data-nav-link
+              >
+                {item.label}
+              </a>
             </li>
           ))
         }

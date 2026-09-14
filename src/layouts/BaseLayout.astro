@@ -144,6 +144,19 @@ const jsonLd = {
       } else {
         revealEls.forEach(show);
       }
+
+      // Cross-page hash landing: after a full navigation to /#section, scroll
+      // to the target once the layout is ready. Instant on purpose: a jump on
+      // page load reads better than an animation and works everywhere.
+      const hash = window.location.hash.slice(1);
+      if (hash) {
+        const target = document.getElementById(hash);
+        if (target) {
+          window.requestAnimationFrame(() => {
+            target.scrollIntoView({ behavior: 'auto', block: 'start' });
+          });
+        }
+      }
     </script>
   </body>
 </html>

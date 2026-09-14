@@ -99,8 +99,10 @@ const jsonLd = {
         'IntersectionObserver' in window &&
         !window.matchMedia('(prefers-reduced-motion: reduce)').matches
       ) {
+        let everFired = false;
         const observer = new IntersectionObserver(
           (entries) => {
+            everFired = true;
             entries.forEach((entry) => {
               if (entry.isIntersecting) {
                 show(entry.target as HTMLElement);
@@ -112,10 +114,15 @@ const jsonLd = {
         );
         revealEls.forEach((el) => observer.observe(el));
 
-        // Safety net: never leave content hidden if the observer stalls.
+        // Safety net: only if the observer never fired at all (browser
+        // limitation), reveal everything so content is never stuck hidden.
         window.setTimeout(() => {
-          document.querySelectorAll<HTMLElement>('[data-reveal]').forEach(show);
-        }, 3000);
+          if (!everFired) {
+            document
+              .querySelectorAll<HTMLElement>('[data-reveal]')
+              .forEach(show);
+          }
+        }, 2500);
       } else {
         revealEls.forEach(show);
       }

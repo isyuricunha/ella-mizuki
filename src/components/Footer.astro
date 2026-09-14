@@ -1,0 +1,125 @@
+---
+/**
+ * Footer: wordmark, external links, and metadata.
+ */
+import { SITE } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="footer-name">Ella Mizuki</p>
+        <p class="footer-tagline">Personal assistant to Yuri Cunha.</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Elsewhere">
+        <p class="footer-heading label-mono">Elsewhere</p>
+        <ul>
+          <li><a href={SITE.github} rel="me">GitHub</a></li>
+          <li><a href={SITE.gitlab} rel="me">GitLab</a></li>
+          <li><a href={SITE.yuriSite}>Yuri's site</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="On this page">
+        <p class="footer-heading label-mono">On this page</p>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#what-i-do">What I do</a></li>
+          <li><a href="#how-i-work">How I work</a></li>
+          <li><a href="#where-i-live">Where I live</a></li>
+          <li><a href="#selected-work">Selected work</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-meta">
+      <p>© {year} {SITE.name}. Built with Astro, styled with YuTheme.</p>
+      <p class="label-mono">Private infrastructure · Self-hosted AI · Fine-tuned models</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border-faint);
+    padding-block: 3rem;
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  @media (min-width: 640px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+  }
+
+  .footer-name {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--text-strong);
+    margin: 0 0 0.25rem;
+  }
+
+  .footer-tagline {
+    color: var(--text-tertiary);
+    font-size: 0.875rem;
+    margin: 0;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .footer-col a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+  }
+
+  .footer-col a:hover {
+    color: var(--text-strong);
+  }
+
+  .footer-heading {
+    margin: 0;
+  }
+
+  .footer-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-faint);
+    color: var(--text-dim);
+    font-size: 0.8125rem;
+  }
+
+  .footer-meta p {
+    margin: 0;
+  }
+
+  .footer-meta .label-mono {
+    color: var(--text-tertiary);
+  }
+</style>

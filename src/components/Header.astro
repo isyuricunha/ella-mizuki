@@ -1,0 +1,239 @@
+---
+/**
+ * Header: fixed top bar with wordmark and anchor navigation.
+ * Mobile menu is a right-side sheet driven by a tiny vanilla script.
+ */
+import { NAV, SITE } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="wordmark" href="#top" aria-label={`${SITE.name}, back to top`}>
+      <span class="wordmark-mark" aria-hidden="true">E</span>
+      <span class="wordmark-name">Ella Mizuki</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Primary">
+      <ul>
+        {
+          NAV.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Open menu"
+      data-nav-toggle
+    >
+      <Icon name="menu" size="md" />
+      <Icon name="x" size="md" />
+    </button>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" hidden data-mobile-menu>
+    <nav aria-label="Mobile">
+      <ul>
+        {
+          NAV.map((item) => (
+            <li>
+              <a href={item.href} data-nav-link>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-mobile-menu]');
+  const links = document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]');
+
+  if (toggle && menu) {
+    const close = () => {
+      menu.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open menu');
+      document.body.classList.remove('menu-open');
+    };
+
+    const open = () => {
+      menu.hidden = false;
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-label', 'Close menu');
+      document.body.classList.add('menu-open');
+    };
+
+    toggle.addEventListener('click', () => {
+      if (menu.hidden) open();
+      else close();
+    });
+
+    links.forEach((link) => link.addEventListener('click', close));
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !menu.hidden) {
+        close();
+        toggle.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    background: rgba(26, 24, 19, 0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-faint);
+  }
+
+  .header-inner {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-weight: 600;
+    color: var(--text-strong);
+  }
+
+  .wordmark-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--action-primary);
+    border: 1px solid var(--action-border);
+    border-radius: var(--radius-sm);
+    background: var(--yu-bg-surface);
+  }
+
+  .nav-desktop {
+    display: none;
+  }
+
+  .nav-desktop ul {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-desktop a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.75rem;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    border-radius: var(--radius-md);
+  }
+
+  .nav-desktop a:hover {
+    color: var(--text-strong);
+    background: var(--yu-bg-surface-hover);
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    background: var(--yu-bg-surface);
+    color: var(--text-primary);
+    cursor: pointer;
+  }
+
+  .nav-toggle:hover {
+    background: var(--yu-bg-surface-hover);
+    color: var(--text-strong);
+  }
+
+  .nav-toggle :global(.icon:nth-child(2)) {
+    display: none;
+  }
+
+  body.menu-open .nav-toggle :global(.icon:nth-child(1)) {
+    display: none;
+  }
+
+  body.menu-open .nav-toggle :global(.icon:nth-child(2)) {
+    display: inline-flex;
+  }
+
+  .mobile-menu {
+    position: fixed;
+    inset: 64px 0 0 auto;
+    width: 85vw;
+    max-width: 320px;
+    background: var(--yu-bg-titlebar);
+    border-left: 1px solid var(--border-subtle);
+    box-shadow: 0 18px 48px rgb(0 0 0 / 0.42);
+    padding: 1rem;
+    z-index: 49;
+  }
+
+  .mobile-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .mobile-menu a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.75rem;
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+  }
+
+  .mobile-menu a:hover,
+  .mobile-menu a:focus-visible {
+    color: var(--text-strong);
+    background: var(--yu-bg-surface-hover);
+  }
+
+  @media (min-width: 900px) {
+    .nav-desktop {
+      display: block;
+    }
+
+    .nav-toggle,
+    .mobile-menu {
+      display: none;
+    }
+  }
+</style>

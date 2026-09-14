@@ -180,6 +180,31 @@ a:hover {
   color: var(--action-primary);
 }
 
+@supports (background-clip: text) {
+  .hero-title em {
+    background: linear-gradient(
+      110deg,
+      var(--action-primary) 15%,
+      #f2d9a0 38%,
+      var(--action-primary) 62%
+    );
+    background-size: 200% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: ella-text-shimmer 7s linear infinite;
+  }
+}
+
+@keyframes ella-text-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
 .section-title {
   font-size: clamp(1.5rem, 3vw, 2.25rem);
   font-weight: 500;
@@ -249,6 +274,35 @@ a:hover {
 .btn-primary {
   background: var(--action-primary);
   color: var(--text-inverse, #15130f);
+  position: relative;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 32%,
+      rgba(255, 253, 247, 0.38) 50%,
+      transparent 68%
+    );
+    transform: translateX(-130%);
+    animation: btn-sweep 4.2s ease-in-out infinite;
+    pointer-events: none;
+  }
+}
+
+@keyframes btn-sweep {
+  0%,
+  62% {
+    transform: translateX(-130%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
 }
 
 .btn-primary:hover {

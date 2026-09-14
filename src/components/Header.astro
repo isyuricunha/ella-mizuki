@@ -129,6 +129,35 @@ import Icon from './Icon.astro';
     border: 1px solid var(--action-border);
     border-radius: var(--radius-sm);
     background: var(--yu-bg-surface);
+    position: relative;
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wordmark-mark::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 30%,
+        rgba(214, 168, 79, 0.35) 50%,
+        transparent 70%
+      );
+      transform: translateX(-140%);
+      animation: mark-sweep 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+  }
+
+  @keyframes mark-sweep {
+    0%,
+    70% {
+      transform: translateX(-140%);
+    }
+    100% {
+      transform: translateX(140%);
+    }
   }
 
   .nav-desktop {

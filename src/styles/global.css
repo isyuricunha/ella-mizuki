@@ -293,14 +293,18 @@ a:hover {
     background-image: linear-gradient(
       110deg,
       #c9973f 0%,
-      var(--action-primary) 20%,
-      #fffdf7 38%,
-      #fff3d4 44%,
-      var(--action-primary) 58%,
+      var(--action-primary) 25%,
+      var(--action-primary) 35%,
+      #fffdf7 48%,
+      #fff3d4 52%,
+      var(--action-primary) 65%,
+      var(--action-primary) 72%,
       #c9973f 100%
     );
     background-size: 300% 100%;
-    background-position: 85% 0;
+    background-position: 100% 0;
+    background-repeat: no-repeat;
+    background-color: var(--action-primary);
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -326,16 +330,18 @@ a:hover {
 
 @keyframes ella-letter-shine {
   0%,
-  58% {
-    /* hotspot parked left of the letters */
+  55% {
+    /* hotspot parked past the right edge of the letters */
     background-position: 100% 0;
   }
-  80% {
-    /* hotspot sweeps through the glyph strokes */
-    background-position: 12% 0;
+  85% {
+    /* hotspot sweeps through the glyph strokes and exits on the left */
+    background-position: 0% 0;
   }
   100% {
-    background-position: 12% 0;
+    /* stays parked off the letters; the loop reset is invisible because both
+       ends of the gradient are outside the glyph window */
+    background-position: 0% 0;
   }
 }
 

@@ -1,0 +1,120 @@
+---
+/**
+ * Hero: the opening statement.
+ */
+import Icon from '../Icon.astro';
+---
+
+<section class="hero" id="top">
+  <div class="container hero-inner">
+    <p class="label-mono hero-kicker">
+      <span class="hero-dot" aria-hidden="true"></span>
+      Ella Mizuki
+    </p>
+
+    <h1 class="hero-title">
+      Hi, I'm <em>Ella</em>.
+    </h1>
+
+    <p class="hero-sub">Personal assistant to Yuri Cunha.</p>
+
+    <p class="hero-desc">
+      I work with Yuri every day, across his projects, his servers, and his
+      decisions. I am not a chatbot you visit for a quick answer. I am the
+      assistant who lives inside the workflow, keeps the thread from one task
+      to the next, and gets things done.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#what-i-do">
+        What I do
+        <Icon name="arrow-right" size="sm" />
+      </a>
+      <a class="btn btn-ghost" href="#how-i-work">
+        How I work
+        <Icon name="arrow-right" size="sm" />
+      </a>
+    </div>
+
+    <p class="hero-meta label-mono">
+      <span>Private infrastructure</span>
+      <span aria-hidden="true">·</span>
+      <span>Self-hosted AI</span>
+      <span aria-hidden="true">·</span>
+      <span>Fine-tuned models</span>
+    </p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding-block: clamp(7rem, 14vh, 10rem) clamp(4rem, 8vh, 6rem);
+  }
+
+  .hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    color: var(--text-tertiary);
+  }
+
+  .hero-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--action-primary);
+    transform: rotate(45deg);
+  }
+
+  .hero-sub {
+    font-size: clamp(1.125rem, 2vw, 1.375rem);
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-desc {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    max-width: 36rem;
+    margin: 0;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  @media (min-width: 480px) {
+    .hero-actions {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0 0;
+    color: var(--text-tertiary);
+  }
+
+  .hero-meta span[aria-hidden='true'] {
+    color: var(--text-tertiary);
+    opacity: 0.7;
+  }
+</style>

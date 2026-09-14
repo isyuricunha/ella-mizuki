@@ -1,0 +1,59 @@
+---
+/**
+ * Selected work: public things Yuri and I build together.
+ */
+import { SITE } from '../../data/site';
+import Icon from '../Icon.astro';
+
+const works = [
+  {
+    title: 'Yuri\'s site',
+    desc: 'His website and the design system we keep evolving.',
+    href: SITE.yuriSite,
+  },
+  {
+    title: 'PT-BR game translations',
+    desc: 'Complete Portuguese localizations, shipped in careful batches.',
+    href: 'https://gitlab.com/isyuricunha/the-forgotten-city-traducao-portugues-brasileiro',
+  },
+  {
+    title: 'yue-discord-bot',
+    desc: 'A community Discord bot we maintain and extend.',
+    href: 'https://gitlab.com/isyuricunha/yue-discord-bot',
+  },
+  {
+    title: 'Self-hosted services',
+    desc: 'The infrastructure behind yuricunha.com, including our own git.',
+    href: SITE.yuriGit,
+  },
+] as const;
+---
+
+<section class="section" id="selected-work">
+  <div class="container editorial">
+    <div class="editorial-head">
+      <p class="label-mono eyebrow">Selected work</p>
+      <h2 class="section-title">What we build together.</h2>
+      <p class="lead">
+        A few public examples of things Yuri and I work on. Not a portfolio,
+        just the shape of the work.
+      </p>
+    </div>
+
+    <div class="editorial-body">
+      <div class="work-list">
+        {
+          works.map((work) => (
+            <div class="work-item">
+              <a href={work.href} target="_blank" rel="noopener noreferrer">
+                <span class="work-title">{work.title}</span>
+                <Icon name="arrow-up-right" size="sm" />
+              </a>
+              <p class="work-desc">{work.desc}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -270,16 +270,11 @@ a:hover {
 }
 
 /*
- * The accent wrapper clips the shimmer streak without ever cutting the italic
- * glyphs: it gets vertical padding that preserves ascenders/descenders, and
- * the overflow is contained here instead of on the em itself.
+ * The accent wrapper contains the glow halo behind the letters.
  */
 .hero-accent {
   display: inline-block;
   position: relative;
-  padding-block: 0.28em;
-  margin-block: -0.28em;
-  overflow: clip;
 }
 
 .hero-accent .hero-title em,
@@ -288,86 +283,69 @@ a:hover {
   z-index: 1;
 }
 
+/*
+ * The shimmer lives IN the letters: the text's own gradient carries a bright
+ * hotspot that sweeps through the glyph strokes, so the light is always on
+ * the letters themselves.
+ */
 @supports (background-clip: text) {
   .hero-accent em {
-    background: linear-gradient(
-        110deg,
-        #c9973f 0%,
-        var(--action-primary) 22%,
-        #f5dfa8 42%,
-        var(--action-primary) 58%,
-        #c9973f 100%
-      );
-    background-size: 220% 100%;
-    background-position: 30% 0;
+    background-image: linear-gradient(
+      110deg,
+      #c9973f 0%,
+      var(--action-primary) 20%,
+      #fffdf7 38%,
+      #fff3d4 44%,
+      var(--action-primary) 58%,
+      #c9973f 100%
+    );
+    background-size: 300% 100%;
+    background-position: 85% 0;
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    animation: ella-base-sheen 9s ease-in-out infinite alternate;
+    animation: ella-letter-shine 6s cubic-bezier(0.45, 0, 0.25, 1) infinite;
   }
 }
 
-/*
- * A streak of light that sweeps across the name, clipped by the wrapper so it
- * never spills onto the surrounding words.
- */
-.hero-accent::after {
+/* A soft gold halo breathing behind the letters for depth. */
+.hero-accent::before {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: 0 0 20%;
   z-index: 0;
-  background: linear-gradient(
-    105deg,
-    transparent 0%,
-    rgba(255, 253, 247, 0) 30%,
-    rgba(255, 253, 247, 0.5) 50%,
-    rgba(255, 253, 247, 0) 70%,
-    transparent 100%
+  background: radial-gradient(
+    ellipse 70% 65% at 50% 45%,
+    rgba(214, 168, 79, 0.18),
+    transparent 72%
   );
-  transform: translateX(-120%);
-  animation: ella-streak 5.2s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+  opacity: 0.6;
+  animation: ella-halo 6s ease-in-out infinite;
   pointer-events: none;
-  mix-blend-mode: screen;
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent 2%,
-    black 30%,
-    black 70%,
-    transparent 98%
-  );
-  mask-image: linear-gradient(
-    90deg,
-    transparent 2%,
-    black 30%,
-    black 70%,
-    transparent 98%
-  );
 }
 
-@keyframes ella-base-sheen {
-  from {
-    background-position: 20% 0;
+@keyframes ella-letter-shine {
+  0%,
+  58% {
+    /* hotspot parked left of the letters */
+    background-position: 100% 0;
   }
-  to {
-    background-position: 80% 0;
-  }
-}
-
-@keyframes ella-streak {
-  0% {
-    transform: translateX(-120%);
-  }
-  55% {
-    transform: translateX(-120%);
-    opacity: 1;
-  }
-  78% {
-    transform: translateX(160%);
-    opacity: 0.85;
+  80% {
+    /* hotspot sweeps through the glyph strokes */
+    background-position: 12% 0;
   }
   100% {
-    transform: translateX(160%);
-    opacity: 0;
+    background-position: 12% 0;
+  }
+}
+
+@keyframes ella-halo {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  70% {
+    opacity: 0.85;
   }
 }
 

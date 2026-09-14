@@ -21,11 +21,13 @@ cache:
   paths:
     - .pnpm-store
 
-before_script:
-  - corepack enable
-  - pnpm config set store-dir .pnpm-store
+.pnpm-setup: &pnpm-setup
+  before_script:
+    - corepack enable
+    - pnpm config set store-dir .pnpm-store
 
 quality:
+  <<: *pnpm-setup
   stage: test
   script:
     - pnpm install --frozen-lockfile
@@ -33,6 +35,7 @@ quality:
     - pnpm check
 
 build:
+  <<: *pnpm-setup
   stage: build
   script:
     - pnpm install --frozen-lockfile

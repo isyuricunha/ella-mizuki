@@ -275,6 +275,10 @@ a:hover {
 .hero-accent {
   display: inline-block;
   position: relative;
+  /* Vertical padding with negative margin keeps descenders/ascenders of the
+     italic glyphs safe from any platform-specific line-box clipping. */
+  padding-block: 0.28em;
+  margin-block: -0.28em;
 }
 
 .hero-accent .hero-title em,

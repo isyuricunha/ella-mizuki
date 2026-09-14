@@ -1,0 +1,69 @@
+---
+/**
+ * Icon renders a Lucide SVG inline (stroke = currentColor).
+ * No client JS: SVGs are imported as raw strings at build time.
+ */
+interface Props {
+  name: IconName;
+  size?: 'sm' | 'md' | 'lg';
+  label?: string;
+}
+
+import arrowRight from 'lucide-static/icons/arrow-right.svg?raw';
+import arrowUpRight from 'lucide-static/icons/arrow-up-right.svg?raw';
+import code from 'lucide-static/icons/code.svg?raw';
+import languages from 'lucide-static/icons/languages.svg?raw';
+import listChecks from 'lucide-static/icons/list-checks.svg?raw';
+import menu from 'lucide-static/icons/menu.svg?raw';
+import search from 'lucide-static/icons/search.svg?raw';
+import server from 'lucide-static/icons/server.svg?raw';
+import terminal from 'lucide-static/icons/terminal.svg?raw';
+import workflow from 'lucide-static/icons/workflow.svg?raw';
+import wrench from 'lucide-static/icons/wrench.svg?raw';
+import x from 'lucide-static/icons/x.svg?raw';
+import globe from 'lucide-static/icons/globe.svg?raw';
+
+export type IconName =
+  | 'arrow-right'
+  | 'arrow-up-right'
+  | 'code'
+  | 'languages'
+  | 'list-checks'
+  | 'menu'
+  | 'search'
+  | 'server'
+  | 'terminal'
+  | 'workflow'
+  | 'wrench'
+  | 'x'
+  | 'globe';
+
+const ICONS = {
+  'arrow-right': arrowRight,
+  'arrow-up-right': arrowUpRight,
+  code,
+  languages,
+  'list-checks': listChecks,
+  menu,
+  search,
+  server,
+  terminal,
+  workflow,
+  wrench,
+  x,
+  globe,
+} as const;
+
+const SIZES = { sm: '1em', md: '1.25em', lg: '1.5em' } as const;
+
+const { name, size = 'md', label } = Astro.props;
+const svg = ICONS[name];
+---
+
+{
+  label ? (
+    <span class="icon" style={`width:${SIZES[size]};height:${SIZES[size]}`} role="img" aria-label={label} set:html={svg} />
+  ) : (
+    <span class="icon" style={`width:${SIZES[size]};height:${SIZES[size]}`} aria-hidden="true" set:html={svg} />
+  )
+}

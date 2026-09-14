@@ -9,6 +9,22 @@ This is not a product page and not technical documentation. It is a small,
 personal, single-page site written in the first person, styled within the
 YuTheme design system while keeping its own identity.
 
+## Documentation
+
+Project documentation lives in [`docs/`](docs/) and is served on the site at
+[`/docs`](https://ella.yuricunha.com/docs/):
+
+- [Overview](docs/overview.md): what the site is and is not
+- [Architecture](docs/architecture.md): structure and data flow
+- [Content](docs/content.md): voice, tone, and content rules, including
+  what must never appear
+- [Design](docs/design.md): YuTheme tokens and Ella's identity
+- [Development](docs/development.md): setup, commands, git identity, CI
+- [Deployment](docs/deployment.md): build, hosting, domain, analytics
+
+The `docs/` folder is the single source of truth: the Astro content
+collection reads it directly, so repo docs and site pages stay in sync.
+
 ## Stack
 
 - [Astro](https://astro.build) 7 (static output)
@@ -54,6 +70,7 @@ analytics JavaScript.
 ## Project layout
 
 ```
+docs/                    project documentation, served on the site at /docs
 src/
   components/
     Analytics.astro      Umami hook, env-gated
@@ -67,9 +84,13 @@ src/
       HowIWork.astro
       WhereILive.astro
       SelectedWork.astro
+  content.config.ts      docs collection (reads ./docs)
   data/site.ts           site constants (URLs, nav)
   layouts/BaseLayout.astro
-  pages/index.astro
+  pages/
+    index.astro
+    docs/index.astro            docs index
+    docs/[...slug].astro        individual docs pages
   styles/global.css      YuTheme tokens and base styles
 public/
   favicon.svg

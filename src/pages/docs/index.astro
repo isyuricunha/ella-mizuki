@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import Icon from '../../components/Icon.astro';
+import { SITE } from '../../data/site';
+
+const docs = (await getCollection('docs')).sort((a, b) => a.data.order - b.data.order);
+
+const title = `Documentation | ${SITE.name}`;
+const description =
+  'How this site is built, written, and deployed: architecture, content rules, design, and operations.';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="docs-hero">
+    <div class="container">
+      <p class="label-mono eyebrow">
+        <span class="eyebrow-index">DOCS</span>
+        /
+        Site documentation
+      </p>
+      <h1 class="docs-title">How this site works.</h1>
+      <p class="docs-lead">
+        The documentation lives in the repository, in the <code>docs/</code>{' '}
+        folder, and is served here at <code>/docs</code>. One source, two
+        views.
+      </p>
+    </div>
+  </div>
+
+  <div class="docs-section container">
+    <div class="docs-grid">
+      {
+        docs.map((doc, index) => (
+          <a class="docs-card" href={`/docs/${doc.id}`}>
+            <span class="doc-index" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <span class="doc-card-title">{doc.data.title}</span>
+            <span class="doc-card-desc">{doc.data.description}</span>
+            <span class="doc-card-link">
+              Read
+              <Icon name="arrow-right" size="sm" />
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .docs-hero {
+    padding-block: clamp(7rem, 14vh, 9rem) 2rem;
+  }
+
+  .docs-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--text-strong);
+    max-width: 26rem;
+    margin: 1rem 0 0;
+  }
+
+  .docs-lead {
+    margin: 1rem 0 0;
+    color: var(--text-secondary);
+    max-width: 34rem;
+    line-height: 1.65;
+  }
+
+  .docs-lead code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    color: var(--text-strong);
+    background: var(--yu-bg-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.1em 0.35em;
+  }
+
+  .docs-section {
+    padding-block: 3rem 6rem;
+  }
+
+  .docs-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background: var(--border-faint);
+    border: 1px solid var(--border-faint);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  @media (min-width: 640px) {
+    .docs-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .docs-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    background: var(--yu-bg-canvas);
+    padding: 1.75rem 1.5rem;
+    border: 1px solid transparent;
+    transition:
+      background-color var(--transition),
+      border-color var(--transition);
+  }
+
+  .docs-card:hover {
+    background: var(--yu-bg-surface-hover);
+    border-color: var(--action-border);
+  }
+
+  .doc-index {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--text-tertiary);
+  }
+
+  .doc-card-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-strong);
+  }
+
+  .doc-card-desc {
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .doc-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.25rem;
+    color: var(--action-primary);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .doc-card-link .icon {
+    transition: transform var(--transition);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .docs-card:hover .doc-card-link .icon {
+      transform: translateX(3px);
+    }
+  }
+</style>

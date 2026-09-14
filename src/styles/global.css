@@ -145,6 +145,31 @@ a:hover {
   color: var(--text-strong);
 }
 
+/* Dark scrollbar, consistent with the theme */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--yu-bg-surface-hover) var(--yu-bg-canvas);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--yu-bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--yu-bg-surface-hover);
+  border-radius: 999px;
+  border: 2px solid var(--yu-bg-canvas);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-dim);
+}
+
 /* ---------- Utilities ---------- */
 
 .container {

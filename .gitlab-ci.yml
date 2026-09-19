@@ -31,8 +31,9 @@ quality:
   stage: test
   script:
     - pnpm install --frozen-lockfile
+    - pnpm type-check
     - pnpm lint
-    - pnpm check
+    - pnpm test
 
 build:
   <<: *pnpm-setup
@@ -42,7 +43,7 @@ build:
     - pnpm build
   artifacts:
     paths:
-      - dist/
+      - apps/web/.next/
     expire_in: 1 week
 
 sast:

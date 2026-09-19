@@ -1,0 +1,19 @@
+{
+  "name": "@ellamizuki/i18n",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./messages/*": "./messages/*"
+  },
+  "scripts": {
+    "lint": "eslint src",
+    "type-check": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@ellamizuki/tsconfig": "workspace:*",
+    "typescript": "^6.0.3"
+  }
+}

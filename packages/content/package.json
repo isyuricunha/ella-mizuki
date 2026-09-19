@@ -1,0 +1,24 @@
+{
+  "name": "@ellamizuki/content",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./docs/*": "./docs/*"
+  },
+  "scripts": {
+    "lint": "eslint src",
+    "type-check": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3"
+  },
+  "devDependencies": {
+    "@ellamizuki/i18n": "workspace:*",
+    "@ellamizuki/tsconfig": "workspace:*",
+    "@types/node": "^26.6.2",
+    "typescript": "^6.0.3"
+  }
+}

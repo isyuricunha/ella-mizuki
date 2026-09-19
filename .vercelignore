@@ -5,3 +5,5 @@ node_modules
 .qa
 dist
 *.tsbuildinfo
+.env*
+.env.local

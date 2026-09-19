@@ -7,7 +7,7 @@ allowBuilds:
   '@tailwindcss/oxide': true
   '@parcel/watcher': true
   '@swc/core': true
-  unrs-resolver: set this to true or false
+  unrs-resolver: true
 minimumReleaseAgeExclude:
   - '@turbo/darwin-64@2.11.2'
   - '@turbo/darwin-arm64@2.11.2'

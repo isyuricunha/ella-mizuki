@@ -120,5 +120,9 @@
     "previous": "Previous",
     "next": "Next",
     "navLabel": "Doc navigation"
+  },
+  "notFound": {
+    "text": "This page wandered off. It is not here, but I am.",
+    "cta": "Back to home"
   }
 }

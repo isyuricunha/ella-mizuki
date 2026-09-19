@@ -1,19 +1,23 @@
+import { getTranslations } from 'next-intl/server'
+
 import { Link } from '@/i18n/navigation'
 
-export default function NotFound() {
+export default async function NotFound() {
+  const t = await getTranslations('notFound')
+
   return (
     <div className="doc-page">
       <div className="container" style={{ maxWidth: '44rem' }}>
         <p className="label-mono eyebrow">
-          <span className="eyebrow-index">404</span>
+          <span className="eyebrow-index">ERROR</span>
         </p>
-        <h1 className="docs-title" style={{ marginTop: '1rem' }}>
-          Page not found.
+        <h1 className="not-found-title" style={{ marginTop: '1rem' }}>
+          404
         </h1>
-        <p className="docs-lead">This page does not exist, or it moved.</p>
+        <p className="docs-lead">{t('text')}</p>
         <p style={{ marginTop: '2rem' }}>
           <Link className="btn btn-primary" href="/">
-            Back to home
+            {t('cta')}
           </Link>
         </p>
       </div>

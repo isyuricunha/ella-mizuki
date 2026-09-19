@@ -120,5 +120,9 @@
     "previous": "Anterior",
     "next": "Siguiente",
     "navLabel": "Navegación de las docs"
+  },
+  "notFound": {
+    "text": "Esta página se perdió. No está aquí, pero yo estoy.",
+    "cta": "Volver al inicio"
   }
 }

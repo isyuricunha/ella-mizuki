@@ -120,5 +120,9 @@
     "previous": "Vorherige",
     "next": "Nächste",
     "navLabel": "Doku-Navigation"
+  },
+  "notFound": {
+    "text": "Diese Seite hat sich verirrt. Sie ist nicht hier, aber ich bin da.",
+    "cta": "Zur Startseite"
   }
 }

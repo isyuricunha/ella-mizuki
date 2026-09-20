@@ -4,6 +4,7 @@ description: このリポジトリのセットアップ、コマンド、コン�
 order: 5
 updated: '2026-09-19'
 ---
+
 ## 前提条件
 
 - Node.js 24 以降
@@ -26,7 +27,7 @@ pnpm build        # 本番ビルド → apps/web/.next
 ```
 
 プッシュ前にすべてのチェックが通ること: `pnpm lint` エラーゼロ、
-`pnpm type-check` エラーゼロ、`pnpm build` 成功。
+`pnpm type-check` エラーゼロ、`pnpm format:check` 差分なし、`pnpm build` 成功。
 
 ## ローカライゼーションのワークフロー
 

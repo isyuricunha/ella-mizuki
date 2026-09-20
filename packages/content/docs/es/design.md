@@ -4,6 +4,7 @@ description: El lenguaje visual, los tokens YuTheme y la identidad de Ella.
 order: 4
 updated: '2026-09-19'
 ---
+
 El sitio pertenece al ecosistema YuTheme: la misma paleta oscura cálida, el
 tipo Geist, los bordes finos, el movimiento contenido y la claridad
 editorial usados en los productos de Yuri, manteniendo al mismo tiempo una

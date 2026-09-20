@@ -4,6 +4,7 @@ description: The visual language, YuTheme tokens, and Ella's identity.
 order: 4
 updated: '2026-09-19'
 ---
+
 The site belongs to the YuTheme ecosystem: the same warm dark palette,
 Geist type, hairline borders, restrained motion, and editorial clarity used
 across Yuri's products, while keeping an identity of its own.

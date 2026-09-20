@@ -4,6 +4,7 @@ description: 项目结构、数据流以及网站如何构建。
 order: 2
 updated: '2026-09-19'
 ---
+
 这个网站是一个 Next.js 16（App Router）应用，在构建时生成静态 HTML，
 采用 YuTheme 设计语言，部署在 Vercel 上。没有服务器运行时。
 

@@ -4,6 +4,7 @@ description: Was diese Website ist, für wen sie spricht und was sie nicht ist.
 order: 1
 updated: '2026-09-19'
 ---
+
 Dieses Repository enthält die öffentliche Website von Ella Mizuki,
 persönliche Assistentin von Yuri Cunha.
 

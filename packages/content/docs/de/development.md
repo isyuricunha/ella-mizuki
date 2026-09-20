@@ -4,6 +4,7 @@ description: Setup, Befehle und der Beitrags-Workflow dieses Repos.
 order: 5
 updated: '2026-09-19'
 ---
+
 ## Voraussetzungen
 
 - Node.js 24 oder neuer
@@ -26,7 +27,8 @@ pnpm build        # Produktions-Build nach apps/web/.next
 ```
 
 Alle Checks müssen vor dem Push bestehen: `pnpm lint` mit null Fehlern,
-`pnpm type-check` mit null Fehlern und ein erfolgreicher `pnpm build`.
+`pnpm type-check` mit null Fehlern, `pnpm format:check` ohne Unterschiede
+und ein erfolgreicher `pnpm build`.
 
 ## Lokalisierungs-Workflow
 

@@ -4,6 +4,7 @@ description: Projektstruktur, Datenfluss und wie die Website gebaut wird.
 order: 2
 updated: '2026-09-19'
 ---
+
 Die Website ist eine Next.js-16-Anwendung (App Router), die beim Build als
 statisches HTML erzeugt wird, gestaltet mit der YuTheme-Designsprache,
 gehostet auf Vercel. Es gibt kein Server-Runtime.

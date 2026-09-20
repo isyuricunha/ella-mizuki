@@ -4,6 +4,7 @@ description: Setup, commands, and contribution workflow for this repo.
 order: 5
 updated: '2026-09-19'
 ---
+
 ## Prerequisites
 
 - Node.js 24 or newer
@@ -26,7 +27,8 @@ pnpm build        # production build into apps/web/.next
 ```
 
 All checks must pass before pushing: `pnpm lint` with zero errors, `pnpm
-type-check` with zero errors, and a successful `pnpm build`.
+type-check` with zero errors, `pnpm format:check` with no diffs, and a
+successful `pnpm build`.
 
 ## Localization workflow
 

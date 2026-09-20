@@ -4,6 +4,7 @@ description: Setup, commandes et flux de contribution de ce dépôt.
 order: 5
 updated: '2026-09-19'
 ---
+
 ## Prérequis
 
 - Node.js 24 ou plus récent
@@ -26,7 +27,8 @@ pnpm build        # build de production dans apps/web/.next
 ```
 
 Tous les checks doivent passer avant le push : `pnpm lint` avec zéro
-erreur, `pnpm type-check` avec zéro erreur et un `pnpm build` réussi.
+erreur, `pnpm type-check` avec zéro erreur, `pnpm format:check` sans
+différence et un `pnpm build` réussi.
 
 ## Flux de localisation
 

@@ -18,7 +18,10 @@ describe('docs content', () => {
   it('every locale resolves all six docs with full frontmatter', async () => {
     for (const locale of locales) {
       const docs = await listDocs(locale)
-      expect(docs.map((d) => d.slug), `slug set mismatch in ${locale}`).toEqual([...DOC_SLUGS])
+      expect(
+        docs.map((d) => d.slug),
+        `slug set mismatch in ${locale}`,
+      ).toEqual([...DOC_SLUGS])
       for (const doc of docs) {
         expect(doc.title.trim().length, `${locale}/${doc.slug} title`).toBeGreaterThan(0)
         expect(doc.description.trim().length, `${locale}/${doc.slug} description`).toBeGreaterThan(

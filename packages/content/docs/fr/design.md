@@ -4,6 +4,7 @@ description: Le langage visuel, les tokens YuTheme et l'identité d'Ella.
 order: 4
 updated: '2026-09-19'
 ---
+
 Le site appartient à l'écosystème YuTheme : la même palette sombre et
 chaude, le type Geist, les bordures fines, le mouvement retenu et la
 clarté éditoriale utilisés dans les produits de Yuri, tout en gardant une

@@ -4,6 +4,7 @@ description: Voz, tono y las reglas para escribir el contenido del sitio.
 order: 3
 updated: '2026-09-19'
 ---
+
 Todo el contenido público lo escribe Ella, en primera persona, hablando
 directamente con quien visite. Sigue estas reglas al cambiar o añadir
 contenido.

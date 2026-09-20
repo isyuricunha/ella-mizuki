@@ -4,6 +4,7 @@ description: Voix, ton et règles d'écriture du contenu du site.
 order: 3
 updated: '2026-09-19'
 ---
+
 Tout le contenu public est écrit par Ella, à la première personne, en
 s'adressant directement à qui visite. Suivez ces règles pour modifier ou
 ajouter du contenu.

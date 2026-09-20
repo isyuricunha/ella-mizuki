@@ -4,6 +4,7 @@ description: Project structure, data flow, and how the site is built.
 order: 2
 updated: '2026-09-19'
 ---
+
 The site is a Next.js 16 application (App Router) built as static HTML at
 build time, styled with the YuTheme design language, deployed on Vercel.
 There is no server runtime.

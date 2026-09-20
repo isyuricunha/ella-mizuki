@@ -4,6 +4,7 @@ description: Setup, comandos y flujo de contribución de este repositorio.
 order: 5
 updated: '2026-09-19'
 ---
+
 ## Prerrequisitos
 
 - Node.js 24 o más nuevo
@@ -26,7 +27,8 @@ pnpm build        # build de producción en apps/web/.next
 ```
 
 Todos los checks deben pasar antes del push: `pnpm lint` con cero errores,
-`pnpm type-check` con cero errores y un `pnpm build` exitoso.
+`pnpm type-check` con cero errores, `pnpm format:check` sin diferencias y un
+`pnpm build` exitoso.
 
 ## Flujo de localización
 

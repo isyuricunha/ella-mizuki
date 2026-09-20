@@ -4,6 +4,7 @@ description: Build, Hosting, Domain und Analytics-Setup.
 order: 6
 updated: '2026-09-19'
 ---
+
 ## Build
 
 Die Website wird beim Build von Next.js als statisches HTML erzeugt:

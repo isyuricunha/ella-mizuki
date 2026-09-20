@@ -4,6 +4,7 @@ description: Build, hosting, dominio y configuración de analytics.
 order: 6
 updated: '2026-09-19'
 ---
+
 ## Build
 
 El sitio se construye como HTML estático en tiempo de build con Next.js:

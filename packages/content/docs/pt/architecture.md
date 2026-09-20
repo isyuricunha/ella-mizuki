@@ -4,6 +4,7 @@ description: Estrutura do projeto, fluxo de dados e como o site é construído.
 order: 2
 updated: '2026-09-19'
 ---
+
 O site é uma aplicação Next.js 16 (App Router) construída como HTML estático
 no build, estilizada com a linguagem de design YuTheme, hospedada na Vercel.
 Não há runtime de servidor.

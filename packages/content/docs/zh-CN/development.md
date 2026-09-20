@@ -4,6 +4,7 @@ description: 本仓库的设置、命令和贡献工作流。
 order: 5
 updated: '2026-09-19'
 ---
+
 ## 前置条件
 
 - Node.js 24 或更新
@@ -26,7 +27,7 @@ pnpm build        # 生产构建 → apps/web/.next
 ```
 
 推送前所有检查必须通过：`pnpm lint` 零错误、`pnpm type-check` 零错误、
-`pnpm build` 成功。
+`pnpm format:check` 无差异、`pnpm build` 成功。
 
 ## 本地化工作流
 

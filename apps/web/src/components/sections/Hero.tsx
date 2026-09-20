@@ -15,7 +15,8 @@ export function Hero() {
           </p>
 
           <h1 className="hero-title">
-            {t('hero.titleStart')} <span className="hero-accent">
+            {t('hero.titleStart')}{' '}
+            <span className="hero-accent">
               <em>{t('hero.titleAccent')}</em>.
             </span>
           </h1>

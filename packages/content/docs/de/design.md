@@ -4,6 +4,7 @@ description: Die visuelle Sprache, YuTheme-Tokens und Ellas Identität.
 order: 4
 updated: '2026-09-19'
 ---
+
 Die Website gehört zum YuTheme-Ökosystem: dieselbe warme dunkle Palette,
 der Geist-Schriftschnitt, feine Linien, zurückhaltende Bewegung und
 redaktionelle Klarheit aus Yuris Produkten, mit einer eigenen Identität.

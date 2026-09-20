@@ -30,6 +30,9 @@ pnpm build              # production build (static 60 routes)
 pnpm format:check       # prettier
 ```
 
+Node >= 24 is required (engines) and pnpm is pinned via `packageManager`
+(pnpm@12.3.4, enable with corepack).
+
 ## Rules
 
 - i18n: every user-visible string lives in `packages/i18n/messages/<locale>.json`.
@@ -54,6 +57,16 @@ pnpm format:check       # prettier
   support TS 7 yet.
 - Commit identity: `Ella Mizuki <ella@yuricunha.com>`.
 - Prose (any language): no em dashes, no en dashes, no double hyphens.
+
+## CI and deploy
+
+GitLab CI runs on every push: `quality` (pnpm install --frozen-lockfile,
+type-check, lint, test, format:check), then `build`, plus SAST and Secret
+Detection templates. A stale `pnpm-lock.yaml` fails the frozen install, so
+commit lockfile updates together with dependency bumps. After pushing,
+monitor the pipeline until it finishes. Deploy is on Vercel (project
+`ella-mizuki`): Next.js preset, `pnpm build`, static output, no server
+runtime.
 
 ## E2E
 

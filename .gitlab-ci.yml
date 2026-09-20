@@ -35,6 +35,8 @@ quality:
     - pnpm lint
     - pnpm test
     - pnpm format:check
+    - pnpm exec knip
+    - pnpm audit --prod
 
 build:
   <<: *pnpm-setup

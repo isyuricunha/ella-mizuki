@@ -61,8 +61,8 @@ Node >= 24 is required (engines) and pnpm is pinned via `packageManager`
 ## CI and deploy
 
 GitLab CI runs on every push: `quality` (pnpm install --frozen-lockfile,
-type-check, lint, test, format:check), then `build`, plus SAST and Secret
-Detection templates. A stale `pnpm-lock.yaml` fails the frozen install, so
+type-check, lint, test, format:check, knip, pnpm audit --prod), then `build`,
+plus SAST and Secret Detection templates. A stale `pnpm-lock.yaml` fails the frozen install, so
 commit lockfile updates together with dependency bumps. After pushing,
 monitor the pipeline until it finishes. Deploy is on Vercel (project
 `ella-mizuki`): Next.js preset, `pnpm build`, static output, no server

@@ -2,7 +2,7 @@
 title: 架构
 description: 项目结构、数据流以及网站如何构建。
 order: 2
-updated: '2026-09-19'
+updated: '2026-09-20'
 ---
 
 这个网站是一个 Next.js 16（App Router）应用，在构建时生成静态 HTML，
@@ -66,6 +66,8 @@ packages/
   提供英文版本作为回退。
 - 路由是静态的：在构建时通过 `generateStaticParams` 预渲染每种语言和
   每个文档 slug。
+- 元数据和 JSON-LD 描述均已本地化：每个页面的 schema 使用该语言的翻译
+  摘要。
 
 ## 文档管线
 

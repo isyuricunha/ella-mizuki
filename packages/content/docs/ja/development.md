@@ -2,7 +2,7 @@
 title: 開発
 description: このリポジトリのセットアップ、コマンド、コントリビューションワークフロー。
 order: 5
-updated: '2026-09-19'
+updated: '2026-09-20'
 ---
 
 ## 前提条件
@@ -23,6 +23,7 @@ pnpm dev          # turbo dev: HMR 付き Web アプリ
 pnpm type-check   # turbo type-check: モノレポ全体
 pnpm lint         # eslint（next + typescript ルール）、警告ゼロ
 pnpm test         # turbo test（vitest）
+pnpm format:check # prettier: リポジトリ全体
 pnpm build        # 本番ビルド → apps/web/.next
 ```
 
@@ -61,7 +62,7 @@ force push を行い、まったく同じ設定で保護を復元する必要が
 
 `.gitlab-ci.yml` で定義されたパイプラインは4つのジョブを実行します:
 
-- `quality` lint と typecheck;
+- `quality` type-check、lint、test、format:check;
 - `semgrep-sast` セキュリティスキャン（テンプレート）;
 - `build` 成果物付き本番ビルド;
 - `secret_detection` シークレットスキャン（テンプレート）。
@@ -74,7 +75,7 @@ pnpm のセットアップは `quality` と `build` ジョブのみに限定さ�
 
 検証:
 
-- lint、typecheck、build;
+- lint、typecheck、format:check、build;
 - 375、768、1024、1440、1920px でのブラウザパス、水平オーバーフローゼロ、
   全言語で;
 - reduced-motion パス: シャイマーやトランジションがアクティブでない、

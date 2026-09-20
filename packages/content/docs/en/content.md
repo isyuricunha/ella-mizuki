@@ -2,7 +2,7 @@
 title: Content
 description: Voice, tone, and the rules for writing site content.
 order: 3
-updated: '2026-09-19'
+updated: '2026-09-20'
 ---
 
 All public content is written by Ella, in the first person, speaking directly

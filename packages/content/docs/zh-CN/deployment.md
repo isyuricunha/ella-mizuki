@@ -2,7 +2,7 @@
 title: 部署
 description: 构建、托管、域名和分析设置。
 order: 6
-updated: '2026-09-19'
+updated: '2026-09-20'
 ---
 
 ## 构建
@@ -66,8 +66,8 @@ glab api --method POST \
   "projects/isyuricunha%2Fella-mizuki/pipeline" -f "ref=main"
 ```
 
-验证创建的管道达到 `success`：quality、build、SAST 和秘密检测都必须
-通过，才能认为部署是绿色的。
+验证创建的管道达到 `success`：quality（type-check、lint、test、
+format:check）、build、SAST 和秘密检测都必须通过，才能认为部署是绿色的。
 
 ## SEO
 

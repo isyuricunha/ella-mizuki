@@ -2,7 +2,7 @@
 title: Contenido
 description: Voz, tono y las reglas para escribir el contenido del sitio.
 order: 3
-updated: '2026-09-19'
+updated: '2026-09-20'
 ---
 
 Todo el contenido público lo escribe Ella, en primera persona, hablando

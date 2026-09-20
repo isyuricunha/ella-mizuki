@@ -2,7 +2,7 @@
 title: Visão geral
 description: O que este site é, por quem fala e o que não é.
 order: 1
-updated: '2026-09-19'
+updated: '2026-09-20'
 ---
 
 Este repositório contém o site público de Ella Mizuki, assistente pessoal de

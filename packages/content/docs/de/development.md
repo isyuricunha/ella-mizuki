@@ -2,7 +2,7 @@
 title: Entwicklung
 description: Setup, Befehle und der Beitrags-Workflow dieses Repos.
 order: 5
-updated: '2026-09-19'
+updated: '2026-09-20'
 ---
 
 ## Voraussetzungen
@@ -23,6 +23,7 @@ pnpm dev          # turbo dev: Web-App mit HMR
 pnpm type-check   # turbo type-check über das ganze Monorepo
 pnpm lint         # eslint (next + typescript Regeln), null Warnings
 pnpm test         # turbo test (vitest)
+pnpm format:check # prettier über das ganze Repo
 pnpm build        # Produktions-Build nach apps/web/.next
 ```
 
@@ -64,7 +65,7 @@ und ihn mit exakt denselben Einstellungen wiederherzustellen.
 
 Die in `.gitlab-ci.yml` definierte Pipeline führt vier Jobs aus:
 
-- `quality` Lint und Typecheck;
+- `quality` Typecheck, Lint, Test und Format:check;
 - `semgrep-sast` Sicherheits-Scan (Template);
 - `build` Produktions-Build mit Artefakt;
 - `secret_detection` Secret-Scan (Template).
@@ -77,7 +78,7 @@ nicht erben.
 
 Die Validierung ist:
 
-- Lint, Typecheck, Build;
+- Lint, Typecheck, Format:check, Build;
 - Browser-Durchlauf bei 375, 768, 1024, 1440 und 1920px mit null
   horizontalem Overflow, in allen Sprachen;
 - Reduced-Motion-Durchlauf: kein Shimmer, keine aktiven Übergänge, Inhalt

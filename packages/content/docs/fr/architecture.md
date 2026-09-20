@@ -2,7 +2,7 @@
 title: Architecture
 description: Structure du projet, flux de données et construction du site.
 order: 2
-updated: '2026-09-19'
+updated: '2026-09-20'
 ---
 
 Le site est une application Next.js 16 (App Router) construite en HTML
@@ -68,6 +68,8 @@ packages/
   langue n'a pas de fichier, la version anglaise est servie en fallback.
 - Les routes sont statiques : chaque langue et chaque slug de doc est
   pré-rendu au build via `generateStaticParams`.
+- Les métadonnées et les descriptions JSON-LD sont localisées : le schéma de
+  chaque page utilise le résumé traduit de la langue.
 
 ## Pipeline des docs
 

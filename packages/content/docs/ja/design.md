@@ -2,7 +2,7 @@
 title: デザイン
 description: ビジュアル言語、YuTheme トークン、Ella のアイデンティティ。
 order: 4
-updated: '2026-09-19'
+updated: '2026-09-20'
 ---
 
 このサイトは YuTheme エコシステムに属しています。Yuri のプロダクト群で

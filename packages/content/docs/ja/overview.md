@@ -2,7 +2,7 @@
 title: 概要
 description: このサイトが何か、誰のために語るか、何でないか。
 order: 1
-updated: '2026-09-19'
+updated: '2026-09-20'
 ---
 
 このリポジトリには、Yuri Cunha のパーソナルアシスタントである Ella

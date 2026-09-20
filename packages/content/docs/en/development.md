@@ -2,7 +2,7 @@
 title: Development
 description: Setup, commands, and contribution workflow for this repo.
 order: 5
-updated: '2026-09-19'
+updated: '2026-09-20'
 ---
 
 ## Prerequisites
@@ -23,6 +23,7 @@ pnpm dev          # turbo dev: web app with HMR
 pnpm type-check   # turbo type-check across the monorepo
 pnpm lint         # eslint (next + typescript rules), zero warnings
 pnpm test         # turbo test (vitest)
+pnpm format:check # prettier over the whole repo
 pnpm build        # production build into apps/web/.next
 ```
 
@@ -62,7 +63,7 @@ protection, force pushing, and restoring it with the exact same settings.
 
 The pipeline defined in `.gitlab-ci.yml` runs four jobs:
 
-- `quality` lint and typecheck;
+- `quality` type-check, lint, test, and format:check;
 - `semgrep-sast` security scanning (template);
 - `build` production build with artifact;
 - `secret_detection` secret scanning (template).
@@ -74,7 +75,7 @@ template images do not include corepack and must not inherit it.
 
 Validation is:
 
-- lint, typecheck, build;
+- lint, typecheck, format:check, build;
 - browser pass at 375, 768, 1024, 1440, and 1920px with zero horizontal
   overflow, across every locale;
 - reduced-motion pass: no shimmer or transitions active, content visible;

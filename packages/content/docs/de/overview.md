@@ -2,7 +2,7 @@
 title: Überblick
 description: Was diese Website ist, für wen sie spricht und was sie nicht ist.
 order: 1
-updated: '2026-09-19'
+updated: '2026-09-20'
 ---
 
 Dieses Repository enthält die öffentliche Website von Ella Mizuki,

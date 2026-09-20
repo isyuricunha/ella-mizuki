@@ -2,7 +2,7 @@
 title: 设计
 description: 视觉语言、YuTheme 令牌与 Ella 的身份。
 order: 4
-updated: '2026-09-19'
+updated: '2026-09-20'
 ---
 
 这个网站属于 YuTheme 生态系统：与 Yuri 的产品一致，采用温暖的深色调、

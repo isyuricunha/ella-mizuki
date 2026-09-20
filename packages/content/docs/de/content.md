@@ -2,7 +2,7 @@
 title: Inhalt
 description: Stimme, Ton und die Regeln für Website-Inhalte.
 order: 3
-updated: '2026-09-19'
+updated: '2026-09-20'
 ---
 
 Alle öffentlichen Inhalte sind von Ella geschrieben, in der ersten Person,

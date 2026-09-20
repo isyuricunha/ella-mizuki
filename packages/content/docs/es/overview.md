@@ -2,7 +2,7 @@
 title: Resumen
 description: Qué es este sitio, por quién habla y qué no es.
 order: 1
-updated: '2026-09-19'
+updated: '2026-09-20'
 ---
 
 Este repositorio contiene el sitio público de Ella Mizuki, asistente

@@ -2,7 +2,7 @@
 title: 开发
 description: 本仓库的设置、命令和贡献工作流。
 order: 5
-updated: '2026-09-19'
+updated: '2026-09-20'
 ---
 
 ## 前置条件
@@ -23,6 +23,7 @@ pnpm dev          # turbo dev：带 HMR 的 Web 应用
 pnpm type-check   # turbo type-check：整个单体仓库
 pnpm lint         # eslint（next + typescript 规则），零警告
 pnpm test         # turbo test（vitest）
+pnpm format:check # prettier：整个仓库
 pnpm build        # 生产构建 → apps/web/.next
 ```
 
@@ -59,7 +60,7 @@ Co-authored-by: Ella Mizuki
 
 `.gitlab-ci.yml` 中定义的管道运行四个作业：
 
-- `quality` lint 和 typecheck；
+- `quality` type-check、lint、test 和 format:check；
 - `semgrep-sast` 安全扫描（模板）；
 - `build` 带产物的生产构建；
 - `secret_detection` 秘密扫描（模板）。
@@ -71,7 +72,7 @@ corepack，不得继承它。
 
 验证：
 
-- lint、typecheck、build；
+- lint、typecheck、format:check 和 build；
 - 在 375、768、1024、1440 和 1920px 宽度下进行浏览器检查，所有语言
   零水平溢出；
 - 减少动态效果检查：没有微光或转场生效，内容可见；

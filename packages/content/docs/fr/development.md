@@ -2,7 +2,7 @@
 title: Développement
 description: Setup, commandes et flux de contribution de ce dépôt.
 order: 5
-updated: '2026-09-19'
+updated: '2026-09-20'
 ---
 
 ## Prérequis
@@ -23,6 +23,7 @@ pnpm dev          # turbo dev : app web avec HMR
 pnpm type-check   # turbo type-check sur tout le monorepo
 pnpm lint         # eslint (règles next + typescript), zéro warning
 pnpm test         # turbo test (vitest)
+pnpm format:check # prettier sur tout le repo
 pnpm build        # build de production dans apps/web/.next
 ```
 
@@ -65,7 +66,7 @@ push et de la restaurer avec exactement les mêmes réglages.
 
 Le pipeline défini dans `.gitlab-ci.yml` exécute quatre jobs :
 
-- `quality` lint et typecheck ;
+- `quality` type-check, lint, test et format:check ;
 - `semgrep-sast` scan de sécurité (template) ;
 - `build` build de production avec artefact ;
 - `secret_detection` scan de secrets (template).
@@ -78,7 +79,7 @@ l'hériter.
 
 La validation est :
 
-- lint, typecheck, build ;
+- lint, typecheck, format:check et build ;
 - passage navigateur à 375, 768, 1024, 1440 et 1920px avec zéro overflow
   horizontal, dans toutes les langues ;
 - passage reduced motion : pas de shimmer ni de transitions actives,

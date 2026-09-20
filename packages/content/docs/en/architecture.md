@@ -2,7 +2,7 @@
 title: Architecture
 description: Project structure, data flow, and how the site is built.
 order: 2
-updated: '2026-09-19'
+updated: '2026-09-20'
 ---
 
 The site is a Next.js 16 application (App Router) built as static HTML at
@@ -67,6 +67,8 @@ packages/
   is missing a file, the English version is served as fallback.
 - Routes are static: every locale and every doc slug is prerendered at
   build time through `generateStaticParams`.
+- Metadata and JSON-LD descriptions are localized: the schema on each page
+  uses the locale's translated summary.
 
 ## Docs pipeline
 

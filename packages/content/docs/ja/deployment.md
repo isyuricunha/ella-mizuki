@@ -2,7 +2,7 @@
 title: デプロイ
 description: ビルド、ホスティング、ドメイン、アナリティクス設定。
 order: 6
-updated: '2026-09-19'
+updated: '2026-09-20'
 ---
 
 ## ビルド
@@ -71,8 +71,8 @@ glab api --method POST \
 ```
 
 作成されたパイプラインが `success` に到達することを確認します:
-quality、build、SAST、secret detection がすべて通ってから、デプロイを
-グリーンと見なします。
+quality（type-check、lint、test、format:check）、build、SAST、secret
+detection がすべて通ってから、デプロイをグリーンと見なします。
 
 ## SEO
 

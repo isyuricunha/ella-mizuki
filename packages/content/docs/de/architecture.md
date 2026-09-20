@@ -2,7 +2,7 @@
 title: Architektur
 description: Projektstruktur, Datenfluss und wie die Website gebaut wird.
 order: 2
-updated: '2026-09-19'
+updated: '2026-09-20'
 ---
 
 Die Website ist eine Next.js-16-Anwendung (App Router), die beim Build als
@@ -68,6 +68,8 @@ packages/
   Sprache eine Datei, wird die englische Version als Fallback geliefert.
 - Die Routen sind statisch: jede Sprache und jeder Doc-Slug wird beim Build
   über `generateStaticParams` vorgerendert.
+- Metadaten und JSON-LD-Beschreibungen sind lokalisiert: das Schema jeder Seite
+  verwendet die übersetzte Kurzbeschreibung der Sprache.
 
 ## Docs-Pipeline
 

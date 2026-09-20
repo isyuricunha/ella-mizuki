@@ -2,7 +2,7 @@
 title: Deployment
 description: Build, Hosting, Domain und Analytics-Setup.
 order: 6
-updated: '2026-09-19'
+updated: '2026-09-20'
 ---
 
 ## Build
@@ -70,9 +70,9 @@ glab api --method POST \
   "projects/isyuricunha%2Fella-mizuki/pipeline" -f "ref=main"
 ```
 
-Prüfen, dass die erzeugte Pipeline `success` erreicht: quality, build,
-SAST und Secret Detection müssen alle bestehen, bevor der Deploy als grün
-gilt.
+Prüfen, dass die erzeugte Pipeline `success` erreicht: quality (type-check,
+lint, test, format:check), build, SAST und Secret Detection müssen alle
+bestehen, bevor der Deploy als grün gilt.
 
 ## SEO
 

@@ -2,7 +2,7 @@
 title: Design
 description: Le langage visuel, les tokens YuTheme et l'identité d'Ella.
 order: 4
-updated: '2026-09-19'
+updated: '2026-09-20'
 ---
 
 Le site appartient à l'écosystème YuTheme : la même palette sombre et

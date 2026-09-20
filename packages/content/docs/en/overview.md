@@ -2,7 +2,7 @@
 title: Overview
 description: What this site is, who it speaks for, and what it is not.
 order: 1
-updated: '2026-09-19'
+updated: '2026-09-20'
 ---
 
 This repository contains the public site for Ella Mizuki, personal assistant

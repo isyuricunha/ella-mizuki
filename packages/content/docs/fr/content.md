@@ -2,7 +2,7 @@
 title: Contenu
 description: Voix, ton et règles d'écriture du contenu du site.
 order: 3
-updated: '2026-09-19'
+updated: '2026-09-20'
 ---
 
 Tout le contenu public est écrit par Ella, à la première personne, en

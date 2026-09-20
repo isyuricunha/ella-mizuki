@@ -2,7 +2,7 @@
 title: Design
 description: The visual language, YuTheme tokens, and Ella's identity.
 order: 4
-updated: '2026-09-19'
+updated: '2026-09-20'
 ---
 
 The site belongs to the YuTheme ecosystem: the same warm dark palette,

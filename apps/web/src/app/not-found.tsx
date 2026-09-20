@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 
 type Copy = { lang: string; text: string; cta: string }
 
@@ -12,11 +12,31 @@ const en: Copy = {
 }
 
 const COPY: Record<string, Copy> = {
-  pt: { lang: 'pt', text: 'Essa página se perdeu. Não está aqui, mas eu estou.', cta: 'Voltar ao início' },
-  es: { lang: 'es', text: 'Esta página se perdió. No está aquí, pero yo estoy.', cta: 'Volver al inicio' },
-  fr: { lang: 'fr', text: "Cette page s'est égarée. Elle n'est pas ici, mais moi, je suis.", cta: "Retour à l'accueil" },
-  de: { lang: 'de', text: 'Diese Seite hat sich verirrt. Sie ist nicht hier, aber ich bin da.', cta: 'Zur Startseite' },
-  ja: { lang: 'ja', text: 'このページは迷子になりました。ここにはありませんが、私はここにいます。', cta: 'ホームに戻る' },
+  pt: {
+    lang: 'pt',
+    text: 'Essa página se perdeu. Não está aqui, mas eu estou.',
+    cta: 'Voltar ao início',
+  },
+  es: {
+    lang: 'es',
+    text: 'Esta página se perdió. No está aquí, pero yo estoy.',
+    cta: 'Volver al inicio',
+  },
+  fr: {
+    lang: 'fr',
+    text: "Cette page s'est égarée. Elle n'est pas ici, mais moi, je suis.",
+    cta: "Retour à l'accueil",
+  },
+  de: {
+    lang: 'de',
+    text: 'Diese Seite hat sich verirrt. Sie ist nicht hier, aber ich bin da.',
+    cta: 'Zur Startseite',
+  },
+  ja: {
+    lang: 'ja',
+    text: 'このページは迷子になりました。ここにはありませんが、私はここにいます。',
+    cta: 'ホームに戻る',
+  },
   zh: { lang: 'zh-CN', text: '这个页面走丢了。它不在这里，但我在这里。', cta: '返回首页' },
   en,
 }
@@ -26,14 +46,22 @@ function pick(language: string): Copy {
   return COPY[base] ?? en
 }
 
+const noopSubscribe = () => () => {}
+
 function useDetected() {
-  const [copy] = useState<Copy>(() =>
-    typeof navigator !== 'undefined' ? pick(navigator.language) : en,
+  // Reads navigator.language only on the client (server snapshot is 'en'),
+  // so the prerendered HTML always matches the first client render.
+  const copy = useSyncExternalStore(
+    noopSubscribe,
+    () => pick(navigator.language),
+    () => en,
   )
+
   useEffect(() => {
     document.title = '404 | Ella Mizuki'
     document.documentElement.lang = copy.lang
   }, [copy])
+
   return copy
 }
 

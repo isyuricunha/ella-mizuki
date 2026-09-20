@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/knip/schema-jsonc.json",
+  "ignore": ["packages/tsconfig/nextjs.json"],
+  "workspaces": {
+    "apps/web": {
+      "project": ["src/**/*.{ts,tsx}", "test/**/*.test.ts"]
+    }
+  }
+}

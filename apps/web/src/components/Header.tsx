@@ -75,9 +75,7 @@ export function Header() {
 
     const update = () => {
       navLinks = document.querySelectorAll<HTMLAnchorElement>('a[data-nav-link]')
-      const sections = document.querySelectorAll<HTMLElement>(
-        'main section[id]:not([id="top"])',
-      )
+      const sections = document.querySelectorAll<HTMLElement>('main section[id]:not([id="top"])')
       const probe = window.scrollY + window.innerHeight * 0.4
       let current: string | null = null
       sections.forEach((section) => {
@@ -99,7 +97,11 @@ export function Header() {
     <>
       <header className="site-header">
         <div className="container header-inner">
-          <Link className="wordmark" href="/" aria-label={t('header.backToTop', { name: SITE.name })}>
+          <Link
+            className="wordmark"
+            href="/"
+            aria-label={t('header.backToTop', { name: SITE.name })}
+          >
             <span className="wordmark-mark" aria-hidden="true">
               E
             </span>
@@ -110,15 +112,9 @@ export function Header() {
             <ul>
               {NAV.map((item) => (
                 <li key={item.key}>
-                  {item.key === 'docs' ? (
-                    <Link href="/docs" data-nav-link={item.href}>
-                      {t(`nav.${item.key}`)}
-                    </Link>
-                  ) : (
-                    <a href={item.href} data-nav-link={item.href}>
-                      {t(`nav.${item.key}`)}
-                    </a>
-                  )}
+                  <Link href={item.href} data-nav-link={item.href}>
+                    {t(`nav.${item.key}`)}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -138,21 +134,22 @@ export function Header() {
         </div>
       </header>
 
-      {open && <div className="mobile-backdrop" data-mobile-backdrop onClick={() => setOpen(false)} />}
-      <div className="mobile-menu" id="mobile-menu" data-mobile-menu={open ? '' : undefined} hidden={!open}>
+      {open && (
+        <div className="mobile-backdrop" data-mobile-backdrop onClick={() => setOpen(false)} />
+      )}
+      <div
+        className="mobile-menu"
+        id="mobile-menu"
+        data-mobile-menu={open ? '' : undefined}
+        hidden={!open}
+      >
         <nav aria-label={t('header.ariaMobile')}>
           <ul>
             {NAV.map((item) => (
               <li key={item.key}>
-                {item.key === 'docs' ? (
-                  <Link href="/docs" data-nav-link={item.href} onClick={() => setOpen(false)}>
-                    {t(`nav.${item.key}`)}
-                  </Link>
-                ) : (
-                  <a href={item.href} data-nav-link={item.href} onClick={() => setOpen(false)}>
-                    {t(`nav.${item.key}`)}
-                  </a>
-                )}
+                <Link href={item.href} data-nav-link={item.href} onClick={() => setOpen(false)}>
+                  {t(`nav.${item.key}`)}
+                </Link>
               </li>
             ))}
           </ul>

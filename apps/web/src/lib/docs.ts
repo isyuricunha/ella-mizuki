@@ -15,7 +15,10 @@ export async function listDocsFor(locale: string): Promise<Doc[]> {
   return listDocs(locale)
 }
 
-export async function getDocHtml(locale: string, slug: string): Promise<{ doc: Doc; html: string } | null> {
+export async function getDocHtml(
+  locale: string,
+  slug: string,
+): Promise<{ doc: Doc; html: string } | null> {
   const doc = await getDoc(locale, slug)
   if (!doc) return null
 
@@ -31,8 +34,36 @@ export async function getDocHtml(locale: string, slug: string): Promise<{ doc: D
       behavior: 'wrap',
       properties: { 'aria-hidden': 'true', tabIndex: -1 },
     })
+    .use(() => (tree: unknown) => prefixDocLinks(tree, locale))
     .use(rehypeStringify)
     .process(doc.content)
 
   return { doc, html: String(file) }
+}
+
+/**
+ * Rewrites internal `/docs/<slug>` hrefs to include the current locale prefix
+ * (e.g. `/de/docs/design`), so cross-doc links keep the reader in their
+ * language. English is the default locale and stays unprefixed.
+ */
+function prefixDocLinks(tree: unknown, locale: string): void {
+  if (locale === 'en') return
+  const prefix = `/${locale}`
+  const visit = (node: unknown): void => {
+    if (!node || typeof node !== 'object') return
+    const n = node as {
+      type?: unknown
+      tagName?: unknown
+      properties?: Record<string, unknown>
+      children?: unknown[]
+    }
+    if (n.type === 'element' && n.tagName === 'a' && n.properties) {
+      const href = n.properties.href
+      if (typeof href === 'string' && href.startsWith('/docs/')) {
+        n.properties.href = `${prefix}${href}`
+      }
+    }
+    for (const child of n.children ?? []) visit(child)
+  }
+  visit(tree)
 }

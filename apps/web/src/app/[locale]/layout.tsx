@@ -9,8 +9,9 @@ import { Boot } from '@/components/Boot'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { SITE } from '@/data/site'
-import { isLocale, locales } from '@ellamizuki/i18n'
+import { isLocale } from '@ellamizuki/i18n'
 import { routing } from '@/i18n/routing'
+import { localeHref } from '@/lib/metadata'
 
 import './globals.css'
 
@@ -43,7 +44,6 @@ export async function generateMetadata({
   const { locale } = await params
   if (!isLocale(locale)) return {}
   const t = await getTranslations({ locale, namespace: 'meta' })
-  const siteUrl = locale === 'en' ? SITE.url : `${SITE.url}/${locale}`
 
   return {
     title: {
@@ -59,18 +59,12 @@ export async function generateMetadata({
       'max-snippet': -1,
       'max-video-preview': -1,
     },
-    alternates: {
-      canonical: siteUrl,
-      languages: Object.fromEntries(
-        locales.map((l) => [l, l === 'en' ? SITE.url : `${SITE.url}/${l}`]),
-      ),
-    },
     openGraph: {
       type: 'website',
       siteName: SITE.name,
       title: SITE.name,
       description: t('description'),
-      url: siteUrl,
+      url: localeHref(locale),
       images: [{ url: '/og.png', width: 1200, height: 630, alt: t('ogImageAlt') }],
       locale,
     },
@@ -95,6 +89,7 @@ export default async function LocaleLayout({
   setRequestLocale(locale)
 
   const messages = await getMessages()
+  const t = await getTranslations({ locale, namespace: 'a11y' })
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -141,7 +136,7 @@ export default async function LocaleLayout({
       </head>
       <body>
         <a className="skip-link" href="#main">
-          Skip to content
+          {t('skipToContent')}
         </a>
         <NextIntlClientProvider messages={messages}>
           <Boot />

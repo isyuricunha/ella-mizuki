@@ -5,7 +5,14 @@ import tseslint from 'typescript-eslint'
 import globals from 'globals'
 
 export default defineConfig([
-  globalIgnores(['**/node_modules/**', '**/.next/**', '**/out/**', '**/dist/**', '**/.astro/**']),
+  globalIgnores([
+    '**/node_modules/**',
+    '**/.next/**',
+    '**/.vercel/**',
+    '**/out/**',
+    '**/dist/**',
+    '**/.astro/**',
+  ]),
   js.configs.recommended,
   ...nextVitals,
   ...tseslint.configs.recommended,

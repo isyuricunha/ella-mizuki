@@ -1,0 +1,6 @@
+# Lockfiles and generated artifacts (Prettier must never touch these)
+pnpm-lock.yaml
+apps/web/.next/
+apps/web/.vercel/
+.turbo/
+.qa/

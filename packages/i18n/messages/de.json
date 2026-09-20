@@ -124,5 +124,8 @@
   "notFound": {
     "text": "Diese Seite hat sich verirrt. Sie ist nicht hier, aber ich bin da.",
     "cta": "Zur Startseite"
+  },
+  "a11y": {
+    "skipToContent": "Zum Inhalt springen"
   }
 }

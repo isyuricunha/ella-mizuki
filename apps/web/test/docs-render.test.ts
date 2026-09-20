@@ -8,7 +8,9 @@ describe('docs rendering pipeline', () => {
       const result = await getDocHtml(locale, 'overview')
       expect(result, `overview in ${locale}`).not.toBeNull()
       expect(result!.html, `overview html in ${locale}`).toContain('<h2')
-      expect(result!.html, `unsafe markup in ${locale}`).not.toMatch(/<script|onerror=|javascript:/i)
+      expect(result!.html, `unsafe markup in ${locale}`).not.toMatch(
+        /<script|onerror=|javascript:/i,
+      )
     }
   })
 
@@ -20,8 +22,21 @@ describe('docs rendering pipeline', () => {
   it('lists the six docs per locale through the app loader', async () => {
     const list = await listDocsFor('en')
     expect(list).toHaveLength(6)
-    expect(list.map((doc) => doc.slug)).toEqual(
-      ['overview', 'architecture', 'content', 'design', 'development', 'deployment'],
-    )
+    expect(list.map((doc) => doc.slug)).toEqual([
+      'overview',
+      'architecture',
+      'content',
+      'design',
+      'development',
+      'deployment',
+    ])
+  })
+
+  it('prefixes internal /docs links with the locale (except en)', async () => {
+    const en = await getDocHtml('en', 'architecture')
+    const pt = await getDocHtml('pt', 'architecture')
+    expect(en!.html).toContain('href="/docs/design"')
+    expect(pt!.html).toContain('href="/pt/docs/design"')
+    expect(pt!.html).not.toContain('href="/docs/design"')
   })
 })

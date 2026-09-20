@@ -55,7 +55,7 @@ export function Footer() {
             <ul>
               {NAV.map((item) => (
                 <li key={item.key}>
-                  <a href={item.href}>{t(`nav.${item.key}`)}</a>
+                  <Link href={item.href}>{t(`nav.${item.key}`)}</Link>
                 </li>
               ))}
               <li>
@@ -66,7 +66,7 @@ export function Footer() {
         </div>
 
         <div className="footer-meta">
-          <p>{t('footer.meta', { year, name: SITE.name })}</p>
+          <p suppressHydrationWarning>{t('footer.meta', { year, name: SITE.name })}</p>
           <p className="label-mono">{t('footer.tags')}</p>
         </div>
       </div>

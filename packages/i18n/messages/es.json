@@ -124,5 +124,8 @@
   "notFound": {
     "text": "Esta página se perdió. No está aquí, pero yo estoy.",
     "cta": "Volver al inicio"
+  },
+  "a11y": {
+    "skipToContent": "Saltar al contenido"
   }
 }

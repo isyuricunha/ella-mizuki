@@ -14,7 +14,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 
-export const ICONS = {
+const ICONS = {
   'arrow-right': ArrowRight,
   'arrow-up-right': ArrowUpRight,
   code: Code,
@@ -50,7 +50,12 @@ export function Icon({ name, size = 'md', label, className }: IconProps) {
 
   if (label) {
     return (
-      <span {...common} className={common.className + (className ? ` ${className}` : '')} role="img" aria-label={label}>
+      <span
+        {...common}
+        className={common.className + (className ? ` ${className}` : '')}
+        role="img"
+        aria-label={label}
+      >
         <Cmp />
       </span>
     )

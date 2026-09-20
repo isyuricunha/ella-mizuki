@@ -992,6 +992,17 @@ body.menu-open .nav-toggle .icon:nth-child(2) {
   color: var(--action-primary);
 }
 
+/* Lock background scroll while the sheet is open (mobile only) */
+@media (max-width: 899px) {
+  html:has(body.menu-open) {
+    overflow: hidden;
+  }
+
+  body.menu-open {
+    overflow: hidden;
+  }
+}
+
 @media (min-width: 900px) {
   .nav-desktop {
     display: block;

@@ -20,7 +20,7 @@
   --text-primary: #f4f1e8;
   --text-strong: #fffdf7;
   --text-secondary: #b8b2a4;
-  --text-tertiary: #827c70;
+  --text-tertiary: #8d877b;
   --text-dim: #5f5a50;
 
   --action-primary: #d6a84f;
@@ -1129,7 +1129,7 @@ body.menu-open .nav-toggle .icon:nth-child(2) {
   gap: 0.5rem;
   padding-top: 2rem;
   border-top: 1px solid var(--border-faint);
-  color: var(--text-dim);
+  color: var(--text-tertiary);
   font-size: 0.8125rem;
 }
 
@@ -1562,6 +1562,10 @@ body.menu-open .nav-toggle .icon:nth-child(2) {
   border-color: var(--border-default);
 }
 
+.doc-nav-link:hover .doc-nav-direction {
+  color: var(--text-secondary);
+}
+
 .doc-nav-link-next {
   text-align: right;
   align-items: flex-end;
@@ -1593,6 +1597,15 @@ body.menu-open .nav-toggle .icon:nth-child(2) {
   letter-spacing: -0.03em;
   color: var(--text-strong);
   max-width: 26rem;
+  margin: 1rem 0 0;
+}
+
+.not-found-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text-strong);
   margin: 1rem 0 0;
 }
 

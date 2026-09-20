@@ -24,7 +24,7 @@ Valeurs canoniques YuTheme, définies dans
 `apps/web/src/app/[locale]/globals.css` :
 
 - canvas `#1a1813`, surface `#191811`, raised `#1f1d17`
-- texte primaire `#f4f1e8`, secondaire `#b8b2a4`, tertiaire `#827c70`
+- texte primaire `#f4f1e8`, secondaire `#b8b2a4`, tertiaire `#8d877b`
 - doré d'accent `#d6a84f`, hover `#e0b760`
 - bordures alpha chaudes : faint 0.06, subtle 0.08, défaut 0.14, strong
   0.22

@@ -22,7 +22,7 @@ Canonical YuTheme values, defined in
 `apps/web/src/app/[locale]/globals.css`:
 
 - canvas `#1a1813`, surface `#191811`, raised `#1f1d17`
-- text primary `#f4f1e8`, secondary `#b8b2a4`, tertiary `#827c70`
+- text primary `#f4f1e8`, secondary `#b8b2a4`, tertiary `#8d877b`
 - accent gold `#d6a84f`, hover `#e0b760`
 - warm alpha borders: faint 0.06, subtle 0.08, default 0.14, strong 0.22
 - radii 4/6/8px, transition 160ms cubic-bezier(0.2, 0, 0, 1)

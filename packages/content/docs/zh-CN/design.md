@@ -20,7 +20,7 @@ Ella 的标志是一个方形金色「E」（用于页头和 favicon），外加
 规范 YuTheme 值，定义于 `apps/web/src/app/[locale]/globals.css`：
 
 - canvas `#1a1813`、surface `#191811`、raised `#1f1d17`
-- 文本主色 `#f4f1e8`、次级 `#b8b2a4`、第三级 `#827c70`
+- 文本主色 `#f4f1e8`、次级 `#b8b2a4`、第三级 `#8d877b`
 - 强调金色 `#d6a84f`、悬停 `#e0b760`
 - 暖色 alpha 边框：微弱 0.06、次要 0.08、默认 0.14、强烈 0.22
 - 圆角 4/6/8px，过渡 160ms cubic-bezier(0.2, 0, 0, 1)

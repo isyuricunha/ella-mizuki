@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 
 import { Icon } from '@/components/Icon'
@@ -24,11 +24,15 @@ const NAV: NavItem[] = [
 export function Header() {
   const t = useTranslations()
   const [open, setOpen] = useState(false)
+  const toggleRef = useRef<HTMLButtonElement | null>(null)
 
   // Menu close on Escape; body class while open.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && open) setOpen(false)
+      if (event.key === 'Escape' && open) {
+        setOpen(false)
+        toggleRef.current?.focus()
+      }
     }
     document.addEventListener('keydown', onKey)
     document.body.classList.toggle('menu-open', open)
@@ -36,6 +40,32 @@ export function Header() {
       document.removeEventListener('keydown', onKey)
       document.body.classList.remove('menu-open')
     }
+  }, [open])
+
+  // Keep keyboard focus inside the open mobile menu: land on the first item
+  // when it opens, cycle Tab between first and last while it stays open.
+  useEffect(() => {
+    if (!open) return
+    const menu = document.getElementById('mobile-menu')
+    if (!menu) return
+    const items = () => Array.from(menu.querySelectorAll<HTMLElement>('a[href]'))
+    items()[0]?.focus()
+    const onTab = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab') return
+      const list = items()
+      const first = list[0]
+      const last = list.at(-1)
+      if (!first || !last) return
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+    document.addEventListener('keydown', onTab)
+    return () => document.removeEventListener('keydown', onTab)
   }, [open])
 
   // Robust in-page anchor scrolling (honors reduced motion).
@@ -121,6 +151,7 @@ export function Header() {
           </nav>
 
           <button
+            ref={toggleRef}
             className="nav-toggle"
             type="button"
             aria-expanded={open}
@@ -135,7 +166,14 @@ export function Header() {
       </header>
 
       {open && (
-        <div className="mobile-backdrop" data-mobile-backdrop onClick={() => setOpen(false)} />
+        <div
+          className="mobile-backdrop"
+          data-mobile-backdrop
+          onClick={() => {
+            setOpen(false)
+            toggleRef.current?.focus()
+          }}
+        />
       )}
       <div
         className="mobile-menu"

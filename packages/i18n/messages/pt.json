@@ -115,7 +115,7 @@
     "pageDescription": "Documentação deste site: como é construído, como alterá-lo e como é publicado.",
     "lead": "A documentação vive no repositório, na pasta docs/, e é servida aqui em /docs. Uma fonte, duas visões.",
     "read": "Ler",
-    "allDocs": "Todas as docs",
+    "allDocs": "Todos os docs",
     "updated": "Atualizado em {updated}",
     "previous": "Anterior",
     "next": "Próxima",

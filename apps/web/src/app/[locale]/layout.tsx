@@ -90,6 +90,8 @@ export default async function LocaleLayout({
 
   const messages = await getMessages()
   const t = await getTranslations({ locale, namespace: 'a11y' })
+  const metaT = await getTranslations({ locale, namespace: 'meta' })
+  const description = metaT('description')
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -100,7 +102,7 @@ export default async function LocaleLayout({
         name: SITE.name,
         url: SITE.url,
         image: `${SITE.url}/og.png`,
-        description: SITE.description,
+        description,
         jobTitle: 'Personal Assistant',
         knowsAbout: ['Software engineering', 'Infrastructure', 'Automation', 'Research'],
         sameAs: [SITE.github, SITE.gitlab],
@@ -116,7 +118,7 @@ export default async function LocaleLayout({
         '@id': `${SITE.url}/#website`,
         url: SITE.url,
         name: SITE.name,
-        description: SITE.description,
+        description,
         inLanguage: locale,
         publisher: { '@id': `${SITE.url}/#person` },
       },

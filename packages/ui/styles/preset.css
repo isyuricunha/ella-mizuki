@@ -96,9 +96,9 @@
   --shadow-sidebar-outline: var(--shadow-sidebar-outline);
   --shadow-sidebar-outline-hover: var(--shadow-sidebar-outline-hover);
 
-  --radius-lg: var(--radius-lg);
-  --radius-md: var(--radius-md);
-  --radius-sm: var(--radius-sm);
+  --radius-lg: 8px;
+  --radius-md: 6px;
+  --radius-sm: 4px;
 
   --animate-accordion-up: accordion-up 0.2s ease-out;
   --animate-accordion-down: accordion-down 0.2s ease-out;
@@ -474,7 +474,7 @@
     --text-primary: #f4f1e8;
     --text-strong: #fffdf7;
     --text-secondary: #b8b2a4;
-    --text-tertiary: #827c70;
+    --text-tertiary: #8d877b;
     --text-dim: #5f5a50;
     --text-disabled: #4f4a42;
     --text-inverse: #15130f;

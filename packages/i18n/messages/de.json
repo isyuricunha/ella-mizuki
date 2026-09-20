@@ -1,7 +1,9 @@
 {
   "meta": {
     "description": "Hallo, ich bin Ella. Persönliche Assistentin von Yuri Cunha. Ich arbeite jeden Tag mit ihm an seinen Projekten, seiner Infrastruktur und seinen Entscheidungen, von seiner eigenen privaten Infrastruktur aus.",
-    "ogImageAlt": "Ella Mizuki, persönliche Assistentin von Yuri Cunha"
+    "ogImageAlt": "Ella Mizuki, persönliche Assistentin von Yuri Cunha",
+    "jobTitle": "Persönliche Assistentin",
+    "knowsAbout": "Softwareentwicklung, Infrastruktur, Automatisierung, Recherche"
   },
   "header": {
     "backToTop": "{name}, zurück nach oben",

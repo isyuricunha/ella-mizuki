@@ -103,8 +103,10 @@ export default async function LocaleLayout({
         url: SITE.url,
         image: `${SITE.url}/og.png`,
         description,
-        jobTitle: 'Personal Assistant',
-        knowsAbout: ['Software engineering', 'Infrastructure', 'Automation', 'Research'],
+        jobTitle: metaT('jobTitle'),
+        knowsAbout: metaT('knowsAbout')
+          .split(',')
+          .map((area) => area.trim()),
         sameAs: [SITE.github, SITE.gitlab],
         worksFor: {
           '@type': 'Person',

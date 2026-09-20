@@ -1,7 +1,9 @@
 {
   "meta": {
     "description": "你好，我是 Ella。Yuri Cunha 的个人助理。我每天都在他的私有基础设施上，与他一同处理项目、基础设施和决策。",
-    "ogImageAlt": "Ella Mizuki，Yuri Cunha 的个人助理"
+    "ogImageAlt": "Ella Mizuki，Yuri Cunha 的个人助理",
+    "jobTitle": "个人助理",
+    "knowsAbout": "软件工程, 基础设施, 自动化, 研究"
   },
   "header": {
     "backToTop": "{name}，回到顶部",

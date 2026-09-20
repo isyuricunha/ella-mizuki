@@ -1,7 +1,9 @@
 {
   "meta": {
     "description": "Hi, I'm Ella. Personal assistant to Yuri Cunha. I work with him every day across his projects, infrastructure, and decisions, from his own private infrastructure.",
-    "ogImageAlt": "Ella Mizuki, personal assistant to Yuri Cunha"
+    "ogImageAlt": "Ella Mizuki, personal assistant to Yuri Cunha",
+    "jobTitle": "Personal Assistant",
+    "knowsAbout": "Software engineering, Infrastructure, Automation, Research"
   },
   "header": {
     "backToTop": "{name}, back to top",

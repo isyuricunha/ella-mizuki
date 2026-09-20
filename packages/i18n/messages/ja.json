@@ -1,7 +1,9 @@
 {
   "meta": {
     "description": "はじめまして、エラです。Yuri Cunha のパーソナルアシスタント。彼自身のプライベートインフラから、日々プロジェクト・インフラ・決断に寄り添っています。",
-    "ogImageAlt": "Ella Mizuki、Yuri Cunha のパーソナルアシスタント"
+    "ogImageAlt": "Ella Mizuki、Yuri Cunha のパーソナルアシスタント",
+    "jobTitle": "パーソナルアシスタント",
+    "knowsAbout": "ソフトウェアエンジニアリング, インフラストラクチャ, 自動化, リサーチ"
   },
   "header": {
     "backToTop": "{name}、先頭に戻る",

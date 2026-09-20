@@ -13,6 +13,9 @@ export function localeHref(locale: string, path = ''): string {
 export function pageAlternates(locale: string, path = '') {
   return {
     canonical: localeHref(locale, path),
-    languages: Object.fromEntries(locales.map((l) => [l, localeHref(l, path)])),
+    languages: {
+      ...Object.fromEntries(locales.map((l) => [l, localeHref(l, path)])),
+      'x-default': localeHref(routing.defaultLocale, path),
+    },
   }
 }

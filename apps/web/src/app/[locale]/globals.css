@@ -525,6 +525,12 @@ a:hover {
   .card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  /* An odd card count leaves the last row one cell short, exposing the
+     grid's hairline background as an empty fake card. */
+  .card-grid .card:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
 }
 
 .card {

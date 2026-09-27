@@ -30,9 +30,9 @@ export function Reveal({ children, delayMs = 0, className, id, as = 'div' }: Rev
       let everFired = false
       const observer = new IntersectionObserver(
         (entries) => {
-          everFired = true
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
+              everFired = true
               show()
               observer.unobserve(entry.target)
             }
@@ -42,12 +42,13 @@ export function Reveal({ children, delayMs = 0, className, id, as = 'div' }: Rev
       )
       observer.observe(el)
 
+      // Safety net: if the element never crossed the reveal threshold but is
+      // on screen, show it anyway. Content below the fold keeps its normal
+      // scroll reveal instead of being force-shown.
       window.setTimeout(() => {
-        if (!everFired) {
-          document
-            .querySelectorAll<HTMLElement>('[data-reveal]')
-            .forEach((target) => target.classList.add('is-visible'))
-        }
+        if (everFired) return
+        const rect = el.getBoundingClientRect()
+        if (rect.top < window.innerHeight && rect.bottom > 0) show()
       }, 2500)
 
       return () => observer.disconnect()

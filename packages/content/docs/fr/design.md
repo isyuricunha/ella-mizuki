@@ -2,13 +2,13 @@
 title: Design
 description: Le langage visuel, les tokens YuTheme et l'identité d'Ella.
 order: 4
-updated: '2026-09-20'
+updated: '2026-09-28'
 ---
 
-Le site appartient à l'écosystème YuTheme : la même palette sombre et
-chaude, le type Geist, les bordures fines, le mouvement retenu et la
-clarté éditoriale utilisés dans les produits de Yuri, tout en gardant une
-identité propre.
+Le site appartient à l'écosystème YuTheme : le même fond noir absolu
+(AMOLED) et des surfaces quasi noires chaudes, le type Geist, les bordures
+fines, le mouvement retenu et la clarté éditoriale utilisés dans les
+produits de Yuri, tout en gardant une identité propre.
 
 ## Identité
 
@@ -23,12 +23,12 @@ graphiques.
 Valeurs canoniques YuTheme, définies dans
 `apps/web/src/app/[locale]/globals.css` :
 
-- canvas `#1a1813`, surface `#191811`, raised `#1f1d17`
-- texte primaire `#f4f1e8`, secondaire `#b8b2a4`, tertiaire `#8d877b`
+- canvas `#000000`, window/surface `#0b0b0a`, raised `#151514`
+- texte primaire `#f4f1e8`, secondaire `#b3ad9f`, tertiaire `#8e887c`
 - doré d'accent `#d6a84f`, hover `#e0b760`
-- bordures alpha chaudes : faint 0.06, subtle 0.08, défaut 0.14, strong
-  0.22
-- rayons 4/6/8px, transition 160ms cubic-bezier(0.2, 0, 0, 1)
+- bordures alpha neutres : faint 0.08, subtle 0.13, défaut 0.2, strong
+  0.32
+- rayons 4/8/12px, fenêtre 14px, transition 160ms cubic-bezier(0.2, 0, 0, 1)
 
 N'ajoutez pas de couleurs approximatives quand un token canonique existe.
 
@@ -57,8 +57,9 @@ N'ajoutez pas de couleurs approximatives quand un token canonique existe.
 
 Calme et fonctionnel :
 
-- shimmer sur le nom du hero, le bouton primaire, la marque du header et
-  la signature du footer ;
+- shimmer sur le nom du hero et la signature du footer ;
+- une entrée avec flou (yu-rise) sur les colonnes du hero ;
+- une lueur focale discrète derrière le terminal ;
 - lueur ambiante de fond qui dérive lentement ;
 - révélations au scroll avec un petit stagger, pilotées par
   IntersectionObserver ;

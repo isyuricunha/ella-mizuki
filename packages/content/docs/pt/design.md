@@ -2,12 +2,13 @@
 title: Design
 description: A linguagem visual, os tokens YuTheme e a identidade da Ella.
 order: 4
-updated: '2026-09-20'
+updated: '2026-09-28'
 ---
 
-O site pertence ao ecossistema YuTheme: a mesma paleta escura quente, o tipo
-Geist, bordas finas, movimento contido e clareza editorial usados nos
-produtos do Yuri, mantendo ao mesmo tempo uma identidade própria.
+O site pertence ao ecossistema YuTheme: o mesmo fundo preto absoluto
+(AMOLED) e superfícies quase pretas quentes, o tipo Geist, bordas finas,
+movimento contido e clareza editorial usados nos produtos do Yuri,
+mantendo ao mesmo tempo uma identidade própria.
 
 ## Identidade
 
@@ -21,11 +22,11 @@ composição, na cor e em pequenos detalhes gráficos.
 Valores canônicos YuTheme, definidos em
 `apps/web/src/app/[locale]/globals.css`:
 
-- canvas `#1a1813`, surface `#191811`, raised `#1f1d17`
-- texto primário `#f4f1e8`, secundário `#b8b2a4`, terciário `#8d877b`
+- canvas `#000000`, window/surface `#0b0b0a`, raised `#151514`
+- texto primário `#f4f1e8`, secundário `#b3ad9f`, terciário `#8e887c`
 - dourado de acento `#d6a84f`, hover `#e0b760`
-- bordas com alpha quente: faint 0.06, subtle 0.08, padrão 0.14, forte 0.22
-- raios 4/6/8px, transição 160ms cubic-bezier(0.2, 0, 0, 1)
+- bordas com alpha neutro: faint 0.08, subtle 0.13, padrão 0.2, forte 0.32
+- raios 4/8/12px, janela 14px, transição 160ms cubic-bezier(0.2, 0, 0, 1)
 
 Não adicione cores aproximadas quando existe um token canônico.
 
@@ -52,8 +53,9 @@ Não adicione cores aproximadas quando existe um token canônico.
 
 Quieto e funcional:
 
-- shimmer no nome do hero, no botão primário, na marca do header e na
-  assinatura do footer;
+- shimmer no nome do hero e na assinatura do footer;
+- entrada com blur (yu-rise) nas colunas do hero;
+- um brilho focal discreto atrás do terminal;
 - brilho ambiente de fundo que deriva lentamente;
 - revelações de scroll com pequeno stagger, dirigidas por
   IntersectionObserver;

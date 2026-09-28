@@ -2,12 +2,13 @@
 title: Design
 description: The visual language, YuTheme tokens, and Ella's identity.
 order: 4
-updated: '2026-09-20'
+updated: '2026-09-28'
 ---
 
-The site belongs to the YuTheme ecosystem: the same warm dark palette,
-Geist type, hairline borders, restrained motion, and editorial clarity used
-across Yuri's products, while keeping an identity of its own.
+The site belongs to the YuTheme ecosystem: the same AMOLED true-black
+ground and warm near-black surfaces, Geist type, hairline borders,
+restrained motion, and editorial clarity used across Yuri's products,
+while keeping an identity of its own.
 
 ## Identity
 
@@ -21,11 +22,11 @@ graphic details.
 Canonical YuTheme values, defined in
 `apps/web/src/app/[locale]/globals.css`:
 
-- canvas `#1a1813`, surface `#191811`, raised `#1f1d17`
-- text primary `#f4f1e8`, secondary `#b8b2a4`, tertiary `#8d877b`
+- canvas `#000000`, window/surface `#0b0b0a`, raised `#151514`
+- text primary `#f4f1e8`, secondary `#b3ad9f`, tertiary `#8e887c`
 - accent gold `#d6a84f`, hover `#e0b760`
-- warm alpha borders: faint 0.06, subtle 0.08, default 0.14, strong 0.22
-- radii 4/6/8px, transition 160ms cubic-bezier(0.2, 0, 0, 1)
+- neutral alpha borders: faint 0.08, subtle 0.13, default 0.2, strong 0.32
+- radii 4/8/12px, window 14px, transition 160ms cubic-bezier(0.2, 0, 0, 1)
 
 Do not add approximate colors when a canonical token exists.
 
@@ -52,8 +53,9 @@ Do not add approximate colors when a canonical token exists.
 
 Quiet and functional:
 
-- shimmer on the hero name, primary button, header mark, and footer
-  signature;
+- shimmer on the hero name and footer signature;
+- blur-in entrance (yu-rise) on the hero columns;
+- a quiet focal glow behind the terminal;
 - ambient background glow that drifts slowly;
 - scroll reveals with a small stagger, driven by IntersectionObserver;
 - everything gated behind `prefers-reduced-motion: no-preference`. Under

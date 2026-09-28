@@ -8,7 +8,7 @@ export function Hero() {
   return (
     <section className="hero" id="top">
       <div className="container hero-inner">
-        <div className="hero-copy">
+        <div className="hero-copy yu-rise yu-d1">
           <p className="label-mono hero-kicker">
             <span className="hero-dot" aria-hidden="true" />
             {t('hero.kicker')}
@@ -45,7 +45,8 @@ export function Hero() {
           </p>
         </div>
 
-        <div className="hero-panel" aria-hidden="true">
+        <div className="hero-panel yu-rise yu-d2" aria-hidden="true">
+          <div className="yu-glow" aria-hidden="true" />
           <div className="terminal">
             <div className="terminal-bar">
               <span className="terminal-dot" />

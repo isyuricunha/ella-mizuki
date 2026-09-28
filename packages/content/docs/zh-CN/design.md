@@ -2,12 +2,12 @@
 title: 设计
 description: 视觉语言、YuTheme 令牌与 Ella 的身份。
 order: 4
-updated: '2026-09-20'
+updated: '2026-09-28'
 ---
 
-这个网站属于 YuTheme 生态系统：与 Yuri 的产品一致，采用温暖的深色调、
-Geist 字体、发丝般的边框、克制的动效和编辑式的清晰，同时保持自己的
-身份。
+这个网站属于 YuTheme 生态系统：与 Yuri 的产品一致，采用 AMOLED 纯黑
+底色与温暖的近黑表面、Geist 字体、发丝般的边框、克制的动效和编辑式的
+清晰，同时保持自己的身份。
 
 ## 身份
 
@@ -19,11 +19,11 @@ Ella 的标志是一个方形金色「E」（用于页头和 favicon），外加
 
 规范 YuTheme 值，定义于 `apps/web/src/app/[locale]/globals.css`：
 
-- canvas `#1a1813`、surface `#191811`、raised `#1f1d17`
-- 文本主色 `#f4f1e8`、次级 `#b8b2a4`、第三级 `#8d877b`
+- canvas `#000000`、window/surface `#0b0b0a`、raised `#151514`
+- 文本主色 `#f4f1e8`、次级 `#b3ad9f`、第三级 `#8e887c`
 - 强调金色 `#d6a84f`、悬停 `#e0b760`
-- 暖色 alpha 边框：微弱 0.06、次要 0.08、默认 0.14、强烈 0.22
-- 圆角 4/6/8px，过渡 160ms cubic-bezier(0.2, 0, 0, 1)
+- 中性 alpha 边框：微弱 0.08、次要 0.13、默认 0.2、强烈 0.32
+- 圆角 4/8/12px，窗口 14px，过渡 160ms cubic-bezier(0.2, 0, 0, 1)
 
 当存在规范令牌时，不要添加近似颜色。
 
@@ -49,7 +49,9 @@ Ella 的标志是一个方形金色「E」（用于页头和 favicon），外加
 
 安静而实用：
 
-- Hero 名字、主按钮、页头标志和页脚签名上的微光；
+- Hero 名字与页脚签名上的微光；
+- Hero 列的模糊入场（yu-rise）；
+- 终端后方一个低调的焦点光晕；
 - 缓慢漂移的环境背景光晕；
 - 由 IntersectionObserver 驱动的、带轻微错落的滚动显现；
 - 一切由 `prefers-reduced-motion: no-preference` 控制。在减少动态效果

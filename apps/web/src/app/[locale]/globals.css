@@ -1,6 +1,6 @@
 /* ============================================================
    Ella Mizuki - global styles
-   YuTheme tokens, warm dark editorial system, Geist type
+   YuTheme v2 tokens (AMOLED true black), Geist type
    ============================================================ */
 
 /*
@@ -9,19 +9,21 @@
  * unused cyrillic/vietnamese/etc. font files are never downloaded.
  */
 :root {
-  /* YuTheme palette (warm dark) */
-  --yu-bg-canvas: #1a1813;
-  --yu-bg-surface: #191811;
-  --yu-bg-surface-raised: #1f1d17;
-  --yu-bg-surface-hover: #2a271f;
-  --yu-bg-input: #201e17;
-  --yu-bg-titlebar: #17160f;
+  /* YuTheme v2 palette (AMOLED true black, warm near-black surfaces) */
+  --yu-bg-canvas: #000000;
+  --yu-bg-window: #0b0b0a;
+  --yu-bg-surface: #0b0b0a;
+  --yu-bg-surface-raised: #151514;
+  --yu-bg-surface-hover: #141413;
+  --yu-bg-input: #121211;
+  --yu-bg-titlebar: #121211;
 
   --text-primary: #f4f1e8;
   --text-strong: #fffdf7;
-  --text-secondary: #b8b2a4;
-  --text-tertiary: #8d877b;
-  --text-dim: #5f5a50;
+  --text-secondary: #b3ad9f;
+  --text-tertiary: #8e887c;
+  --text-dim: #666157;
+  --text-inverse: #15130f;
 
   --action-primary: #d6a84f;
   --action-hover: #e0b760;
@@ -29,17 +31,27 @@
   --action-border: rgba(214, 168, 79, 0.3);
   --status-info: #64d2ff;
 
-  --border-faint: rgba(214, 204, 176, 0.06);
-  --border-subtle: rgba(214, 204, 176, 0.08);
-  --border-default: rgba(214, 204, 176, 0.14);
-  --border-strong: rgba(214, 204, 176, 0.22);
+  --border-faint: rgba(232, 228, 216, 0.08);
+  --border-subtle: rgba(232, 228, 216, 0.13);
+  --border-default: rgba(232, 228, 216, 0.2);
+  --border-strong: rgba(232, 228, 216, 0.32);
 
-  /* Shape, transition */
+  /* Shape, motion */
   --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-window: 14px;
   --transition: 160ms cubic-bezier(0.2, 0, 0, 1);
   --ease-entrance: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --yu-ease: cubic-bezier(0.2, 0, 0, 1);
+  --yu-ease-shimmer: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Structure from borders and a 1px top highlight, not drop shadows */
+  --yu-highlight: inset 0 1px 0 rgba(255, 253, 247, 0.05);
+  --yu-glow-alpha: 0.08;
+  --shadow-window: none;
+  --yu-scrollbar: #2a2926;
+  --yu-scrollbar-hover: #3a3935;
 
   /* Type */
   --font-sans: 'Geist Variable', 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -141,7 +153,7 @@ a:hover {
 /* Dark scrollbar, consistent with the theme */
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--yu-bg-surface-hover) var(--yu-bg-canvas);
+  scrollbar-color: var(--yu-scrollbar) var(--yu-bg-canvas);
 }
 
 ::-webkit-scrollbar {
@@ -154,13 +166,13 @@ a:hover {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--yu-bg-surface-hover);
+  background: var(--yu-scrollbar);
   border-radius: 999px;
   border: 2px solid var(--yu-bg-canvas);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-dim);
+  background: var(--yu-scrollbar-hover);
 }
 
 /* ---------- Utilities ---------- */
@@ -232,40 +244,27 @@ a:hover {
 }
 
 /*
- * The accent wrapper contains the glow halo behind the letters.
+ * The accent wrapper carries the hero's one gold shimmer word, on the
+ * YuTheme v2 vocabulary: a soft hotspot sweeping the letters, resting from
+ * 65% of the cycle.
  */
 .hero-accent {
   display: inline-block;
-  position: relative;
   /* Vertical padding with negative margin keeps descenders/ascenders of the
      italic glyphs safe from any platform-specific line-box clipping. */
   padding-block: 0.28em;
   margin-block: -0.28em;
 }
 
-.hero-accent .hero-title em,
-.hero-accent em {
-  position: relative;
-  z-index: 1;
-}
-
-/*
- * The shimmer lives IN the letters: the text's own gradient carries a bright
- * hotspot that sweeps through the glyph strokes, so the light is always on
- * the letters themselves.
- */
 @supports (background-clip: text) {
   .hero-accent em {
     background-image: linear-gradient(
-      110deg,
-      #c9973f 0%,
-      var(--action-primary) 25%,
-      var(--action-primary) 35%,
-      #fffdf7 48%,
-      #fff3d4 52%,
-      var(--action-primary) 65%,
-      var(--action-primary) 72%,
-      #c9973f 100%
+      100deg,
+      var(--action-primary) 0%,
+      var(--action-primary) 40%,
+      #f7e0a8 50%,
+      var(--action-primary) 60%,
+      var(--action-primary) 100%
     );
     background-size: 300% 100%;
     background-position: 100% 0;
@@ -273,51 +272,8 @@ a:hover {
     background-color: var(--action-primary);
     background-clip: text;
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: ella-letter-shine 6s cubic-bezier(0.45, 0, 0.25, 1) infinite;
-  }
-}
-
-/* A soft gold halo breathing behind the letters for depth. */
-.hero-accent::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 20%;
-  z-index: 0;
-  background: radial-gradient(
-    ellipse 70% 65% at 50% 45%,
-    rgba(214, 168, 79, 0.18),
-    transparent 72%
-  );
-  opacity: 0.6;
-  animation: ella-halo 6s ease-in-out infinite;
-  pointer-events: none;
-}
-
-@keyframes ella-letter-shine {
-  0%,
-  55% {
-    /* hotspot parked past the right edge of the letters */
-    background-position: 100% 0;
-  }
-  85% {
-    /* hotspot sweeps through the glyph strokes and exits on the left */
-    background-position: 0% 0;
-  }
-  100% {
-    /* stays parked off the letters; the loop reset is invisible because both
-       ends of the gradient are outside the glyph window */
-    background-position: 0% 0;
-  }
-}
-
-@keyframes ella-halo {
-  0%,
-  100% {
-    opacity: 0.45;
-  }
-  70% {
-    opacity: 0.85;
+    color: transparent;
+    animation: yu-shimmer 6s var(--yu-ease-shimmer) infinite;
   }
 }
 
@@ -389,61 +345,13 @@ a:hover {
 
 .btn-primary {
   background: var(--action-primary);
-  color: var(--text-inverse, #15130f);
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .btn-primary::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      115deg,
-      transparent 28%,
-      rgba(255, 253, 247, 0.32) 44%,
-      rgba(255, 253, 247, 0.55) 50%,
-      rgba(255, 253, 247, 0.32) 56%,
-      transparent 72%
-    );
-    transform: translateX(-140%) skewX(-14deg);
-    animation: btn-sweep 4.8s cubic-bezier(0.45, 0, 0.25, 1) infinite;
-    pointer-events: none;
-    mix-blend-mode: soft-light;
-  }
-
-  .btn-primary:hover::after {
-    animation-duration: 2.4s;
-  }
-}
-
-@keyframes btn-sweep {
-  0% {
-    transform: translateX(-140%) skewX(-14deg);
-    opacity: 1;
-  }
-  62% {
-    transform: translateX(-140%) skewX(-14deg);
-    opacity: 1;
-  }
-  86% {
-    transform: translateX(140%) skewX(-14deg);
-    opacity: 0.9;
-  }
-  100% {
-    transform: translateX(140%) skewX(-14deg);
-    opacity: 0;
-  }
+  color: var(--text-inverse);
 }
 
 .btn-primary:hover {
   background: var(--action-hover);
-  color: var(--text-inverse, #15130f);
-  box-shadow:
-    0 0 0 1px var(--action-border),
-    0 8px 28px rgb(214 168 79 / 0.22);
+  color: var(--text-inverse);
+  box-shadow: 0 0 0 1px var(--action-border);
 }
 
 .btn-ghost {
@@ -724,43 +632,79 @@ a:hover {
   }
 }
 
-/* ---------- Motion (discreet) ---------- */
+/* ---------- Motion (YuTheme v2 vocabulary) ---------- */
 
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
+@keyframes yu-shimmer {
+  0% {
+    background-position: 100% 0;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  65%,
+  100% {
+    background-position: 0% 0;
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .hero-title,
-  .hero-sub,
-  .hero-desc,
-  .hero-actions,
-  .hero-meta {
-    animation: fade-up 0.5s var(--ease-entrance) both;
+@keyframes yu-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(6px);
   }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
 
-  .hero-sub {
-    animation-delay: 0.08s;
+@keyframes yu-breathe {
+  0%,
+  100% {
+    opacity: 0.7;
   }
+  50% {
+    opacity: 1;
+  }
+}
 
-  .hero-desc {
-    animation-delay: 0.16s;
+@keyframes yu-caret {
+  50% {
+    opacity: 0;
   }
+}
 
-  .hero-actions {
-    animation-delay: 0.24s;
-  }
+.yu-rise {
+  animation: yu-rise 0.9s var(--yu-ease) both;
+}
 
-  .hero-meta {
-    animation-delay: 0.32s;
-  }
+.yu-d1 {
+  animation-delay: 0.05s;
+}
+
+.yu-d2 {
+  animation-delay: 0.15s;
+}
+
+.yu-d3 {
+  animation-delay: 0.25s;
+}
+
+.yu-d4 {
+  animation-delay: 0.35s;
+}
+
+.yu-glow {
+  position: absolute;
+  inset: -120px;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(214, 168, 79, var(--yu-glow-alpha)),
+    rgba(214, 168, 79, 0)
+  );
+  pointer-events: none;
+  z-index: -1;
+  animation: yu-breathe 9s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -771,6 +715,20 @@ a:hover {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+
+  .yu-rise,
+  .yu-glow {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+
+  .hero-accent em,
+  .footer-signature-gold {
+    background: none !important;
+    color: var(--action-primary) !important;
+    animation: none !important;
+  }
 }
 
 /* ---------- Header & mobile menu (ported) ---------- */
@@ -779,7 +737,7 @@ a:hover {
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 50;
-  background: rgba(26, 24, 19, 0.88);
+  background: rgba(0, 0, 0, 0.88);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border-faint);
 }
@@ -813,64 +771,6 @@ a:hover {
   border: 1px solid var(--action-border);
   border-radius: var(--radius-sm);
   background: var(--yu-bg-surface);
-  position: relative;
-  overflow: hidden;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .wordmark-mark::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      115deg,
-      transparent 22%,
-      rgba(214, 168, 79, 0.45) 46%,
-      rgba(255, 253, 247, 0.55) 50%,
-      rgba(214, 168, 79, 0.45) 54%,
-      transparent 78%
-    );
-    transform: translateX(-160%) skewX(-14deg);
-    animation: mark-sweep 5.5s cubic-bezier(0.45, 0, 0.25, 1) infinite;
-    pointer-events: none;
-    mix-blend-mode: soft-light;
-  }
-
-  .wordmark-mark::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 50% 50%, rgba(214, 168, 79, 0.22), transparent 62%);
-    opacity: 0;
-    animation: mark-glow 3.4s ease-in-out infinite;
-    pointer-events: none;
-    mix-blend-mode: screen;
-  }
-
-  @keyframes mark-sweep {
-    0% {
-      transform: translateX(-160%) skewX(-14deg);
-    }
-    58% {
-      transform: translateX(-160%) skewX(-14deg);
-    }
-    86% {
-      transform: translateX(160%) skewX(-14deg);
-    }
-    100% {
-      transform: translateX(160%) skewX(-14deg);
-    }
-  }
-
-  @keyframes mark-glow {
-    0%,
-    100% {
-      opacity: 0;
-    }
-    50% {
-      opacity: 1;
-    }
-  }
 }
 
 .nav-desktop a {
@@ -940,9 +840,8 @@ body.menu-open .nav-toggle .icon:nth-child(2) {
   inset: 64px 0 0 auto;
   width: 85vw;
   max-width: 320px;
-  background: #2a261d;
-  border-left: 1px solid var(--action-border);
-  box-shadow: -28px 0 64px rgb(0 0 0 / 0.65);
+  background: var(--yu-bg-surface-raised);
+  border-left: 1px solid var(--border-subtle);
   padding: 1rem;
   z-index: 49;
 }
@@ -1034,27 +933,21 @@ body.menu-open .nav-toggle .icon:nth-child(2) {
 
 @media (prefers-reduced-motion: no-preference) {
   .footer-signature-gold {
-    background: linear-gradient(
+    background-image: linear-gradient(
       100deg,
       var(--action-primary) 0%,
-      #f5dfa8 45%,
-      var(--action-primary) 90%
+      var(--action-primary) 40%,
+      #f7e0a8 50%,
+      var(--action-primary) 60%,
+      var(--action-primary) 100%
     );
-    background-size: 220% 100%;
-    background-position: 20% 0;
+    background-size: 300% 100%;
+    background-position: 100% 0;
+    background-repeat: no-repeat;
     background-clip: text;
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: ella-footer-sheen 10s ease-in-out infinite alternate;
-  }
-}
-
-@keyframes ella-footer-sheen {
-  from {
-    background-position: 10% 0;
-  }
-  to {
-    background-position: 90% 0;
+    color: transparent;
+    animation: yu-shimmer 6s var(--yu-ease-shimmer) infinite;
   }
 }
 
@@ -1236,6 +1129,7 @@ body.menu-open .nav-toggle .icon:nth-child(2) {
 /* ---------- Terminal card ---------- */
 
 .hero-panel {
+  position: relative;
   width: 100%;
   max-width: 26rem;
   justify-self: center;
@@ -1248,11 +1142,11 @@ body.menu-open .nav-toggle .icon:nth-child(2) {
 }
 
 .terminal {
-  background: var(--yu-bg-titlebar);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
+  background: var(--yu-bg-window);
+  border: 0.5px solid var(--border-subtle);
+  border-radius: var(--radius-window);
   overflow: hidden;
-  box-shadow: 0 18px 48px rgb(0 0 0 / 0.32);
+  box-shadow: var(--shadow-window);
 }
 
 .terminal-bar {
@@ -1260,16 +1154,16 @@ body.menu-open .nav-toggle .icon:nth-child(2) {
   align-items: center;
   gap: 6px;
   padding: 10px 12px;
-  border-bottom: 1px solid var(--border-faint);
-  background: var(--yu-bg-surface);
+  border-bottom: 0.5px solid var(--border-faint);
+  background: var(--yu-bg-titlebar);
+  box-shadow: var(--yu-highlight);
 }
 
 .terminal-dot {
   width: 10px;
   height: 10px;
   border-radius: 999px;
-  background: var(--text-dim);
-  opacity: 0.7;
+  background: var(--border-default);
 }
 
 .terminal-title {
@@ -1308,23 +1202,11 @@ body.menu-open .nav-toggle .icon:nth-child(2) {
 
 .terminal-cursor {
   display: inline-block;
-  width: 0.55em;
+  width: 7px;
   height: 1em;
   vertical-align: text-bottom;
   background: var(--action-primary);
-  animation: cursor-blink 1.1s steps(2, start) infinite;
-}
-
-@keyframes cursor-blink {
-  to {
-    visibility: hidden;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .terminal {
-    animation: fade-up 0.5s var(--ease-entrance) 0.18s both;
-  }
+  animation: yu-caret 1.1s steps(1) infinite;
 }
 
 @media (max-width: 480px) {
@@ -1364,7 +1246,7 @@ body.menu-open .nav-toggle .icon:nth-child(2) {
   left: 1rem;
   z-index: 100;
   background: var(--action-primary);
-  color: #15130f;
+  color: var(--text-inverse);
   font-weight: 600;
   font-size: 0.875rem;
   padding: 0.625rem 1rem;

@@ -2,13 +2,13 @@
 title: Diseño
 description: El lenguaje visual, los tokens YuTheme y la identidad de Ella.
 order: 4
-updated: '2026-09-20'
+updated: '2026-09-28'
 ---
 
-El sitio pertenece al ecosistema YuTheme: la misma paleta oscura cálida, el
-tipo Geist, los bordes finos, el movimiento contenido y la claridad
-editorial usados en los productos de Yuri, manteniendo al mismo tiempo una
-identidad propia.
+El sitio pertenece al ecosistema YuTheme: el mismo fondo negro absoluto
+(AMOLED) y superficies casi negras cálidas, el tipo Geist, los bordes
+finos, el movimiento contenido y la claridad editorial usados en los
+productos de Yuri, manteniendo al mismo tiempo una identidad propia.
 
 ## Identidad
 
@@ -22,12 +22,12 @@ tipografía, la composición, el color y los pequeños detalles gráficos.
 Valores canónicos YuTheme, definidos en
 `apps/web/src/app/[locale]/globals.css`:
 
-- canvas `#1a1813`, surface `#191811`, raised `#1f1d17`
-- texto primario `#f4f1e8`, secundario `#b8b2a4`, terciario `#8d877b`
+- canvas `#000000`, window/surface `#0b0b0a`, raised `#151514`
+- texto primario `#f4f1e8`, secundario `#b3ad9f`, terciario `#8e887c`
 - dorado de acento `#d6a84f`, hover `#e0b760`
-- bordes con alpha cálido: faint 0.06, subtle 0.08, por defecto 0.14,
-  fuerte 0.22
-- radios 4/6/8px, transición 160ms cubic-bezier(0.2, 0, 0, 1)
+- bordes con alpha neutro: faint 0.08, subtle 0.13, por defecto 0.2,
+  fuerte 0.32
+- radios 4/8/12px, ventana 14px, transición 160ms cubic-bezier(0.2, 0, 0, 1)
 
 No añadas colores aproximados cuando existe un token canónico.
 
@@ -54,8 +54,9 @@ No añadas colores aproximados cuando existe un token canónico.
 
 Tranquilo y funcional:
 
-- shimmer en el nombre del hero, el botón primario, la marca del header y
-  la firma del footer;
+- shimmer en el nombre del hero y la firma del footer;
+- entrada con desenfoque (yu-rise) en las columnas del hero;
+- un brillo focal discreto detrás del terminal;
 - brillo ambiental de fondo que deriva lentamente;
 - revelaciones de scroll con pequeño stagger, dirigidas por
   IntersectionObserver;

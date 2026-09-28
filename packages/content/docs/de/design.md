@@ -2,12 +2,13 @@
 title: Design
 description: Die visuelle Sprache, YuTheme-Tokens und Ellas Identität.
 order: 4
-updated: '2026-09-20'
+updated: '2026-09-28'
 ---
 
-Die Website gehört zum YuTheme-Ökosystem: dieselbe warme dunkle Palette,
-der Geist-Schriftschnitt, feine Linien, zurückhaltende Bewegung und
-redaktionelle Klarheit aus Yuris Produkten, mit einer eigenen Identität.
+Die Website gehört zum YuTheme-Ökosystem: derselbe Grund in Reinschwarz
+(AMOLED) mit warmen Fast-Schwarz-Flächen, der Geist-Schriftschnitt, feine
+Linien, zurückhaltende Bewegung und redaktionelle Klarheit aus Yuris
+Produkten, mit einer eigenen Identität.
 
 ## Identität
 
@@ -21,11 +22,11 @@ Typografie, Komposition, Farbe und kleinen grafischen Details.
 Kanonische YuTheme-Werte, definiert in
 `apps/web/src/app/[locale]/globals.css`:
 
-- Canvas `#1a1813`, Surface `#191811`, Raised `#1f1d17`
-- Text primär `#f4f1e8`, sekundär `#b8b2a4`, tertiär `#8d877b`
+- Canvas `#000000`, Window/Surface `#0b0b0a`, Raised `#151514`
+- Text primär `#f4f1e8`, sekundär `#b3ad9f`, tertiär `#8e887c`
 - Akzentgold `#d6a84f`, Hover `#e0b760`
-- warme Alpha-Ränder: faint 0.06, subtle 0.08, Standard 0.14, stark 0.22
-- Radien 4/6/8px, Übergang 160ms cubic-bezier(0.2, 0, 0, 1)
+- neutrale Alpha-Ränder: faint 0.08, subtle 0.13, Standard 0.2, stark 0.32
+- Radien 4/8/12px, Fenster 14px, Übergang 160ms cubic-bezier(0.2, 0, 0, 1)
 
 Keine ungefähren Farben hinzufügen, wenn ein kanonischer Token existiert.
 
@@ -53,8 +54,9 @@ Keine ungefähren Farben hinzufügen, wenn ein kanonischer Token existiert.
 
 Ruhig und funktional:
 
-- Shimmer auf dem Hero-Namen, dem primären Button, der Header-Marke und
-  der Footer-Signatur;
+- Shimmer auf dem Hero-Namen und der Footer-Signatur;
+- Blur-in-Eingang (yu-rise) auf den Hero-Spalten;
+- ein dezenter fokaler Schein hinter dem Terminal;
 - ambienter Hintergrund-Schein, der langsam drifft;
 - Scroll-Reveals mit kleinem Stagger, gesteuert über IntersectionObserver;
 - alles hinter `prefers-reduced-motion: no-preference`. Bei Reduced Motion

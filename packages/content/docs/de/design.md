@@ -57,7 +57,6 @@ Ruhig und funktional:
 - Shimmer auf dem Hero-Namen und der Footer-Signatur;
 - Blur-in-Eingang (yu-rise) auf den Hero-Spalten;
 - ein dezenter fokaler Schein hinter dem Terminal;
-- ambienter Hintergrund-Schein, der langsam drifft;
 - Scroll-Reveals mit kleinem Stagger, gesteuert über IntersectionObserver;
 - alles hinter `prefers-reduced-motion: no-preference`. Bei Reduced Motion
   sind alle Effekte deaktiviert und der Inhalt muss sichtbar bleiben.

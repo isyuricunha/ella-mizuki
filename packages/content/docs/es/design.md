@@ -57,7 +57,6 @@ Tranquilo y funcional:
 - shimmer en el nombre del hero y la firma del footer;
 - entrada con desenfoque (yu-rise) en las columnas del hero;
 - un brillo focal discreto detrás del terminal;
-- brillo ambiental de fondo que deriva lentamente;
 - revelaciones de scroll con pequeño stagger, dirigidas por
   IntersectionObserver;
 - todo controlado por `prefers-reduced-motion: no-preference`. Con reduced

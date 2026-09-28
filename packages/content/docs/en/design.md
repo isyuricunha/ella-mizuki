@@ -56,7 +56,6 @@ Quiet and functional:
 - shimmer on the hero name and footer signature;
 - blur-in entrance (yu-rise) on the hero columns;
 - a quiet focal glow behind the terminal;
-- ambient background glow that drifts slowly;
 - scroll reveals with a small stagger, driven by IntersectionObserver;
 - everything gated behind `prefers-reduced-motion: no-preference`. Under
   reduced motion all effects are disabled and content must remain visible.

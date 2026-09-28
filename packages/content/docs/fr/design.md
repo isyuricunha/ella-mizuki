@@ -60,7 +60,6 @@ Calme et fonctionnel :
 - shimmer sur le nom du hero et la signature du footer ;
 - une entrée avec flou (yu-rise) sur les colonnes du hero ;
 - une lueur focale discrète derrière le terminal ;
-- lueur ambiante de fond qui dérive lentement ;
 - révélations au scroll avec un petit stagger, pilotées par
   IntersectionObserver ;
 - tout est contrôlé par `prefers-reduced-motion: no-preference`. En

@@ -56,7 +56,6 @@ Quieto e funcional:
 - shimmer no nome do hero e na assinatura do footer;
 - entrada com blur (yu-rise) nas colunas do hero;
 - um brilho focal discreto atrás do terminal;
-- brilho ambiente de fundo que deriva lentamente;
 - revelações de scroll com pequeno stagger, dirigidas por
   IntersectionObserver;
 - tudo controlado por `prefers-reduced-motion: no-preference`. Com reduced

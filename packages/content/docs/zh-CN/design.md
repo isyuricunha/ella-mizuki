@@ -52,7 +52,6 @@ Ella 的标志是一个方形金色「E」（用于页头和 favicon），外加
 - Hero 名字与页脚签名上的微光；
 - Hero 列的模糊入场（yu-rise）；
 - 终端后方一个低调的焦点光晕；
-- 缓慢漂移的环境背景光晕；
 - 由 IntersectionObserver 驱动的、带轻微错落的滚动显现；
 - 一切由 `prefers-reduced-motion: no-preference` 控制。在减少动态效果
   下，所有效果都被禁用，内容必须保持可见。

@@ -57,7 +57,6 @@ eyebrows の前に繰り返し現れる金色のダイヤモンドです。ア�
 - Hero の名前とフッターシグネチャのシャイマー;
 - Hero 列のブラーイン入り (yu-rise);
 - ターミナルの背後の控えめなフォーカス グロー;
-- ゆっくり漂う環境背景のグロー;
 - IntersectionObserver による小さなスタッガー付きのスクロールリビール;
 - すべて `prefers-reduced-motion: no-preference` の背後にゲート。Reduced
   motion では全エフェクトが無効になり、コンテンツは見えたままである

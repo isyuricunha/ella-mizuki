@@ -1,4 +1,12 @@
-/* ============================================================
+/*
+ * Ella Mizuki - global styles
+ *
+ * This file is the app-facing YuTheme v2 theme (plain CSS, no Tailwind).
+ * packages/ui/styles/preset.css holds the verbatim canonical v2 reference
+ * (Tailwind syntax) and is NOT imported by the app: keep every token value
+ * and effect here in sync with it.
+ *
+ * ============================================================
    Ella Mizuki - global styles
    YuTheme v2 tokens (AMOLED true black), Geist type
    ============================================================ */
@@ -90,37 +98,6 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-}
-
-body::before {
-  /* A very quiet warm glow behind the hero, Ella's own accent. */
-  content: '';
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 640px;
-  background: radial-gradient(640px 320px at 72% -8%, rgba(214, 168, 79, 0.1), transparent 70%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  body::before {
-    background:
-      radial-gradient(560px 300px at 30% 110%, rgba(100, 210, 255, 0.04), transparent 65%),
-      radial-gradient(640px 320px at 78% -6%, rgba(214, 168, 79, 0.12), transparent 70%);
-    animation: ambient-drift 16s ease-in-out infinite alternate;
-  }
-}
-
-@keyframes ambient-drift {
-  from {
-    transform: translate3d(0, -1.5%, 0);
-    opacity: 0.85;
-  }
-  to {
-    transform: translate3d(0, 1.5%, 0);
-    opacity: 1;
-  }
 }
 
 img,

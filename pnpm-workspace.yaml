@@ -18,3 +18,12 @@ minimumReleaseAgeExclude:
   - '@types/node@26.6.2'
   - eslint@10.11.0
   - turbo@2.11.2
+overrides:
+  sharp: '>=0.35.5'
+  source-map-js: '>=1.2.2'
+audit:
+  ignore:
+    - GHSA-hp3w-g68c-fv3c
+peerDependencyRules:
+  allowedVersions:
+    eslint: '10'

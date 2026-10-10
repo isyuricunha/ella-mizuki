@@ -75,7 +75,16 @@ export function Header() {
       if (!(event.target instanceof Element)) return
       const link = event.target.closest<HTMLAnchorElement>('a[href^="#"], a[href*="#"]')
       if (!link) return
-      const id = link.getAttribute('href')?.split('#')[1]
+      const rawHref = link.getAttribute('href')
+      if (!rawHref) return
+      let url: URL
+      try {
+        url = new URL(rawHref, window.location.href)
+      } catch {
+        return
+      }
+      if (url.origin !== window.location.origin) return
+      const id = url.hash.slice(1)
       if (!id) return
       const target = document.getElementById(id)
       if (!target) return

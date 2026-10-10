@@ -32,7 +32,6 @@ export async function getDocHtml(
     .use(rehypeSanitize)
     .use(rehypeAutolinkHeadings, {
       behavior: 'wrap',
-      properties: { 'aria-hidden': 'true', tabIndex: -1 },
     })
     .use(() => (tree: unknown) => prefixDocLinks(tree, locale))
     .use(rehypeStringify)

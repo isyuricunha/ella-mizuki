@@ -17,32 +17,32 @@
  * unused cyrillic/vietnamese/etc. font files are never downloaded.
  */
 :root {
-  /* YuTheme v2 palette (AMOLED true black, warm near-black surfaces) */
-  --yu-bg-canvas: #000000;
-  --yu-bg-window: #0b0b0a;
-  --yu-bg-surface: #0b0b0a;
-  --yu-bg-surface-raised: #151514;
-  --yu-bg-surface-hover: #141413;
-  --yu-bg-input: #121211;
-  --yu-bg-titlebar: #121211;
+  /* YuTheme v2 palette (Warm Dark default, canvas #1a1813, warm near-black surfaces) */
+  --yu-bg-canvas: #1a1813;
+  --yu-bg-window: #1c1913;
+  --yu-bg-surface: #1c1913;
+  --yu-bg-surface-raised: #23211a;
+  --yu-bg-surface-hover: #232019;
+  --yu-bg-input: #211e17;
+  --yu-bg-titlebar: #211e17;
 
   --text-primary: #f4f1e8;
   --text-strong: #fffdf7;
-  --text-secondary: #b3ad9f;
-  --text-tertiary: #8e887c;
+  --text-secondary: #b8b2a4;
+  --text-tertiary: #9a9488;
   --text-dim: #666157;
   --text-inverse: #15130f;
 
   --action-primary: #d6a84f;
   --action-hover: #e0b760;
-  --action-soft: rgba(214, 168, 79, 0.18);
+  --action-soft: rgba(214, 168, 79, 0.14);
   --action-border: rgba(214, 168, 79, 0.3);
   --status-info: #64d2ff;
 
-  --border-faint: rgba(232, 228, 216, 0.08);
-  --border-subtle: rgba(232, 228, 216, 0.13);
-  --border-default: rgba(232, 228, 216, 0.2);
-  --border-strong: rgba(232, 228, 216, 0.32);
+  --border-faint: rgba(214, 204, 176, 0.08);
+  --border-subtle: rgba(214, 204, 176, 0.13);
+  --border-default: rgba(214, 204, 176, 0.2);
+  --border-strong: rgba(214, 204, 176, 0.32);
 
   /* Shape, motion */
   --radius-sm: 4px;
@@ -54,12 +54,12 @@
   --yu-ease: cubic-bezier(0.2, 0, 0, 1);
   --yu-ease-shimmer: cubic-bezier(0.4, 0, 0.2, 1);
 
-  /* Structure from borders and a 1px top highlight, not drop shadows */
+  /* Structure from borders and a 1px top highlight */
   --yu-highlight: inset 0 1px 0 rgba(255, 253, 247, 0.05);
-  --yu-glow-alpha: 0.08;
+  --yu-glow-alpha: 0.1;
   --shadow-window: none;
-  --yu-scrollbar: #2a2926;
-  --yu-scrollbar-hover: #3a3935;
+  --yu-scrollbar: #2c2920;
+  --yu-scrollbar-hover: #3d392e;
 
   /* Type */
   --font-sans: 'Geist Variable', 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;

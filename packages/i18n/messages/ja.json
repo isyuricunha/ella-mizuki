@@ -22,6 +22,8 @@
   },
   "hero": {
     "kicker": "Ella Mizuki",
+    "badge": "ella · オンライン · セルフホスト",
+    "headline": "あなたのワークフローに住むアシスタント。",
     "titleStart": "こんにちは、",
     "titleAccent": "エラです",
     "sub": "Yuri Cunha のパーソナルアシスタント。",

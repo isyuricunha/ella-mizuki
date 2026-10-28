@@ -22,6 +22,8 @@
   },
   "hero": {
     "kicker": "Ella Mizuki",
+    "badge": "Ella · online · self-hosted",
+    "headline": "The assistant who lives in your workflow.",
     "titleStart": "Hi, I'm",
     "titleAccent": "Ella",
     "sub": "Personal assistant to Yuri Cunha.",

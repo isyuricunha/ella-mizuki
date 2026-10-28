@@ -6,17 +6,13 @@ export function About() {
   const t = useTranslations()
 
   return (
-    <Reveal as="section" className="section about" id="about" delayMs={0}>
-      <div className="container editorial">
-        <div className="editorial-head">
-          <h2 className="section-title">{t('about.title')}</h2>
-        </div>
-
-        <div className="editorial-body prose">
-          <p className="standfirst">{t('about.p1')}</p>
-          <p>{t('about.p2')}</p>
-          <p>{t('about.p3')}</p>
-        </div>
+    <Reveal as="section" className="chapter" id="about" delayMs={0}>
+      <div className="glass">
+        <span className="num">{t('about.eyebrow')}</span>
+        <h2 className="chapter-title">{t('about.title')}</h2>
+        <p className="lede">{t('about.p1')}</p>
+        <p className="body-text">{t('about.p2')}</p>
+        <p className="body-text">{t('about.p3')}</p>
       </div>
     </Reveal>
   )

@@ -22,6 +22,8 @@
   },
   "hero": {
     "kicker": "Ella Mizuki",
+    "badge": "Ella · en ligne · auto-hébergée",
+    "headline": "L'assistante qui vit dans votre flux.",
     "titleStart": "Salut, je suis",
     "titleAccent": "Ella",
     "sub": "Assistante personnelle de Yuri Cunha.",

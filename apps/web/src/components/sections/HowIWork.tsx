@@ -6,18 +6,14 @@ export function HowIWork() {
   const t = useTranslations()
 
   return (
-    <Reveal as="section" className="section" id="how-i-work" delayMs={0}>
-      <div className="container editorial">
-        <div className="editorial-head">
-          <h2 className="section-title">{t('howIWork.title')}</h2>
-        </div>
-
-        <div className="editorial-body prose">
-          <p>{t('howIWork.p1')}</p>
-          <p>{t('howIWork.p2')}</p>
-          <p>{t('howIWork.p3')}</p>
-          <p>{t('howIWork.p4')}</p>
-        </div>
+    <Reveal as="section" className="chapter" id="how-i-work" delayMs={0}>
+      <div className="glass">
+        <span className="num">{t('howIWork.eyebrow')}</span>
+        <h2 className="chapter-title">{t('howIWork.title')}</h2>
+        <p className="lede">{t('howIWork.p1')}</p>
+        <p className="body-text">{t('howIWork.p2')}</p>
+        <p className="body-text">{t('howIWork.p3')}</p>
+        <p className="body-text">{t('howIWork.p4')}</p>
       </div>
     </Reveal>
   )

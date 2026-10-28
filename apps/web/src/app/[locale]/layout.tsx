@@ -7,7 +7,7 @@ import { notFound } from 'next/navigation'
 import { Analytics } from '@/components/Analytics'
 import { Boot } from '@/components/Boot'
 import { Footer } from '@/components/Footer'
-import { IdentityRail } from '@/components/IdentityRail'
+import { GlassNav } from '@/components/GlassNav'
 import { SITE } from '@/data/site'
 import { isLocale } from '@ellamizuki/i18n'
 import { routing } from '@/i18n/routing'
@@ -142,15 +142,14 @@ export default async function LocaleLayout({
         <a className="skip-link" href="#main">
           {t('skipToContent')}
         </a>
+        <div className="sky" aria-hidden="true">
+          <span className="ember" />
+        </div>
         <NextIntlClientProvider messages={messages}>
           <Boot />
-          <div className="shell">
-            <IdentityRail />
-            <div className="content">
-              <main id="main">{children}</main>
-              <Footer />
-            </div>
-          </div>
+          <GlassNav />
+          <main id="main">{children}</main>
+          <Footer />
         </NextIntlClientProvider>
         <Analytics />
       </body>

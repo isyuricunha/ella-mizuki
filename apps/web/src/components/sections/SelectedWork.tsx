@@ -17,9 +17,6 @@ export function SelectedWork() {
     <Reveal as="section" className="section" id="selected-work" delayMs={0}>
       <div className="container editorial">
         <div className="editorial-head">
-          <p className="label-mono eyebrow">
-            <span className="eyebrow-index">05</span>/ {t('selectedWork.eyebrow')}
-          </p>
           <h2 className="section-title">{t('selectedWork.title')}</h2>
           <p className="lead">{t('selectedWork.lead')}</p>
         </div>

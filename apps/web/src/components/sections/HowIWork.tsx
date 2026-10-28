@@ -9,9 +9,6 @@ export function HowIWork() {
     <Reveal as="section" className="section" id="how-i-work" delayMs={0}>
       <div className="container editorial">
         <div className="editorial-head">
-          <p className="label-mono eyebrow">
-            <span className="eyebrow-index">03</span>/ {t('howIWork.eyebrow')}
-          </p>
           <h2 className="section-title">{t('howIWork.title')}</h2>
         </div>
 

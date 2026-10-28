@@ -9,9 +9,6 @@ export function WhereILive() {
     <Reveal as="section" className="section" id="where-i-live" delayMs={0}>
       <div className="container editorial">
         <div className="editorial-head">
-          <p className="label-mono eyebrow">
-            <span className="eyebrow-index">04</span>/ {t('whereILive.eyebrow')}
-          </p>
           <h2 className="section-title">{t('whereILive.title')}</h2>
         </div>
 

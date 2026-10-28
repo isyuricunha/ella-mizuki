@@ -67,7 +67,6 @@ export function Footer() {
 
         <div className="footer-meta">
           <p suppressHydrationWarning>{t('footer.meta', { year, name: SITE.name })}</p>
-          <p className="label-mono">{t('footer.tags')}</p>
         </div>
       </div>
     </footer>

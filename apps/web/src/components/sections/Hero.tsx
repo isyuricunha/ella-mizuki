@@ -9,11 +9,6 @@ export function Hero() {
     <section className="hero" id="top">
       <div className="container hero-inner">
         <div className="hero-copy yu-rise yu-d1">
-          <p className="label-mono hero-kicker">
-            <span className="hero-dot" aria-hidden="true" />
-            {t('hero.kicker')}
-          </p>
-
           <h1 className="hero-title">
             {t('hero.titleStart')}{' '}
             <span className="hero-accent">
@@ -32,11 +27,11 @@ export function Hero() {
             </a>
             <a className="btn btn-ghost" href="#how-i-work">
               {t('hero.ctaHow')}
-              <Icon name="arrow-right" size="sm" />
             </a>
           </div>
 
           <p className="hero-meta label-mono">
+            <span className="hero-dot" aria-hidden="true" />
             <span>{t('hero.meta1')}</span>
             <span aria-hidden="true">·</span>
             <span>{t('hero.meta2')}</span>
@@ -45,9 +40,8 @@ export function Hero() {
           </p>
         </div>
 
-        <div className="hero-panel yu-rise yu-d2" aria-hidden="true">
-          <div className="yu-glow" aria-hidden="true" />
-          <div className="terminal">
+        <div className="hero-panel yu-rise yu-d2">
+          <div className="terminal" aria-hidden="true">
             <div className="terminal-bar">
               <span className="terminal-dot" />
               <span className="terminal-dot" />

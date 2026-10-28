@@ -19,3 +19,23 @@ export function pageAlternates(locale: string, path = '') {
     },
   }
 }
+
+/** Open Graph locales use the language_TERRITORY format (ogp.me), not raw BCP-47 tags. */
+const OG_LOCALES: Record<string, string> = {
+  en: 'en_US',
+  pt: 'pt_BR',
+  es: 'es_ES',
+  fr: 'fr_FR',
+  de: 'de_DE',
+  ja: 'ja_JP',
+  'zh-CN': 'zh_CN',
+}
+
+export function ogLocale(locale: string): string {
+  return OG_LOCALES[locale] ?? locale
+}
+
+/** Page-level og:url override so doc pages do not inherit the layout's home URL. */
+export function pageOpenGraph(locale: string, path = '') {
+  return { url: localeHref(locale, path) }
+}

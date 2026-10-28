@@ -6,7 +6,7 @@ import { Icon } from '@/components/Icon'
 import { Link } from '@/i18n/navigation'
 import { isLocale } from '@ellamizuki/i18n'
 import { listDocsFor } from '@/lib/docs'
-import { pageAlternates } from '@/lib/metadata'
+import { pageAlternates, pageOpenGraph } from '@/lib/metadata'
 
 export async function generateMetadata({
   params,
@@ -20,6 +20,7 @@ export async function generateMetadata({
     title: t('pageTitle'),
     description: t('pageDescription'),
     alternates: pageAlternates(locale, '/docs'),
+    openGraph: pageOpenGraph(locale, '/docs'),
   }
 }
 

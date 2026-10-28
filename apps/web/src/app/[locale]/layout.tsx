@@ -11,7 +11,7 @@ import { Header } from '@/components/Header'
 import { SITE } from '@/data/site'
 import { isLocale } from '@ellamizuki/i18n'
 import { routing } from '@/i18n/routing'
-import { localeHref } from '@/lib/metadata'
+import { localeHref, ogLocale } from '@/lib/metadata'
 
 import './globals.css'
 
@@ -66,7 +66,7 @@ export async function generateMetadata({
       description: t('description'),
       url: localeHref(locale),
       images: [{ url: '/og.png', width: 1200, height: 630, alt: t('ogImageAlt') }],
-      locale,
+      locale: ogLocale(locale),
     },
     twitter: {
       card: 'summary_large_image',

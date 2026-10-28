@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { resolveAnalyticsScript } from '@/lib/analytics'
+import { analyticsCspOrigins, resolveAnalyticsScript } from '@/lib/analytics'
 
 describe('resolveAnalyticsScript', () => {
   it('normalizes a valid https URL', () => {
@@ -22,5 +22,20 @@ describe('resolveAnalyticsScript', () => {
     expect(resolveAnalyticsScript('not a url')).toBeNull()
     expect(resolveAnalyticsScript(undefined)).toBeNull()
     expect(resolveAnalyticsScript('')).toBeNull()
+  })
+})
+
+describe('analyticsCspOrigins', () => {
+  it('returns the origin of a valid https analytics URL', () => {
+    expect(analyticsCspOrigins('https://umami.example.com/script.js')).toEqual([
+      'https://umami.example.com',
+    ])
+  })
+
+  it('returns no origins when analytics is off or the URL is not https', () => {
+    expect(analyticsCspOrigins(undefined)).toEqual([])
+    expect(analyticsCspOrigins('http://umami.example.com/script.js')).toEqual([])
+    expect(analyticsCspOrigins('javascript:alert(1)')).toEqual([])
+    expect(analyticsCspOrigins('not a url')).toEqual([])
   })
 })

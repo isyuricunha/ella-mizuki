@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl'
 
 import { Icon } from '@/components/Icon'
 import { Link } from '@/i18n/navigation'
+import { decodeFragment } from '@/lib/fragment'
 import { SITE } from '@/data/site'
 
 interface NavItem {
@@ -84,7 +85,7 @@ export function Header() {
         return
       }
       if (url.origin !== window.location.origin) return
-      const id = url.hash.slice(1)
+      const id = decodeFragment(url.hash.slice(1))
       if (!id) return
       const target = document.getElementById(id)
       if (!target) return

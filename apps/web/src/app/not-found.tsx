@@ -3,58 +3,26 @@
 import Link from 'next/link'
 import { useEffect, useSyncExternalStore } from 'react'
 
-type Copy = { lang: string; text: string; cta: string }
+import { resolveNotFoundCopy } from '@/lib/not-found-copy'
 
-const en: Copy = {
+const EN_COPY = {
   lang: 'en',
   text: 'This page wandered off. It is not here, but I am.',
   cta: 'Back to home',
 }
 
-const COPY: Record<string, Copy> = {
-  pt: {
-    lang: 'pt',
-    text: 'Essa página se perdeu. Não está aqui, mas eu estou.',
-    cta: 'Voltar ao início',
-  },
-  es: {
-    lang: 'es',
-    text: 'Esta página se perdió. No está aquí, pero yo estoy.',
-    cta: 'Volver al inicio',
-  },
-  fr: {
-    lang: 'fr',
-    text: "Cette page s'est égarée. Elle n'est pas ici, mais moi, je suis.",
-    cta: "Retour à l'accueil",
-  },
-  de: {
-    lang: 'de',
-    text: 'Diese Seite hat sich verirrt. Sie ist nicht hier, aber ich bin da.',
-    cta: 'Zur Startseite',
-  },
-  ja: {
-    lang: 'ja',
-    text: 'このページは迷子になりました。ここにはありませんが、私はここにいます。',
-    cta: 'ホームに戻る',
-  },
-  zh: { lang: 'zh-CN', text: '这个页面走丢了。它不在这里，但我在这里。', cta: '返回首页' },
-  en,
-}
-
-function pick(language: string): Copy {
-  const base = (language.split('-')[0] ?? '').toLowerCase()
-  return COPY[base] ?? en
-}
-
 const noopSubscribe = () => () => {}
 
 function useDetected() {
-  // Reads navigator.language only on the client (server snapshot is 'en'),
-  // so the prerendered HTML always matches the first client render.
-  const copy = useSyncExternalStore(
+  // The locale comes from the URL path first: unmatched URLs render this
+  // page outside the [locale] layout, so the locale context only survives
+  // if it is recovered from the path. The browser language is the fallback
+  // for unprefixed paths, and the server snapshot is English so the
+  // prerendered HTML always matches the first client render.
+  const { copy, homeHref } = useSyncExternalStore(
     noopSubscribe,
-    () => pick(navigator.language),
-    () => en,
+    () => resolveNotFoundCopy(window.location.pathname, navigator.language),
+    () => ({ copy: EN_COPY, homeHref: '/' }),
   )
 
   useEffect(() => {
@@ -62,11 +30,11 @@ function useDetected() {
     document.documentElement.lang = copy.lang
   }, [copy])
 
-  return copy
+  return { copy, homeHref }
 }
 
 export default function RootNotFound() {
-  const copy = useDetected()
+  const { copy, homeHref } = useDetected()
 
   return (
     <>
@@ -121,7 +89,7 @@ export default function RootNotFound() {
       <main className="nf">
         <h1 className="nf-code">404</h1>
         <p className="nf-text">{copy.text}</p>
-        <Link className="nf-cta" href="/">
+        <Link className="nf-cta" href={homeHref}>
           {copy.cta}
         </Link>
       </main>

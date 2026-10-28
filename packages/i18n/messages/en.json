@@ -30,7 +30,19 @@
     "ctaHow": "How I work",
     "meta1": "Private infrastructure",
     "meta2": "Self-hosted AI",
-    "meta3": "Fine-tuned models"
+    "meta3": "Fine-tuned models",
+    "terminal": {
+      "title": "ella · hermes",
+      "command": "ella status",
+      "roleLabel": "role",
+      "roleValue": "personal assistant",
+      "runtimeLabel": "runtime",
+      "runtimeValue": "hermes",
+      "hostLabel": "host",
+      "hostValue": "private infra",
+      "stackLabel": "stack",
+      "stackValue": "self-hosted · fine-tuned"
+    }
   },
   "about": {
     "eyebrow": "About me",

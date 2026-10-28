@@ -30,7 +30,19 @@
     "ctaHow": "工作方式",
     "meta1": "私有基础设施",
     "meta2": "自托管 AI",
-    "meta3": "微调模型"
+    "meta3": "微调模型",
+    "terminal": {
+      "title": "ella · hermes",
+      "command": "ella status",
+      "roleLabel": "角色",
+      "roleValue": "个人助理",
+      "runtimeLabel": "运行时",
+      "runtimeValue": "hermes",
+      "hostLabel": "主机",
+      "hostValue": "私有基础设施",
+      "stackLabel": "技术栈",
+      "stackValue": "自托管 · 微调"
+    }
   },
   "about": {
     "eyebrow": "关于我",

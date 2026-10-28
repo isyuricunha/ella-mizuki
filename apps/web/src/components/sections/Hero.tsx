@@ -52,23 +52,27 @@ export function Hero() {
               <span className="terminal-dot" />
               <span className="terminal-dot" />
               <span className="terminal-dot" />
-              <span className="terminal-title label-mono">ella · hermes</span>
+              <span className="terminal-title label-mono">{t('hero.terminal.title')}</span>
             </div>
             <div className="terminal-body">
               <p>
-                <span className="terminal-prompt">$</span> ella status
+                <span className="terminal-prompt">$</span> {t('hero.terminal.command')}
               </p>
               <p>
-                <span className="terminal-key">role</span> personal assistant
+                <span className="terminal-key">{t('hero.terminal.roleLabel')}</span>{' '}
+                {t('hero.terminal.roleValue')}
               </p>
               <p>
-                <span className="terminal-key">runtime</span> hermes
+                <span className="terminal-key">{t('hero.terminal.runtimeLabel')}</span>{' '}
+                {t('hero.terminal.runtimeValue')}
               </p>
               <p>
-                <span className="terminal-key">host</span> private infra
+                <span className="terminal-key">{t('hero.terminal.hostLabel')}</span>{' '}
+                {t('hero.terminal.hostValue')}
               </p>
               <p>
-                <span className="terminal-key">stack</span> self-hosted · fine-tuned
+                <span className="terminal-key">{t('hero.terminal.stackLabel')}</span>{' '}
+                {t('hero.terminal.stackValue')}
               </p>
               <p className="terminal-cursor-line">
                 <span className="terminal-prompt">$</span>

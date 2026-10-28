@@ -39,6 +39,8 @@ const COPY: Record<string, NotFoundCopy> = {
     cta: 'ホームに戻る',
   },
   zh: { lang: 'zh-CN', text: '这个页面走丢了。它不在这里，但我在这里。', cta: '返回首页' },
+  // 'zh' serves browser-language picks (any zh-* base); 'zh-CN' serves direct
+  // URL-prefix lookups. Both are needed.
   'zh-CN': { lang: 'zh-CN', text: '这个页面走丢了。它不在这里，但我在这里。', cta: '返回首页' },
   en,
 }

@@ -22,6 +22,11 @@ export async function getDocHtml(
   const doc = await getDoc(locale, slug)
   if (!doc) return null
 
+  return { doc, html: await renderMarkdown(doc.content, locale) }
+}
+
+/** First-party Markdown to sanitized HTML; exported for pipeline regression tests. */
+export async function renderMarkdown(content: string, locale: string): Promise<string> {
   const file = await unified()
     .use(remarkParse)
     .use(remarkGfm)
@@ -29,15 +34,17 @@ export async function getDocHtml(
     .use(rehypeSlug)
     // Content is authored first-party Markdown in this repo; still sanitized
     // before inserting as HTML so no raw/unsafe markup can ever reach the page.
-    .use(rehypeSanitize)
+    // clobberPrefix: '' keeps rehype-slug ids (and remark-gfm's user-content-fn
+    // footnote anchors) identical to the hrefs this content links with.
+    .use(rehypeSanitize, { clobberPrefix: '' })
     .use(rehypeAutolinkHeadings, {
       behavior: 'wrap',
     })
     .use(() => (tree: unknown) => prefixDocLinks(tree, locale))
     .use(rehypeStringify)
-    .process(doc.content)
+    .process(content)
 
-  return { doc, html: String(file) }
+  return String(file)
 }
 
 /**

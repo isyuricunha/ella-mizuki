@@ -13,10 +13,10 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@ellamizuki/i18n": "workspace:*",
     "gray-matter": "^4.0.3"
   },
   "devDependencies": {
-    "@ellamizuki/i18n": "workspace:*",
     "@ellamizuki/tsconfig": "workspace:*",
     "@types/node": "^26.6.4",
     "typescript": "^6.0.3"

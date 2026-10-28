@@ -3,6 +3,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import matter from 'gray-matter'
 
+import { locales } from '@ellamizuki/i18n'
+
 const DOCS_ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'docs')
 
 export interface DocMeta {
@@ -80,6 +82,10 @@ export function parseDocMeta(slug: string, raw: string): Doc | null {
 }
 
 async function readDoc(locale: string, slug: string): Promise<Doc | null> {
+  // Path allowlists: locale and slug reach the filesystem unsanitized, so a
+  // traversal value must never reach docPath.
+  if (!(locales as readonly string[]).includes(locale)) return null
+  if (!(DOC_SLUGS as readonly string[]).includes(slug)) return null
   let raw: string
   try {
     raw = await readFile(docPath(locale, slug), 'utf8')
@@ -100,8 +106,12 @@ export async function listDocs(locale: string): Promise<Doc[]> {
   return docs.sort((a, b) => a.order - b.order)
 }
 
-/** Get a single doc, falling back to English. */
+/** Get a single doc, falling back to English. Traversal values return null. */
 export async function getDoc(locale: string, slug: string): Promise<Doc | null> {
+  // Allowlist before the English fallback: an invalid locale must not be
+  // rescued by re-reading the English doc.
+  if (!(locales as readonly string[]).includes(locale)) return null
+  if (!(DOC_SLUGS as readonly string[]).includes(slug)) return null
   const doc = await readDoc(locale, slug)
   if (doc) return doc
   if (locale !== 'en') return readDoc('en', slug)

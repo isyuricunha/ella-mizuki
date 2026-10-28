@@ -40,10 +40,19 @@ describe('docs content', () => {
     expect(orders).toEqual([...orders].sort((a, b) => a - b))
   })
 
-  it('falls back to English for unknown locales without crashing', async () => {
+  it('returns null for unknown locales so the page 404s instead of soft-serving English', async () => {
     const doc = await getDoc('xx', 'overview')
-    expect(doc).not.toBeNull()
-    expect(doc?.slug).toBe('overview')
+    expect(doc).toBeNull()
+  })
+
+  it('refuses path-traversal slugs instead of reading arbitrary files', async () => {
+    expect(await getDoc('en', '../package.json')).toBeNull()
+    expect(await getDoc('en', '../../package.json')).toBeNull()
+    expect(await getDoc('en', '..%2F..%2Fpackage.json')).toBeNull()
+  })
+
+  it('refuses path-traversal locales', async () => {
+    expect(await getDoc('../../../etc', 'overview')).toBeNull()
   })
 })
 

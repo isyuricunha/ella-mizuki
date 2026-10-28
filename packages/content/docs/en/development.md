@@ -2,7 +2,7 @@
 title: Development
 description: Setup, commands, and contribution workflow for this repo.
 order: 5
-updated: '2026-09-20'
+updated: '2026-10-28'
 ---
 
 ## Prerequisites
@@ -42,16 +42,12 @@ successful `pnpm build`.
 
 ## Git identity
 
-Repository commits are authored with the project owner's GitLab identity so
-that CI jobs run with identity verification, and every commit carries a
-co-author trailer:
+Repository commits are authored with the project owner's identity, and
+every commit carries a co-author trailer:
 
 ```text
 Co-authored-by: Ella Mizuki
 ```
-
-This is required for the pipeline to run; see
-[deployment.md](/docs/deployment).
 
 ## Branch protection
 
@@ -59,17 +55,12 @@ This is required for the pipeline to run; see
 rewrites (such as re-authoring commits) require temporarily removing the
 protection, force pushing, and restoring it with the exact same settings.
 
-## CI/CD
+## Continuous integration
 
-The pipeline defined in `.gitlab-ci.yml` runs four jobs:
-
-- `quality` type-check, lint, test, and format:check;
-- `semgrep-sast` security scanning (template);
-- `build` production build with artifact;
-- `secret_detection` secret scanning (template).
-
-The pnpm setup is scoped to the `quality` and `build` jobs only. Security
-template images do not include corepack and must not inherit it.
+No CI server watches this repository. Run the quality gates before every
+push (`pnpm type-check`, `pnpm lint`, `pnpm test`, `pnpm format:check`,
+`pnpm build`); Vercel builds the production bundle on deploy, and a failed
+build fails the deploy.
 
 ## Testing before merge
 

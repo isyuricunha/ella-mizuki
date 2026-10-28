@@ -2,7 +2,7 @@
 title: 开发
 description: 本仓库的设置、命令和贡献工作流。
 order: 5
-updated: '2026-09-20'
+updated: '2026-10-28'
 ---
 
 ## 前置条件
@@ -41,14 +41,11 @@ pnpm build        # 生产构建 → apps/web/.next
 
 ## Git 身份
 
-仓库提交以项目所有者的 GitLab 身份创建，以便 CI 作业在身份验证下
-运行，并且每个提交都带有共同作者尾注：
+仓库提交以项目所有者的身份创建，并且每个提交都带有共同作者尾注：
 
 ```text
 Co-authored-by: Ella Mizuki
 ```
-
-这是管道运行所必需的；见 [deployment.md](/docs/deployment)。
 
 ## 分支保护
 
@@ -56,17 +53,11 @@ Co-authored-by: Ella Mizuki
 重新指定提交作者）需要临时移除保护、强制推送，然后以完全相同的设置
 恢复保护。
 
-## CI/CD
+## 持续集成
 
-`.gitlab-ci.yml` 中定义的管道运行四个作业：
-
-- `quality` type-check、lint、test 和 format:check；
-- `semgrep-sast` 安全扫描（模板）；
-- `build` 带产物的生产构建；
-- `secret_detection` 秘密扫描（模板）。
-
-pnpm 设置仅限于 `quality` 和 `build` 作业。安全模板镜像不包含
-corepack，不得继承它。
+没有 CI 服务器监视这个仓库。每次推送前请运行质量门（`pnpm type-check`、
+`pnpm lint`、`pnpm test`、`pnpm format:check`、`pnpm build`）；Vercel 在
+部署时构建生产包，构建失败部署也会失败。
 
 ## 合并前测试
 

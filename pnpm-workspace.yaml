@@ -21,9 +21,6 @@ minimumReleaseAgeExclude:
 overrides:
   sharp: '>=0.35.5'
   source-map-js: '>=1.2.2'
-audit:
-  ignore:
-    - GHSA-hp3w-g68c-fv3c
 peerDependencyRules:
   allowedVersions:
     eslint: '10'

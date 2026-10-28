@@ -2,7 +2,7 @@
 title: Développement
 description: Setup, commandes et flux de contribution de ce dépôt.
 order: 5
-updated: '2026-09-20'
+updated: '2026-10-28'
 ---
 
 ## Prérequis
@@ -44,16 +44,12 @@ différence et un `pnpm build` réussi.
 
 ## Identité git
 
-Les commits du dépôt sont créés avec l'identité GitLab du propriétaire du
-projet pour que les jobs CI tournent avec vérification d'identité, et
-chaque commit porte un trailer de co-auteur :
+Les commits du dépôt sont créés avec l'identité du propriétaire du projet,
+et chaque commit porte le trailer de co-autorat :
 
 ```text
 Co-authored-by: Ella Mizuki
 ```
-
-C'est obligatoire pour que le pipeline tourne ; voir
-[deployment.md](/docs/deployment).
 
 ## Protection de branche
 
@@ -62,18 +58,12 @@ réécritures d'historique (comme ré-attribuer la paternité de commits)
 nécessitent de retirer temporairement la protection, de faire le force
 push et de la restaurer avec exactement les mêmes réglages.
 
-## CI/CD
+## Intégration continue
 
-Le pipeline défini dans `.gitlab-ci.yml` exécute quatre jobs :
-
-- `quality` type-check, lint, test et format:check ;
-- `semgrep-sast` scan de sécurité (template) ;
-- `build` build de production avec artefact ;
-- `secret_detection` scan de secrets (template).
-
-Le setup pnpm est limité aux jobs `quality` et `build`. Les images des
-templates de sécurité n'incluent pas corepack et ne doivent pas
-l'hériter.
+Aucun serveur de CI ne surveille ce dépôt. Lancez les portes de qualité
+avant chaque push (`pnpm type-check`, `pnpm lint`, `pnpm test`,
+`pnpm format:check`, `pnpm build`) ; Vercel construit le bundle de
+production au déploiement, et un build cassé casse le déploiement.
 
 ## Tests avant merge
 

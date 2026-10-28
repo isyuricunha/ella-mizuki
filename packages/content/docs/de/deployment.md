@@ -2,7 +2,7 @@
 title: Deployment
 description: Build, Hosting, Domain und Analytics-Setup.
 order: 6
-updated: '2026-09-20'
+updated: '2026-10-28'
 ---
 
 ## Build
@@ -13,9 +13,12 @@ Die Website wird beim Build von Next.js als statisches HTML erzeugt:
 pnpm build
 ```
 
-Next.js rendert die Homepage, die Dokumentationsseiten, die Sitemap und
-die statischen Assets für alle sieben Sprachen vor. Es gibt kein
-Server-Runtime, also funktioniert jeder statische Host.
+Next.js prärenderisiert Startseite, Dokumentationsseiten, Sitemap und
+statische Assets für alle sieben Sprachen zur Build-Zeit. Das Ausliefern
+braucht trotzdem ein Runtime, das die Locale-Verhandlungs-Middleware
+(`apps/web/src/proxy.ts`) und die Security-Header ausführt; das Ziel ist
+daher Vercel mit dem Next.js-Preset. Ein rein statischer Host verlöre die
+Locale-Verhandlung.
 
 ## Hosting
 
@@ -59,20 +62,19 @@ NEXT_PUBLIC_UMAMI_WEBSITE_ID=ihre-website-id
 Ohne sie liefert die Website null Analytics-JavaScript. Es werden keine
 Platzhalter-IDs committet.
 
-## CI-Pipeline
+## Qualitäts-Gates
 
-Die GitLab-Pipeline läuft auf `main`. Sie wird mit einem GitLab-Profil
-erstellt, das Identitätsprüfung hat, weil GitLab.com sich weigert, CI-Jobs
-ohne sie auszuführen. Auslösen mit:
+Kein CI-Server überwacht Pushes mehr: Die GitLab-Pipelines wurden
+eingestellt, das GitLab-Remote ist nur noch ein Spiegel. Führe die Gates vor
+dem Push aus:
 
 ```sh
-glab api --method POST \
-  "projects/isyuricunha%2Fella-mizuki/pipeline" -f "ref=main"
+pnpm type-check && pnpm lint && pnpm test && pnpm format:check && pnpm build
 ```
 
-Prüfen, dass die erzeugte Pipeline `success` erreicht: quality (type-check,
-lint, test, format:check), build, SAST und Secret Detection müssen alle
-bestehen, bevor der Deploy als grün gilt.
+Auch `pnpm audit --prod` muss sauber durchlaufen. Vercel baut das
+Produktions-Bundle beim Deploy; da die Seiten prärenderisiert sind, ist der
+grüne Build das Gate.
 
 ## SEO
 

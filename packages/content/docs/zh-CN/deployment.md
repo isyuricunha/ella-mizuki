@@ -2,7 +2,7 @@
 title: 部署
 description: 构建、托管、域名和分析设置。
 order: 6
-updated: '2026-09-20'
+updated: '2026-10-28'
 ---
 
 ## 构建
@@ -13,8 +13,10 @@ updated: '2026-09-20'
 pnpm build
 ```
 
-Next.js 为所有七种语言预渲染主页、文档页面、站点地图和静态资源。
-没有服务器运行时，所以任何静态托管都适用。
+Next.js 会在构建时预渲染主页、文档页面、站点地图和全部七个 locale 的静态
+资源。但提供服务仍然需要一个运行时来执行 locale 协商边缘中间件
+（`apps/web/src/proxy.ts`）和安全响应头，因此部署目标是启用 Next.js 预设的
+Vercel；纯静态主机会失去 locale 协商。
 
 ## 托管
 
@@ -55,19 +57,17 @@ NEXT_PUBLIC_UMAMI_WEBSITE_ID=your-website-id
 
 没有它们，网站交付零分析 JavaScript。不会提交占位符 ID。
 
-## CI 管道
+## 质量门
 
-GitLab 管道在 `main` 上运行。它使用具有身份验证的 GitLab 配置文件
-创建，因为 GitLab.com 拒绝在缺少身份验证的情况下运行 CI 作业。
-触发方式：
+已没有 CI 服务器监视推送：GitLab 流水线已停用，GitLab 远端仅作镜像。推送前
+请运行质量门：
 
 ```sh
-glab api --method POST \
-  "projects/isyuricunha%2Fella-mizuki/pipeline" -f "ref=main"
+pnpm type-check && pnpm lint && pnpm test && pnpm format:check && pnpm build
 ```
 
-验证创建的管道达到 `success`：quality（type-check、lint、test、
-format:check）、build、SAST 和秘密检测都必须通过，才能认为部署是绿色的。
+`pnpm audit --prod` 也必须干净通过。Vercel 在部署时构建生产包；页面已
+预渲染，构建通过即是门。
 
 ## SEO
 

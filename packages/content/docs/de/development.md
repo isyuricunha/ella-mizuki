@@ -2,7 +2,7 @@
 title: Entwicklung
 description: Setup, Befehle und der Beitrags-Workflow dieses Repos.
 order: 5
-updated: '2026-09-20'
+updated: '2026-10-28'
 ---
 
 ## Voraussetzungen
@@ -43,16 +43,12 @@ und ein erfolgreicher `pnpm build`.
 
 ## Git-Identität
 
-Commits im Repository werden mit der GitLab-Identität des
-Projekteigentümers erstellt, damit CI-Jobs mit Identitätsprüfung laufen,
-und jeder Commit trägt einen Co-Author-Trailer:
+Commits im Repository werden mit der Identität des Projekteigentümers
+erstellt, und jeder Commit trägt einen Co-Author-Trailer:
 
 ```text
 Co-authored-by: Ella Mizuki
 ```
-
-Das ist erforderlich, damit die Pipeline läuft; siehe
-[deployment.md](/docs/deployment).
 
 ## Branch-Schutz
 
@@ -61,18 +57,12 @@ History-Umschreibungen (etwa das Neu-Zuweisen von Commit-Autoren)
 erfordern, den Schutz vorübergehend zu entfernen, den Force Push zu machen
 und ihn mit exakt denselben Einstellungen wiederherzustellen.
 
-## CI/CD
+## Kontinuierliche Integration
 
-Die in `.gitlab-ci.yml` definierte Pipeline führt vier Jobs aus:
-
-- `quality` Typecheck, Lint, Test und Format:check;
-- `semgrep-sast` Sicherheits-Scan (Template);
-- `build` Produktions-Build mit Artefakt;
-- `secret_detection` Secret-Scan (Template).
-
-Das pnpm-Setup ist auf die Jobs `quality` und `build` beschränkt. Die
-Bilder der Sicherheits-Templates enthalten kein corepack und dürfen es
-nicht erben.
+Kein CI-Server überwacht dieses Repository. Führe die Qualitäts-Gates vor
+jedem Push aus (`pnpm type-check`, `pnpm lint`, `pnpm test`,
+`pnpm format:check`, `pnpm build`); Vercel baut das Produktions-Bundle beim
+Deploy, und ein fehlgeschlagener Build scheitert im Deploy.
 
 ## Tests vor dem Merge
 

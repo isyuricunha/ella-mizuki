@@ -2,7 +2,7 @@
 title: Deploy
 description: Build, hospedagem, domínio e configuração de analytics.
 order: 6
-updated: '2026-09-20'
+updated: '2026-10-28'
 ---
 
 ## Build
@@ -14,8 +14,11 @@ pnpm build
 ```
 
 O Next.js pré-renderiza a home, as páginas de documentação, o sitemap e os
-assets estáticos para os sete idiomas. Não há runtime de servidor, então
-qualquer host estático funciona.
+assets estáticos para os sete locales em tempo de build. Servir tudo ainda
+exige um runtime que execute o middleware de negociação de locale
+(`apps/web/src/proxy.ts`) e os headers de segurança, então o alvo é a Vercel
+com o preset Next.js; um host puramente estático perde a negociação de
+locale.
 
 ## Hospedagem
 
@@ -59,20 +62,18 @@ NEXT_PUBLIC_UMAMI_WEBSITE_ID=seu-website-id
 Sem elas, o site entrega zero JavaScript de analytics. Nenhum ID de
 placeholder é commitado.
 
-## Pipeline de CI
+## Gates de qualidade
 
-O pipeline do GitLab roda em `main`. Ele é criado com um profile GitLab que
-tem verificação de identidade, porque o GitLab.com se recusa a rodar jobs de
-CI sem ela. Dispare com:
+Nenhum servidor de CI observa os pushes: os pipelines do GitLab foram
+aposentados e o remote do GitLab é só espelho. Rode os gates antes do push:
 
 ```sh
-glab api --method POST \
-  "projects/isyuricunha%2Fella-mizuki/pipeline" -f "ref=main"
+pnpm type-check && pnpm lint && pnpm test && pnpm format:check && pnpm build
 ```
 
-Verifique se o pipeline criado chega a `success`: quality (type-check, lint,
-test e format:check), build, SAST e secret detection devem passar antes de
-considerar o deploy verde.
+O `pnpm audit --prod` também precisa voltar limpo. A Vercel faz o build de
+produção no deploy; como as páginas são pré-renderizadas, o build verde é o
+gate.
 
 ## SEO
 

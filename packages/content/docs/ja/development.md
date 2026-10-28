@@ -2,7 +2,7 @@
 title: 開発
 description: このリポジトリのセットアップ、コマンド、コントリビューションワークフロー。
 order: 5
-updated: '2026-09-20'
+updated: '2026-10-28'
 ---
 
 ## 前提条件
@@ -41,16 +41,12 @@ pnpm build        # 本番ビルド → apps/web/.next
 
 ## Git のアイデンティティ
 
-リポジトリのコミットは、CI ジョブが本人確認付きで実行されるように
-プロジェクト所有者の GitLab アイデンティティで作成され、各コミットには
-共同著者のトレーラーが付きます:
+リポジトリのコミットはプロジェクト所有者のアイデンティティで作成され、
+各コミットには共同著者のトレーラーが付きます:
 
 ```text
 Co-authored-by: Ella Mizuki
 ```
-
-これはパイプラインを動かすために必須です。
-[deployment.md](/docs/deployment) を参照。
 
 ## ブランチ保護
 
@@ -58,18 +54,12 @@ Co-authored-by: Ella Mizuki
 履歴の書き換え（コミットの著者変更など）には、保護を一時的に外し、
 force push を行い、まったく同じ設定で保護を復元する必要があります。
 
-## CI/CD
+## 継続的インテグレーション
 
-`.gitlab-ci.yml` で定義されたパイプラインは4つのジョブを実行します:
-
-- `quality` type-check、lint、test、format:check;
-- `semgrep-sast` セキュリティスキャン（テンプレート）;
-- `build` 成果物付き本番ビルド;
-- `secret_detection` シークレットスキャン（テンプレート）。
-
-pnpm のセットアップは `quality` と `build` ジョブのみに限定されます。
-セキュリティテンプレートのイメージには corepack が含まれておらず、
-継承してはいけません。
+このリポジトリを監視する CI サーバーはありません。プッシュごとに品質ゲートを
+実行してください（`pnpm type-check`、`pnpm lint`、`pnpm test`、
+`pnpm format:check`、`pnpm build`）。Vercel がデプロイ時に本番バンドルを
+ビルドし、ビルドが失敗すればデプロイも失敗します。
 
 ## マージ前のテスト
 

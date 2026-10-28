@@ -2,7 +2,7 @@
 title: デプロイ
 description: ビルド、ホスティング、ドメイン、アナリティクス設定。
 order: 6
-updated: '2026-09-20'
+updated: '2026-10-28'
 ---
 
 ## ビルド
@@ -14,8 +14,10 @@ pnpm build
 ```
 
 Next.js はホームページ、ドキュメントページ、サイトマップ、静的アセットを
-7言語すべて分プリレンダリングします。サーバーランタイムがないため、
-任意の静的ホストで動きます。
+7言語すべてビルド時にプリレンダリングします。ただし提供には、ロケール
+ネゴシエーションのエッジミドルウェア（`apps/web/src/proxy.ts`）とセキュリティ
+ヘッダーを実行するランタイムが必要です。そのためターゲットは Next.js プリセット
+の Vercel であり、純粋な静的ホストではロケールネゴシエーションが失われます。
 
 ## ホスティング
 
@@ -59,20 +61,18 @@ NEXT_PUBLIC_UMAMI_WEBSITE_ID=your-website-id
 なければ、サイトはアナリティクス JavaScript をゼロ配信します。プレース
 ホルダー ID はコミットされません。
 
-## CI パイプライン
+## 品質ゲート
 
-GitLab パイプラインは `main` で実行されます。これは本人確認を持つ
-GitLab プロファイルで作成されます。GitLab.com は本人確認なしでは CI
-ジョブを実行しないためです。起動:
+CI サーバーはプッシュを監視していません。GitLab パイプラインは廃止され、
+GitLab リモートはミラー専用です。プッシュ前にゲートを実行します:
 
 ```sh
-glab api --method POST \
-  "projects/isyuricunha%2Fella-mizuki/pipeline" -f "ref=main"
+pnpm type-check && pnpm lint && pnpm test && pnpm format:check && pnpm build
 ```
 
-作成されたパイプラインが `success` に到達することを確認します:
-quality（type-check、lint、test、format:check）、build、SAST、secret
-detection がすべて通ってから、デプロイをグリーンと見なします。
+`pnpm audit --prod` もクリーンである必要があります。Vercel がデプロイ時に
+本番バンドルをビルドし、ページはプリレンダリング済みのため、グリーンな
+ビルドがゲートです。
 
 ## SEO
 

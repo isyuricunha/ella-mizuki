@@ -28,7 +28,7 @@ and site pages stay in sync.
 
 ## Stack
 
-- [Next.js](https://nextjs.org) 16 (App Router, static SSG, zero server runtime)
+- [Next.js](https://nextjs.org) 16 (App Router, static SSG pages, edge middleware for locale negotiation)
 - React 19, TypeScript, [pnpm](https://pnpm.io), Turborepo
 - [next-intl](https://next-intl.dev) for i18n (7 locales, `as-needed` prefix)
 - YuTheme tokens (warm dark palette, Geist type via `next/font/local`)
@@ -88,5 +88,7 @@ packages/
 ## Deploy
 
 Static output on Vercel: framework preset Next.js, build `pnpm build`.
-No server runtime is required. GitLab CI runs quality gates + build
-(type-check, lint, test) on every push.
+Pages are prerendered, and locale negotiation runs as edge middleware, so
+the deploy needs the Next.js runtime. There is no CI server: quality gates
+(type-check, lint, test, format:check, knip, audit) run locally before
+every push.

@@ -29,7 +29,7 @@ const ICONS = {
   globe: Globe,
 } satisfies Record<string, LucideIcon>
 
-export type IconName = keyof typeof ICONS
+type IconName = keyof typeof ICONS
 
 const SIZES = { sm: '1em', md: '1.25em', lg: '1.5em' } as const
 

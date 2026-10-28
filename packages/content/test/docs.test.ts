@@ -97,4 +97,9 @@ describe('parseDocMeta frontmatter validation', () => {
     const empty = VALID.replace('title: Overview', 'title: ""')
     expect(parseDocMeta('overview', empty)).toBeNull()
   })
+
+  it('rejects a non-string description instead of coercing it to empty', () => {
+    const raw = VALID.replace('description: What the site is', 'description: 42')
+    expect(parseDocMeta('overview', raw)).toBeNull()
+  })
 })

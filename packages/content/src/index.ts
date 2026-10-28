@@ -68,6 +68,7 @@ export function parseDocMeta(slug: string, raw: string): Doc | null {
   const { title, description, order, updated } = data
   if (typeof title !== 'string' || title.trim().length === 0) return null
   if (typeof updated !== 'string' || !ISO_DATE.test(updated) || !isRealDate(updated)) return null
+  if (typeof description !== 'string') return null
   const orderNum =
     typeof order === 'number' ? order : typeof order === 'string' ? Number(order) : Number.NaN
   if (!Number.isInteger(orderNum) || orderNum < 0) return null
@@ -75,7 +76,7 @@ export function parseDocMeta(slug: string, raw: string): Doc | null {
   return {
     slug,
     title,
-    description: typeof description === 'string' ? description : '',
+    description,
     order: orderNum,
     updated,
     content: content.trim(),

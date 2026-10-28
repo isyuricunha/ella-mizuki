@@ -36,9 +36,7 @@ export default async function DocsPage({ params }: { params: Promise<{ locale: s
     <>
       <div className="docs-hero">
         <div className="container">
-          <p className="label-mono eyebrow">
-            <span className="eyebrow-index">DOCS</span>/ {t('eyebrow')}
-          </p>
+          <p className="label-mono">{t('eyebrow')}</p>
           <h1 className="docs-title">{t('title')}</h1>
           <p className="docs-lead">{t('lead')}</p>
         </div>

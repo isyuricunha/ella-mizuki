@@ -8,9 +8,7 @@ export default async function NotFound() {
   return (
     <div className="doc-page">
       <div className="container" style={{ maxWidth: '44rem' }}>
-        <p className="label-mono eyebrow">
-          <span className="eyebrow-index">ERROR</span>
-        </p>
+        <p className="label-mono">ERROR</p>
         <h1 className="not-found-title" style={{ marginTop: '1rem' }}>
           404
         </h1>

@@ -1,32 +1,10 @@
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Code,
-  Globe,
-  ListChecks,
-  Menu,
-  Search,
-  Server,
-  Terminal,
-  Workflow,
-  Wrench,
-  X,
-  type LucideIcon,
-} from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Menu, X, type LucideIcon } from 'lucide-react'
 
 const ICONS = {
   'arrow-right': ArrowRight,
   'arrow-up-right': ArrowUpRight,
-  code: Code,
-  'list-checks': ListChecks,
   menu: Menu,
-  search: Search,
-  server: Server,
-  terminal: Terminal,
-  workflow: Workflow,
-  wrench: Wrench,
   x: X,
-  globe: Globe,
 } satisfies Record<string, LucideIcon>
 
 type IconName = keyof typeof ICONS

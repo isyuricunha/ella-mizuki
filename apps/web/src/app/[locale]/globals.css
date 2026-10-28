@@ -587,20 +587,6 @@ html[lang='zh-CN'] .hero-title {
   animation-delay: 0.35s;
 }
 
-.yu-glow {
-  position: absolute;
-  inset: -120px;
-  border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    rgba(214, 168, 79, var(--yu-glow-alpha)),
-    rgba(214, 168, 79, 0)
-  );
-  pointer-events: none;
-  z-index: -1;
-  animation: yu-breathe 9s ease-in-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -610,8 +596,7 @@ html[lang='zh-CN'] .hero-title {
     transition-duration: 0.01ms !important;
   }
 
-  .yu-rise,
-  .yu-glow {
+  .yu-rise {
     animation: none !important;
     opacity: 1 !important;
     filter: none !important;
@@ -894,10 +879,6 @@ body.menu-open .nav-toggle .icon:nth-child(2) {
   margin: 0;
 }
 
-.footer-meta .label-mono {
-  color: var(--text-tertiary);
-}
-
 /* ---------- Hero terminal (ported) ---------- */
 
 .hero {
@@ -994,7 +975,7 @@ body.menu-open .nav-toggle .icon:nth-child(2) {
   color: var(--text-tertiary);
 }
 
-.hero-meta span[aria-hidden='true'] {
+.hero-meta span[aria-hidden='true']:not(.hero-dot) {
   color: var(--text-tertiary);
   opacity: 0.7;
 }

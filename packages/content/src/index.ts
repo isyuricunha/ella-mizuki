@@ -32,21 +32,61 @@ function docPath(locale: string, slug: string): string {
   return path.join(DOCS_ROOT, locale, `${slug}.md`)
 }
 
-async function readDoc(locale: string, slug: string): Promise<Doc | null> {
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
+
+function isRealDate(value: string): boolean {
+  const parts = value.split('-')
+  if (parts.length !== 3) return false
+  const year = Number(parts[0])
+  const month = Number(parts[1])
+  const day = Number(parts[2])
+  const date = new Date(Date.UTC(year, month - 1, day))
+  return (
+    date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day
+  )
+}
+
+/**
+ * Parse and validate one doc file. Invalid frontmatter returns null so the
+ * caller falls back to English instead of rendering garbage: unquoted YAML
+ * dates auto-convert to Date objects, impossible dates like 2026-99-99 match
+ * the ISO shape, and a non-numeric order would silently scramble doc order.
+ */
+export function parseDocMeta(slug: string, raw: string): Doc | null {
+  let data: Record<string, unknown>
+  let content: string
   try {
-    const raw = await readFile(docPath(locale, slug), 'utf8')
-    const { data, content } = matter(raw)
-    return {
-      slug,
-      title: String(data.title ?? slug),
-      description: String(data.description ?? ''),
-      order: Number(data.order ?? 0),
-      updated: String(data.updated ?? ''),
-      content: content.trim(),
-    }
+    const parsed = matter(raw)
+    data = (parsed.data ?? {}) as Record<string, unknown>
+    content = parsed.content
   } catch {
     return null
   }
+
+  const { title, description, order, updated } = data
+  if (typeof title !== 'string' || title.trim().length === 0) return null
+  if (typeof updated !== 'string' || !ISO_DATE.test(updated) || !isRealDate(updated)) return null
+  const orderNum = typeof order === 'number' ? order : typeof order === 'string' ? Number(order) : Number.NaN
+  if (!Number.isInteger(orderNum) || orderNum < 0) return null
+
+  return {
+    slug,
+    title,
+    description: typeof description === 'string' ? description : '',
+    order: orderNum,
+    updated,
+    content: content.trim(),
+  }
+}
+
+async function readDoc(locale: string, slug: string): Promise<Doc | null> {
+  let raw: string
+  try {
+    raw = await readFile(docPath(locale, slug), 'utf8')
+  } catch {
+    return null
+  }
+  return parseDocMeta(slug, raw)
 }
 
 /** List docs for a locale, falling back to English for missing translations. */

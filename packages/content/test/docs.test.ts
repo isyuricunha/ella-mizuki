@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { DOC_SLUGS, getDoc, listDocs } from '../src/index'
+import { DOC_SLUGS, getDoc, listDocs, parseDocMeta } from '../src/index'
 import { locales } from '@ellamizuki/i18n'
 
 describe('docs content', () => {
@@ -44,5 +44,48 @@ describe('docs content', () => {
     const doc = await getDoc('xx', 'overview')
     expect(doc).not.toBeNull()
     expect(doc?.slug).toBe('overview')
+  })
+})
+
+describe('parseDocMeta frontmatter validation', () => {
+  const VALID = [
+    '---',
+    'title: Overview',
+    'description: What the site is',
+    'order: 1',
+    "updated: '2026-09-28'",
+    '---',
+    '',
+    'Body text.',
+  ].join('\n')
+
+  it('accepts fully valid frontmatter', () => {
+    const doc = parseDocMeta('overview', VALID)
+    expect(doc).not.toBeNull()
+    expect(doc!.title).toBe('Overview')
+    expect(doc!.order).toBe(1)
+    expect(doc!.updated).toBe('2026-09-28')
+  })
+
+  it('rejects an unquoted YAML date (auto-converted to a Date object)', () => {
+    const raw = VALID.replace("updated: '2026-09-28'", 'updated: 2026-09-28')
+    expect(parseDocMeta('overview', raw)).toBeNull()
+  })
+
+  it('rejects impossible calendar dates that match the ISO shape', () => {
+    const raw = VALID.replace('2026-09-28', '2026-99-99')
+    expect(parseDocMeta('overview', raw)).toBeNull()
+  })
+
+  it('rejects a non-numeric order instead of sorting by NaN', () => {
+    const raw = VALID.replace('order: 1', 'order: abc')
+    expect(parseDocMeta('overview', raw)).toBeNull()
+  })
+
+  it('rejects a missing or empty title', () => {
+    const missing = VALID.replace('title: Overview\n', '')
+    expect(parseDocMeta('overview', missing)).toBeNull()
+    const empty = VALID.replace('title: Overview', 'title: ""')
+    expect(parseDocMeta('overview', empty)).toBeNull()
   })
 })

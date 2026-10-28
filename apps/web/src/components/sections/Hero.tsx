@@ -2,6 +2,10 @@ import { useTranslations } from 'next-intl'
 
 import { Icon } from '@/components/Icon'
 
+/**
+ * Hero: the statement is the visual. One oversized headline, short copy, two
+ * actions, and a borderless console strip as the only artifact.
+ */
 export function Hero() {
   const t = useTranslations()
 
@@ -29,51 +33,35 @@ export function Hero() {
               {t('hero.ctaHow')}
             </a>
           </div>
-
-          <p className="hero-meta label-mono">
-            <span className="hero-dot" aria-hidden="true" />
-            <span>{t('hero.meta1')}</span>
-            <span aria-hidden="true">·</span>
-            <span>{t('hero.meta2')}</span>
-            <span aria-hidden="true">·</span>
-            <span>{t('hero.meta3')}</span>
-          </p>
         </div>
 
-        <div className="hero-panel yu-rise yu-d2">
-          <div className="terminal" aria-hidden="true">
-            <div className="terminal-bar">
-              <span className="terminal-dot" />
-              <span className="terminal-dot" />
-              <span className="terminal-dot" />
-              <span className="terminal-title label-mono">{t('hero.terminal.title')}</span>
-            </div>
-            <div className="terminal-body">
-              <p>
-                <span className="terminal-prompt">$</span> {t('hero.terminal.command')}
-              </p>
-              <p>
-                <span className="terminal-key">{t('hero.terminal.roleLabel')}</span>{' '}
-                {t('hero.terminal.roleValue')}
-              </p>
-              <p>
-                <span className="terminal-key">{t('hero.terminal.runtimeLabel')}</span>{' '}
-                {t('hero.terminal.runtimeValue')}
-              </p>
-              <p>
-                <span className="terminal-key">{t('hero.terminal.hostLabel')}</span>{' '}
-                {t('hero.terminal.hostValue')}
-              </p>
-              <p>
-                <span className="terminal-key">{t('hero.terminal.stackLabel')}</span>{' '}
-                {t('hero.terminal.stackValue')}
-              </p>
-              <p className="terminal-cursor-line">
-                <span className="terminal-prompt">$</span>
-                <span className="terminal-cursor" />
-              </p>
-            </div>
-          </div>
+        <div className="console yu-rise yu-d2" aria-hidden="true">
+          <p className="console-line">
+            <span className="hero-dot" />
+            <span className="terminal-prompt">$</span> {t('hero.terminal.command')}
+          </p>
+          <p className="console-line">
+            {t('hero.terminal.roleLabel')}{' '}
+            <span className="console-value">{t('hero.terminal.roleValue')}</span>
+            <span className="console-sep" aria-hidden="true">
+              ·
+            </span>
+            {t('hero.terminal.runtimeLabel')}{' '}
+            <span className="console-value">{t('hero.terminal.runtimeValue')}</span>
+          </p>
+          <p className="console-line">
+            {t('hero.terminal.hostLabel')}{' '}
+            <span className="console-value">{t('hero.terminal.hostValue')}</span>
+            <span className="console-sep" aria-hidden="true">
+              ·
+            </span>
+            {t('hero.terminal.stackLabel')}{' '}
+            <span className="console-value">{t('hero.terminal.stackValue')}</span>
+          </p>
+          <p className="console-line console-cursor-line">
+            <span className="terminal-prompt">$</span>
+            <span className="terminal-cursor" />
+          </p>
         </div>
       </div>
     </section>

@@ -7,7 +7,7 @@ import { notFound } from 'next/navigation'
 import { Analytics } from '@/components/Analytics'
 import { Boot } from '@/components/Boot'
 import { Footer } from '@/components/Footer'
-import { Header } from '@/components/Header'
+import { IdentityRail } from '@/components/IdentityRail'
 import { SITE } from '@/data/site'
 import { isLocale } from '@ellamizuki/i18n'
 import { routing } from '@/i18n/routing'
@@ -144,9 +144,13 @@ export default async function LocaleLayout({
         </a>
         <NextIntlClientProvider messages={messages}>
           <Boot />
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
+          <div className="shell">
+            <IdentityRail />
+            <div className="content">
+              <main id="main">{children}</main>
+              <Footer />
+            </div>
+          </div>
         </NextIntlClientProvider>
         <Analytics />
       </body>

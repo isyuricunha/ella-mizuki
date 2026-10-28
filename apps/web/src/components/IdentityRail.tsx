@@ -5,7 +5,6 @@ import { useTranslations } from 'next-intl'
 
 import { Icon } from '@/components/Icon'
 import { Link } from '@/i18n/navigation'
-import { decodeFragment } from '@/lib/fragment'
 import { SITE } from '@/data/site'
 
 interface NavItem {
@@ -22,7 +21,12 @@ const NAV: NavItem[] = [
   { href: '/docs', key: 'docs' },
 ]
 
-export function Header() {
+/**
+ * Identity shell: a sticky left rail with the wordmark, role, status, chapter
+ * navigation and profiles on desktop; a compact top bar with a slide-in menu
+ * on mobile. The rail is the site's frame, so scrollspy lives here.
+ */
+export function IdentityRail() {
   const t = useTranslations()
   const [open, setOpen] = useState(false)
   const toggleRef = useRef<HTMLButtonElement | null>(null)
@@ -69,37 +73,8 @@ export function Header() {
     return () => document.removeEventListener('keydown', onTab)
   }, [open])
 
-  // Robust in-page anchor scrolling (honors reduced motion).
-  useEffect(() => {
-    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const onClick = (event: MouseEvent) => {
-      if (!(event.target instanceof Element)) return
-      const link = event.target.closest<HTMLAnchorElement>('a[href^="#"], a[href*="#"]')
-      if (!link) return
-      const rawHref = link.getAttribute('href')
-      if (!rawHref) return
-      let url: URL
-      try {
-        url = new URL(rawHref, window.location.href)
-      } catch {
-        return
-      }
-      if (url.origin !== window.location.origin) return
-      const id = decodeFragment(url.hash.slice(1))
-      if (!id) return
-      const target = document.getElementById(id)
-      if (!target) return
-      event.preventDefault()
-      setOpen(false)
-      target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' })
-      history.replaceState(null, '', `#${id}`)
-    }
-    document.addEventListener('click', onClick)
-    return () => document.removeEventListener('click', onClick)
-  }, [])
-
-  // Scrollspy. Sections mount after the layout shell, so the queries are
-  // re-run on every update instead of being captured once at mount time.
+  // Scrollspy: highlight the chapter the reader is in (rail on desktop, menu
+  // links on mobile share the data-nav-link attribute).
   useEffect(() => {
     let navLinks = document.querySelectorAll<HTMLAnchorElement>('a[data-nav-link]')
 
@@ -133,46 +108,32 @@ export function Header() {
     }
   }, [])
 
+  const wordmark = (
+    <Link className="wordmark" href="/" aria-label={t('header.backToTop', { name: SITE.name })}>
+      <span className="wordmark-mark" aria-hidden="true">
+        E
+      </span>
+      <span className="wordmark-name">{SITE.name}</span>
+    </Link>
+  )
+
   return (
     <>
-      <header className="site-header">
-        <div className="container header-inner">
-          <Link
-            className="wordmark"
-            href="/"
-            aria-label={t('header.backToTop', { name: SITE.name })}
-          >
-            <span className="wordmark-mark" aria-hidden="true">
-              E
-            </span>
-            <span className="wordmark-name">{SITE.name}</span>
-          </Link>
-
-          <nav className="nav-desktop" aria-label={t('header.ariaPrimary')}>
-            <ul>
-              {NAV.map((item) => (
-                <li key={item.key}>
-                  <Link href={item.href} data-nav-link={item.href}>
-                    {t(`nav.${item.key}`)}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <button
-            ref={toggleRef}
-            className="nav-toggle"
-            type="button"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? t('header.closeMenu') : t('header.openMenu')}
-            onClick={() => setOpen((v) => !v)}
-          >
-            <Icon name="menu" size="md" />
-            <Icon name="x" size="md" />
-          </button>
-        </div>
+      {/* Mobile top bar */}
+      <header className="topbar">
+        {wordmark}
+        <button
+          ref={toggleRef}
+          className="nav-toggle"
+          type="button"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? t('header.closeMenu') : t('header.openMenu')}
+          onClick={() => setOpen((v) => !v)}
+        >
+          <Icon name="menu" size="md" />
+          <Icon name="x" size="md" />
+        </button>
       </header>
 
       {open && (
@@ -203,6 +164,40 @@ export function Header() {
           </ul>
         </nav>
       </div>
+
+      {/* Desktop identity rail */}
+      <aside className="rail" aria-label={t('header.ariaPrimary')}>
+        <div className="rail-head">
+          {wordmark}
+          <p className="rail-role">{t('footer.tagline')}</p>
+        </div>
+
+        <p className="rail-status label-mono">
+          <span className="hero-dot" aria-hidden="true" />
+          {t('hero.meta1')}
+        </p>
+
+        <nav className="rail-nav" aria-label={t('header.ariaPrimary')}>
+          <ul>
+            {NAV.map((item) => (
+              <li key={item.key}>
+                <Link href={item.href} data-nav-link={item.href}>
+                  {t(`nav.${item.key}`)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="rail-social">
+          <a href={SITE.github} target="_blank" rel="me noopener noreferrer">
+            GitHub
+          </a>
+          <a href={SITE.gitlab} target="_blank" rel="me noopener noreferrer">
+            GitLab
+          </a>
+        </div>
+      </aside>
     </>
   )
 }

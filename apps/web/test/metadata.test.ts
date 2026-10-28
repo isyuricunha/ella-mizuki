@@ -12,8 +12,8 @@ describe('open graph metadata helpers', () => {
     }
   })
 
-  it('passes unknown locales through unchanged', () => {
-    expect(ogLocale('xx')).toBe('xx')
+  it('maps unknown locales to the default locale OG mapping', () => {
+    expect(ogLocale('xx')).toBe('en_US')
   })
 
   it('builds page-level og:url per path, not the home URL', () => {

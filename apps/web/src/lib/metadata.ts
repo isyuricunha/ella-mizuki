@@ -1,4 +1,5 @@
 import { locales } from '@ellamizuki/i18n'
+import type { Locale } from '@ellamizuki/i18n'
 
 import { SITE } from '@/data/site'
 import { routing } from '@/i18n/routing'
@@ -21,7 +22,7 @@ export function pageAlternates(locale: string, path = '') {
 }
 
 /** Open Graph locales use the language_TERRITORY format (ogp.me), not raw BCP-47 tags. */
-const OG_LOCALES: Record<string, string> = {
+const OG_LOCALES: Record<Locale, string> = {
   en: 'en_US',
   pt: 'pt_BR',
   es: 'es_ES',
@@ -32,7 +33,8 @@ const OG_LOCALES: Record<string, string> = {
 }
 
 export function ogLocale(locale: string): string {
-  return OG_LOCALES[locale] ?? locale
+  const mapped = (OG_LOCALES as Record<string, string | undefined>)[locale]
+  return mapped ?? OG_LOCALES[routing.defaultLocale]
 }
 
 /** Page-level og:url override so doc pages do not inherit the layout's home URL. */

@@ -41,7 +41,7 @@
       "hostLabel": "ホスト",
       "hostValue": "プライベートインフラ",
       "stackLabel": "スタック",
-      "stackValue": "セルフホスト・ファインチューニング"
+      "stackValue": "セルフホスト・微調整済み"
     }
   },
   "about": {

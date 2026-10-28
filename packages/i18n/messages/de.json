@@ -34,9 +34,9 @@
     "terminal": {
       "title": "ella · hermes",
       "command": "ella status",
-      "roleLabel": "rolle",
-      "roleValue": "persönliche assistentin",
-      "runtimeLabel": "laufzeit",
+      "roleLabel": "Rolle",
+      "roleValue": "Persönliche Assistentin",
+      "runtimeLabel": "Laufzeit",
       "runtimeValue": "hermes",
       "hostLabel": "host",
       "hostValue": "private infra",

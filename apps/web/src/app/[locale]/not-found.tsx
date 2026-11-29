@@ -6,19 +6,14 @@ export default async function NotFound() {
   const t = await getTranslations('notFound')
 
   return (
-    <div className="doc-page">
-      <div className="container" style={{ maxWidth: '44rem' }}>
-        <p className="label-mono">ERROR</p>
-        <h1 className="not-found-title" style={{ marginTop: '1rem' }}>
-          404
-        </h1>
-        <p className="docs-lead">{t('text')}</p>
-        <p style={{ marginTop: '2rem' }}>
-          <Link className="btn btn-primary" href="/">
-            {t('cta')}
-          </Link>
-        </p>
-      </div>
+    <div className="not-found">
+      <p className="not-found-code">404</p>
+      <p className="not-found-text">{t('text')}</p>
+      <p className="not-found-actions">
+        <Link className="btn btn-primary" href="/">
+          {t('cta')}
+        </Link>
+      </p>
     </div>
   )
 }

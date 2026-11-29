@@ -7,11 +7,12 @@ import { notFound } from 'next/navigation'
 import { Analytics } from '@/components/Analytics'
 import { Boot } from '@/components/Boot'
 import { Footer } from '@/components/Footer'
-import { GlassNav } from '@/components/GlassNav'
 import { SITE } from '@/data/site'
 import { isLocale } from '@ellamizuki/i18n'
 import { routing } from '@/i18n/routing'
 import { localeHref, ogLocale } from '@/lib/metadata'
+import { Starfield } from '@/components/Starfield'
+import { Titlebar } from '@/components/Titlebar'
 
 import './globals.css'
 
@@ -32,7 +33,7 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#000000',
+  themeColor: '#17191c',
   colorScheme: 'dark',
 }
 
@@ -128,8 +129,16 @@ export default async function LocaleLayout({
   }
 
   return (
-    <html lang={locale} className={`${geist.variable} ${geistMono.variable}`}>
+    <html lang={locale} data-theme="yu-dark">
       <head>
+        <script
+          // Runs before first paint: gates the terminal type-in CSS so the
+          // server-rendered readout never flashes fully visible and then
+          // restarts after hydration.
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js')",
+          }}
+        />
         <meta name="author" content={SITE.name} />
         <meta name="referrer" content="strict-origin-when-cross-origin" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -138,18 +147,20 @@ export default async function LocaleLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body>
+      <body className={`${geist.variable} ${geistMono.variable}`}>
         <a className="skip-link" href="#main">
           {t('skipToContent')}
         </a>
-        <div className="sky" aria-hidden="true">
-          <span className="ember" />
-        </div>
+        <Starfield />
         <NextIntlClientProvider messages={messages}>
-          <Boot />
-          <GlassNav />
-          <main id="main">{children}</main>
-          <Footer />
+          <div className="desktop">
+            <div className="window">
+              <Boot />
+              <Titlebar />
+              <main id="main">{children}</main>
+              <Footer />
+            </div>
+          </div>
         </NextIntlClientProvider>
         <Analytics />
       </body>

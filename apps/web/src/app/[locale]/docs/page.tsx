@@ -35,30 +35,29 @@ export default async function DocsPage({ params }: { params: Promise<{ locale: s
   return (
     <>
       <div className="docs-hero">
-        <div className="container">
-          <p className="label-mono">{t('eyebrow')}</p>
-          <h1 className="docs-title">{t('title')}</h1>
-          <p className="docs-lead">{t('lead')}</p>
-        </div>
+        <p className="docs-eyebrow">{t('eyebrow')}</p>
+        <h1 className="docs-title">{t('title')}</h1>
+        <p className="docs-lead">{t('lead')}</p>
       </div>
 
-      <div className="docs-section container">
-        <div className="docs-grid">
-          {docs.map((doc, index) => (
-            <Link className="docs-card" href={`/docs/${doc.slug}`} key={doc.slug}>
-              <span className="doc-index" aria-hidden="true">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <span className="doc-card-title">{doc.title}</span>
-              <span className="doc-card-desc">{doc.description}</span>
-              <span className="doc-card-link">
+      <nav className="doc-list" aria-label={t('navLabel')}>
+        {docs.map((doc) => (
+          <Link className="doc-row" href={`/docs/${doc.slug}`} key={doc.slug}>
+            <span className="doc-slug">/docs/{doc.slug}</span>
+            <span className="doc-row-main">
+              <span className="doc-row-title">{doc.title}</span>
+              <span className="doc-row-desc">{doc.description}</span>
+            </span>
+            <span className="doc-row-meta">
+              <span className="doc-updated">{t('updated', { updated: doc.updated })}</span>
+              <span className="doc-read">
                 {t('read')}
                 <Icon name="arrow-right" size="sm" />
               </span>
-            </Link>
-          ))}
-        </div>
-      </div>
+            </span>
+          </Link>
+        ))}
+      </nav>
     </>
   )
 }

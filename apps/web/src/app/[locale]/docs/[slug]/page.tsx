@@ -55,7 +55,7 @@ export default async function DocPage({ params }: Props) {
 
         <article className="doc-article">
           <header className="doc-header">
-            <p className="label-mono">{t('updated', { updated: doc.updated })}</p>
+            <p className="doc-updated-label">{t('updated', { updated: doc.updated })}</p>
             <h1>{doc.title}</h1>
             <p className="doc-desc">{doc.description}</p>
           </header>

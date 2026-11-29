@@ -42,8 +42,8 @@ export default function RootNotFound() {
         * { box-sizing: border-box; }
         html, body { margin: 0; padding: 0; }
         body {
-          background: #000000;
-          color: #f4f1e8;
+          background: #17191c;
+          color: #e8e4dc;
           font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
           min-height: 100dvh;
           display: flex;
@@ -56,22 +56,22 @@ export default function RootNotFound() {
           font-size: clamp(5rem, 18vw, 11rem);
           line-height: 1;
           letter-spacing: 0.04em;
-          color: #d6a84f;
+          color: #46c2b3;
           margin: 0;
         }
         .nf-text {
           font-size: clamp(1.05rem, 2.6vw, 1.35rem);
           line-height: 1.6;
-          color: #f4f1e8;
+          color: #e8e4dc;
           margin: 1.5rem 0 2.25rem;
         }
         .nf-cta {
           display: inline-block;
           padding: 0.7rem 1.4rem;
-          border: 1px solid #d6a84f;
+          border: 1px solid #46c2b3;
           border-radius: 8px;
-          color: #15130f;
-          background: #d6a84f;
+          color: #0f1113;
+          background: #46c2b3;
           font-weight: 600;
           font-size: 0.95rem;
           text-decoration: none;
@@ -79,10 +79,10 @@ export default function RootNotFound() {
         }
         .nf-cta:hover {
           background: transparent;
-          color: #d6a84f;
+          color: #46c2b3;
         }
         .nf-cta:focus-visible {
-          outline: 2px solid #d6a84f;
+          outline: 2px solid #46c2b3;
           outline-offset: 3px;
         }
       `}</style>

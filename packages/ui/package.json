@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts",
+    "./effects/starfield": "./src/effects/starfield-depth.ts",
     "./styles/*": "./styles/*"
   },
   "scripts": {

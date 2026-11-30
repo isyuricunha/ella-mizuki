@@ -28,9 +28,12 @@ export function Terminal() {
       body.querySelectorAll<HTMLElement>('.terminal-line:not(.terminal-idle)'),
     )
     const timers = lines.map((line, index) =>
-      window.setTimeout(() => {
-        line.style.opacity = '1'
-      }, START_MS + index * STEP_MS),
+      window.setTimeout(
+        () => {
+          line.style.opacity = '1'
+        },
+        START_MS + index * STEP_MS,
+      ),
     )
 
     return () => {
@@ -43,13 +46,21 @@ export function Terminal() {
 
   const lines = [
     { kind: 'cmd' as const, value: t('hero.terminal.command') },
-    { kind: 'kv' as const, label: t('hero.terminal.roleLabel'), value: t('hero.terminal.roleValue') },
+    {
+      kind: 'kv' as const,
+      label: t('hero.terminal.roleLabel'),
+      value: t('hero.terminal.roleValue'),
+    },
     {
       kind: 'kv' as const,
       label: t('hero.terminal.runtimeLabel'),
       value: t('hero.terminal.runtimeValue'),
     },
-    { kind: 'kv' as const, label: t('hero.terminal.hostLabel'), value: t('hero.terminal.hostValue') },
+    {
+      kind: 'kv' as const,
+      label: t('hero.terminal.hostLabel'),
+      value: t('hero.terminal.hostValue'),
+    },
     {
       kind: 'kv' as const,
       label: t('hero.terminal.stackLabel'),

@@ -118,6 +118,7 @@ export class LoomCpu {
     pulses: Pulse[],
     weave: number,
     vigor: number,
+    drift: number,
     maskRect: { x: number; y: number; width: number; height: number } | null,
     cssWidth: number,
     cssHeight: number,
@@ -152,7 +153,8 @@ export class LoomCpu {
       let angle =
         (n1 - 0.5) * Math.PI * 2 * (0.9 + state.curl * 2.4) +
         (n2 - 0.5) * Math.PI * 2 * 0.4 +
-        state.drift
+        state.drift +
+        drift
 
       let glyph = 0
       if (this.mask && maskRect && maskRect.width > 1 && maskRect.height > 1) {
@@ -168,7 +170,9 @@ export class LoomCpu {
             if (dx === 0 && dy === 0) {
               glyphAngle = hash(strand.seed, 3) * Math.PI * 2
             } else {
-              glyphAngle = Math.atan2(-dy, dx) + Math.PI / 2
+              // mirrors the GPU stroke direction: perpendicular to the mask
+              // gradient, i.e. along the letter's stroke
+              glyphAngle = Math.atan2(-dy, dx)
             }
             glyph = Math.min(1, Math.max(0, (a0 - 0.05) / 0.5)) * weave
             angle += shortestArc(angle, glyphAngle) * glyph * 0.98

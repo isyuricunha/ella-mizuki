@@ -44,7 +44,8 @@ Definiert in `apps/web/src/app/[locale]/globals.css`:
 
 `apps/web/src/lib/loom/` besitzt den Canvas-Organismus:
 
-- WebGL2 mit instanziierten Linienzügen (bis zu 16k Fasern), Canvas2D-
+- WebGL2 mit instanziierten Faser-Quads (bis zu 16k Fasern auf Hardware, 4k auf
+  Software-Rasterern), Canvas2D-
   Fallback und ein einzelnes statisches Gewebe unter
   `prefers-reduced-motion`.
 - Jede Sektion gibt dem Feld ein Temperament: der Hero webt den Namen,

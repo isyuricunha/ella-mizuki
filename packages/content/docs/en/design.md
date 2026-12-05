@@ -43,7 +43,8 @@ Defined in `apps/web/src/app/[locale]/globals.css`:
 
 `apps/web/src/lib/loom/` owns the canvas organism:
 
-- WebGL2 instanced line strips (up to 16k strands) with a Canvas2D
+- WebGL2 instanced fiber quads (up to 16k strands on hardware, 4k on
+  software rasterizers) with a Canvas2D
   fallback, and a single static woven frame under
   `prefers-reduced-motion`.
 - Each section gives the field a temperament: the hero weaves the name,

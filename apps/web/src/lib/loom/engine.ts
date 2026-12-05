@@ -65,7 +65,7 @@ float shortestArc(float from, float to) {
 
 void main() {
   float t = uTime;
-  vec2 p = (aUv.x >= 0.0 && uMaskRect.z > 1.0)
+  vec2 p = (aUv.x >= 0.0 && uMaskRect.z > 1.0 && uMaskRect.w > 1.0)
     ? uMaskRect.xy + aUv * uMaskRect.zw
     : aPos;
 
@@ -84,9 +84,9 @@ void main() {
       float ay = texture(uMask, uv + vec2(0.0, uMaskTexel.y * 1.5)).r
                - texture(uMask, uv - vec2(0.0, uMaskTexel.y * 1.5)).r;
       vec2 grad = vec2(ax, ay);
-      float gl = length(grad);
-      if (gl > 0.0001) {
-        vec2 stroke = vec2(-grad.y, grad.x) / gl;
+      float gradLen = length(grad);
+      if (gradLen > 0.0001) {
+        vec2 stroke = vec2(-grad.y, grad.x) / gradLen;
         glyphAngle = atan(stroke.y, stroke.x);
       } else {
         glyphAngle = hash(vec2(aSeed, 3.0)) * 6.2831;
@@ -123,7 +123,9 @@ void main() {
     vec4 pulse = uPulses[i];
     if (pulse.w <= 0.0) continue;
     float r = distance(p, pulse.xy);
-    float band = exp(-pow((r - pulse.z) / 70.0, 2.0));
+    // pow(x, 2.0) is undefined for negative x in GLSL: use d*d
+    float d = (r - pulse.z) / 70.0;
+    float band = exp(-d * d);
     float tang = atan(p.y - pulse.y, p.x - pulse.x) + 1.5707963;
     angle += shortestArc(angle, tang) * band * pulse.w * 0.75;
     wave += band * pulse.w;
@@ -141,12 +143,22 @@ void main() {
   vec2 p1 = p + vec2(cos(ang1), sin(ang1)) * (len * 0.5);
 
   // one thin quad (two triangles, six vertices) per fiber: triangle
-  // rasterization is universal, unlike instanced GL lines
+  // rasterization is universal, unlike instanced GL lines.
+  // corners: 0/5 = p0+nrm, 1/2 = p1+nrm, 3 = p1-nrm, 4 = p0-nrm
   vec2 axis = p1 - p0;
   vec2 nrm = normalize(vec2(-axis.y, axis.x) + vec2(1e-6, 0.0)) * (uWidth * 0.5);
-  bool startHalf = (gl_VertexID < 2 || gl_VertexID == 5);
-  vec2 pos = (startHalf ? p0 : p1) + (startHalf ? nrm : -nrm);
-  vFade = (gl_VertexID == 0 || gl_VertexID == 3) ? 0.55 : 1.0;
+  vec2 pos;
+  if (gl_VertexID == 0 || gl_VertexID == 5) {
+    pos = p0 + nrm;
+  } else if (gl_VertexID == 1 || gl_VertexID == 2) {
+    pos = p1 + nrm;
+  } else if (gl_VertexID == 3) {
+    pos = p1 - nrm;
+  } else {
+    pos = p0 - nrm;
+  }
+  // taper the p0 end so fibers look like thread, not bars
+  vFade = (gl_VertexID == 0 || gl_VertexID == 4 || gl_VertexID == 5) ? 0.55 : 1.0;
 
   vGlow = glyph * 1.35 + pointer * 0.85 + wave * 0.7
     + (vnoise(p * 0.002 + vec2(t * 0.021 * uVigor)) - 0.5) * 0.28;
@@ -177,9 +189,12 @@ out vec4 frag;
 
 void main() {
   float glow = clamp(vGlow * 0.5 + 0.5, 0.0, 1.0);
-  vec3 color = mix(uFog, uInk, glow * glow);
+  // base color/alpha mirror the Canvas2D twin exactly: fog rgb(140,127,112)
+  // at glow 0, bone rgb(237,227,212) at glow 1, alpha 0.1..0.6
+  vec3 color = mix(uFog, uInk, glow);
   color = mix(color, uRust, vCopper * 0.9);
-  float alpha = clamp((0.16 + glow * 0.55) * vFade * uDim, 0.0, 0.85);
+  float alpha = clamp((0.1 + glow * 0.5) * vFade * uDim, 0.0, 0.6);
+  if (vCopper > 0.25) alpha *= 0.4 + vCopper * 0.6;
   frag = vec4(color, alpha);
 }
 `
@@ -201,6 +216,8 @@ export interface GpuFrame {
   pulses: Pulse[]
   weave: number
   vigor: number
+  /** diurnal drift angle in radians (one full turn per day) */
+  drift: number
   maskRect: { x: number; y: number; width: number; height: number } | null
   dim: number
   /** fiber length scale relative to the desktop reference (1 at >= 245px glyph) */
@@ -246,6 +263,7 @@ export class LoomGpu {
   private posBuf: WebGLBuffer | null = null
   private seedBuf: WebGLBuffer | null = null
   private anchorBuf: WebGLBuffer | null = null
+  private pulseData = new Float32Array(MAX_PULSES * 4)
   private uniforms: Record<UniformName, WebGLUniformLocation | null>
   private pulses: Pulse[] = []
 
@@ -349,7 +367,11 @@ export class LoomGpu {
       anchors[i * 2] = -1
       anchors[i * 2 + 1] = -1
     }
-    this.uploadStrands(positions, seeds)
+    // anchors are re-uploaded with every rebuild so attribute 2 always reads
+    // a buffer sized exactly to the current strand count: a stale buffer from
+    // a larger field would make out-of-range attribute reads return garbage
+    // (giant triangles instead of fibers)
+    this.uploadStrands(positions, seeds, anchors)
   }
 
   /**
@@ -385,24 +407,34 @@ export class LoomGpu {
     gl.bufferData(gl.ARRAY_BUFFER, anchors, gl.STATIC_DRAW)
     gl.enableVertexAttribArray(2)
     gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 0, 0)
+    gl.vertexAttribDivisor(2, 1)
     gl.bindVertexArray(null)
   }
 
-  private uploadStrands(positions: Float32Array, seeds: Float32Array): void {
+  private uploadStrands(positions: Float32Array, seeds: Float32Array, anchors: Float32Array): void {
     const gl = this.gl
     gl.bindVertexArray(this.vao)
     if (this.posBuf) gl.deleteBuffer(this.posBuf)
     if (this.seedBuf) gl.deleteBuffer(this.seedBuf)
+    if (this.anchorBuf) gl.deleteBuffer(this.anchorBuf)
     this.posBuf = gl.createBuffer()
     gl.bindBuffer(gl.ARRAY_BUFFER, this.posBuf)
     gl.bufferData(gl.ARRAY_BUFFER, positions, gl.STATIC_DRAW)
     gl.enableVertexAttribArray(0)
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0)
+    gl.vertexAttribDivisor(0, 1)
     this.seedBuf = gl.createBuffer()
     gl.bindBuffer(gl.ARRAY_BUFFER, this.seedBuf)
     gl.bufferData(gl.ARRAY_BUFFER, seeds, gl.STATIC_DRAW)
     gl.enableVertexAttribArray(1)
     gl.vertexAttribPointer(1, 1, gl.FLOAT, false, 0, 0)
+    gl.vertexAttribDivisor(1, 1)
+    this.anchorBuf = gl.createBuffer()
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.anchorBuf)
+    gl.bufferData(gl.ARRAY_BUFFER, anchors, gl.STATIC_DRAW)
+    gl.enableVertexAttribArray(2)
+    gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 0, 0)
+    gl.vertexAttribDivisor(2, 1)
     gl.bindVertexArray(null)
   }
 
@@ -465,7 +497,7 @@ export class LoomGpu {
     gl.uniform1f(u.uFlowScale, frame.state.scale)
     gl.uniform1f(u.uFlowSpeed, frame.state.speed)
     gl.uniform1f(u.uCurl, frame.state.curl)
-    gl.uniform1f(u.uDrift, frame.state.drift)
+    gl.uniform1f(u.uDrift, frame.state.drift + frame.drift)
     gl.uniform1f(u.uRadial, frame.state.radial)
     gl.uniform2f(u.uCenter, (width * dpr) / 2, (height * dpr) / 2)
     gl.uniform1f(u.uLenScale, dpr * frame.lenScale)
@@ -475,7 +507,7 @@ export class LoomGpu {
 
     const pulses = u.uPulses
     if (pulses) {
-      const data = new Float32Array(MAX_PULSES * 4)
+      const data = this.pulseData
       for (let i = 0; i < MAX_PULSES; i += 1) {
         const pulse = frame.pulses[i]
         if (!pulse) continue
@@ -489,9 +521,9 @@ export class LoomGpu {
     }
 
     const ink = [0.93, 0.89, 0.83] as const
-    const fog = [0.55, 0.5, 0.44] as const
+    const fog = [0.549, 0.498, 0.439] as const
     const rust = [0.82, 0.47, 0.22] as const
-    gl.uniform3f(u.uFog, fog[0] * 0.55, fog[1] * 0.55, fog[2] * 0.55)
+    gl.uniform3f(u.uFog, fog[0], fog[1], fog[2])
     gl.uniform3f(u.uInk, ink[0], ink[1], ink[2])
     gl.uniform3f(u.uRust, rust[0], rust[1], rust[2])
 
@@ -507,7 +539,6 @@ export class LoomGpu {
     if (this.seedBuf) gl.deleteBuffer(this.seedBuf)
     if (this.anchorBuf) gl.deleteBuffer(this.anchorBuf)
     gl.deleteProgram(this.program)
-    gl.getExtension('WEBGL_lose_context')?.loseContext()
   }
 }
 

@@ -43,7 +43,8 @@ Definidos em `apps/web/src/app/[locale]/globals.css`:
 
 `apps/web/src/lib/loom/` é o dono do organismo no canvas:
 
-- WebGL2 com line strips instanciados (até 16 mil fios), fallback em
+- WebGL2 com quads de fibra instanciados (até 16 mil fios em GPU, 4 mil em
+  rasterizadores por software), fallback em
   Canvas2D e um único quadro tecido estático com `prefers-reduced-motion`.
 - Cada seção dá um temperamento ao campo: o hero tece o nome, "o que eu
   faço" flui para frente, "onde eu vivo" irradia do centro.

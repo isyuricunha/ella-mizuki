@@ -43,7 +43,8 @@ Définis dans `apps/web/src/app/[locale]/globals.css` :
 
 `apps/web/src/lib/loom/` possède l'organisme sur canvas :
 
-- WebGL2 avec line strips instanciés (jusqu'à 16 000 fibres), repli
+- WebGL2 avec quads de fibres instanciés (jusqu'à 16 000 fibres sur GPU, 4 000
+  sur rasters logiciels), repli
   Canvas2D et une unique trame tissée statique sous
   `prefers-reduced-motion`.
 - Chaque section donne un tempérament au champ : le hero tisse le nom,

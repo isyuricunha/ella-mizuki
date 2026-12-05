@@ -107,6 +107,7 @@ class CpuAdapter implements Renderer {
       frame.pulses,
       frame.weave,
       frame.vigor,
+      frame.drift,
       frame.maskRect,
       cssWidth,
       cssHeight,
@@ -331,7 +332,11 @@ class LoomController implements LoomHandle {
   }
 
   private currentWeave(): number {
-    const intro = easeInOut(Math.min(1, (this.time - this.startedAt) / INTRO_SECONDS))
+    // static frames skip the intro ramp: reduced-motion users get the fully
+    // woven name immediately
+    const intro = this.staticMode
+      ? 1
+      : easeInOut(Math.min(1, (this.time - this.startedAt) / INTRO_SECONDS))
     return this.currentState().weave * intro
   }
 
@@ -402,6 +407,7 @@ class LoomController implements LoomHandle {
       pulses: this.pulses,
       weave,
       vigor: this.wind.vigor,
+      drift: this.wind.angle,
       maskRect,
       dim: 1,
       // fibers shrink on small glyphs so strokes stay legible on phones

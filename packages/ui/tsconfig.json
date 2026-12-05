@@ -1,7 +1,0 @@
-{
-  "extends": "@ellamizuki/tsconfig/base.json",
-  "include": ["src"],
-  "compilerOptions": {
-    "types": ["node"]
-  }
-}

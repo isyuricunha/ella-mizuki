@@ -5,26 +5,29 @@ import localFont from 'next/font/local'
 import { notFound } from 'next/navigation'
 
 import { Analytics } from '@/components/Analytics'
-import { Boot } from '@/components/Boot'
 import { Footer } from '@/components/Footer'
+import { Header } from '@/components/Header'
+import { Loom } from '@/components/Loom'
 import { SITE } from '@/data/site'
 import { isLocale } from '@ellamizuki/i18n'
 import { routing } from '@/i18n/routing'
 import { localeHref, ogLocale } from '@/lib/metadata'
-import { Starfield } from '@/components/Starfield'
-import { Titlebar } from '@/components/Titlebar'
 
 import './globals.css'
 
-const geist = localFont({
-  src: '../../fonts/geist-latin-wght-normal.woff2',
-  variable: '--font-sans',
+const loomFont = localFont({
+  src: '../../fonts/anton-latin-400.woff2',
+  weight: '400',
+  variable: '--font-loom',
   display: 'swap',
 })
 
-const geistMono = localFont({
-  src: '../../fonts/geist-mono-latin-wght-normal.woff2',
-  variable: '--font-mono',
+const serifFont = localFont({
+  src: [
+    { path: '../../fonts/instrument-serif-latin-400.woff2', weight: '400', style: 'normal' },
+    { path: '../../fonts/instrument-serif-latin-400-italic.woff2', weight: '400', style: 'italic' },
+  ],
+  variable: '--font-serif',
   display: 'swap',
 })
 
@@ -33,7 +36,7 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#17191c',
+  themeColor: '#0b0907',
   colorScheme: 'dark',
 }
 
@@ -92,6 +95,7 @@ export default async function LocaleLayout({
   const messages = await getMessages()
   const t = await getTranslations({ locale, namespace: 'a11y' })
   const metaT = await getTranslations({ locale, namespace: 'meta' })
+  const heroT = await getTranslations({ locale, namespace: 'hero' })
   const description = metaT('description')
 
   const jsonLd = {
@@ -129,16 +133,8 @@ export default async function LocaleLayout({
   }
 
   return (
-    <html lang={locale} data-theme="yu-dark">
+    <html lang={locale}>
       <head>
-        <script
-          // Runs before first paint: gates the terminal type-in CSS so the
-          // server-rendered readout never flashes fully visible and then
-          // restarts after hydration.
-          dangerouslySetInnerHTML={{
-            __html: "document.documentElement.classList.add('js')",
-          }}
-        />
         <meta name="author" content={SITE.name} />
         <meta name="referrer" content="strict-origin-when-cross-origin" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -147,20 +143,15 @@ export default async function LocaleLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${geist.variable} ${geistMono.variable}`}>
+      <body className={`${loomFont.variable} ${serifFont.variable}`}>
         <a className="skip-link" href="#main">
           {t('skipToContent')}
         </a>
-        <Starfield />
+        <Loom maskText={heroT('titleAccent')} />
         <NextIntlClientProvider messages={messages}>
-          <div className="desktop">
-            <div className="window">
-              <Boot />
-              <Titlebar />
-              <main id="main">{children}</main>
-              <Footer />
-            </div>
-          </div>
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
         </NextIntlClientProvider>
         <Analytics />
       </body>

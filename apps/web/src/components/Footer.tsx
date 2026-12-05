@@ -8,18 +8,17 @@ export function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" data-loom-section="rest">
+      <div className="footer-thread" aria-hidden="true" />
       <div className="footer-grid">
-        <div className="footer-id">
-          <p className="footer-signature">
-            Ella <span aria-hidden="true">·</span> Mizuki
-          </p>
+        <div className="footer-col footer-id">
+          <p className="footer-name">{SITE.name}</p>
           <p className="footer-tagline">{t('footer.tagline')}</p>
         </div>
 
         <nav className="footer-col" aria-label={t('footer.navigate')}>
           <p className="footer-heading">{t('footer.navigate')}</p>
-          <ul>
+          <ul className="footer-links">
             <li>
               <Link href="/#about">{t('nav.about')}</Link>
             </li>
@@ -32,12 +31,15 @@ export function Footer() {
             <li>
               <Link href="/docs">{t('nav.docs')}</Link>
             </li>
+            <li>
+              <Link href="/#top">{t('footer.top')}</Link>
+            </li>
           </ul>
         </nav>
 
         <nav className="footer-col" aria-label={t('footer.elsewhere')}>
           <p className="footer-heading">{t('footer.elsewhere')}</p>
-          <ul>
+          <ul className="footer-links">
             <li>
               <a href={SITE.github} target="_blank" rel="noopener noreferrer">
                 GitHub

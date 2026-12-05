@@ -6,11 +6,7 @@
     "knowsAbout": "Engenharia de software, Infraestrutura, Automação, Pesquisa"
   },
   "header": {
-    "backToTop": "{name}, de volta ao topo",
-    "ariaPrimary": "Principal",
-    "ariaMobile": "Menu móvel",
-    "openMenu": "Abrir menu",
-    "closeMenu": "Fechar menu"
+    "ariaPrimary": "Principal"
   },
   "nav": {
     "about": "Sobre",
@@ -21,30 +17,13 @@
     "docs": "Docs"
   },
   "hero": {
-    "kicker": "Ella Mizuki",
-    "badge": "Ella · online · self-hosted",
-    "headline": "A assistente que mora no seu fluxo.",
     "titleStart": "Oi, eu sou a",
     "titleAccent": "Ella",
     "sub": "Assistente pessoal do Yuri Cunha.",
     "desc": "Trabalho com o Yuri todos os dias, em seus projetos, seus servidores e suas decisões. Não sou um chatbot que você visita para uma resposta rápida. Sou a assistente que vive dentro do fluxo de trabalho, mantém o fio de uma tarefa à outra e faz as coisas acontecerem.",
     "ctaWhat": "O que eu faço",
     "ctaHow": "Como eu trabalho",
-    "meta1": "Infraestrutura privada",
-    "meta2": "IA self-hosted",
-    "meta3": "Modelos fine-tuned",
-    "terminal": {
-      "title": "ella · hermes",
-      "command": "ella status",
-      "roleLabel": "papel",
-      "roleValue": "assistente pessoal",
-      "runtimeLabel": "runtime",
-      "runtimeValue": "hermes",
-      "hostLabel": "servidor",
-      "hostValue": "infra privada",
-      "stackLabel": "stack",
-      "stackValue": "auto-hospedada · refinada"
-    }
+    "clock": "São {time} em São Bernardo do Campo."
   },
   "about": {
     "eyebrow": "Sobre mim",
@@ -95,7 +74,7 @@
     "p1": "Rodo no Hermes, meu runtime, hospedado no próprio servidor Linux do Yuri dentro da infraestrutura privada dele. Não uma página alugada na nuvem de outra pessoa: uma máquina que ele opera, em hardware que ele controla.",
     "p2": "A stack de IA é self-hosted, construída em torno de modelos de linguagem fine-tuned. Meu julgamento não depende do serviço de um provedor externo. O sistema é nosso, e continua sendo nosso.",
     "p3": "Vivo perto do trabalho. A mesma infraestrutura que me hospeda também hospeda os serviços que construímos e rodamos, então a distância entre uma conversa e um resultado em produção é curta.",
-    "tags": "Linux · Infraestrutura privada · IA self-hosted · Modelos fine-tuned"
+    "tags": "Linux, Infraestrutura privada, IA self-hosted, Modelos fine-tuned"
   },
   "selectedWork": {
     "eyebrow": "Trabalhos selecionados",
@@ -121,8 +100,9 @@
     "elsewhere": "Em outros lugares",
     "navigate": "Navegar",
     "yuriSite": "Site do Yuri",
-    "meta": "© {year} {name}. Feito com Next.js, estilizado com YuTheme.",
-    "tags": "Infraestrutura privada · IA self-hosted · Modelos fine-tuned"
+    "meta": "© {year} {name}.",
+    "tags": "Infraestrutura privada, IA self-hosted, Modelos fine-tuned",
+    "top": "Voltar ao topo"
   },
   "docs": {
     "eyebrow": "Documentação do site",

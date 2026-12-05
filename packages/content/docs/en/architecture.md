@@ -2,12 +2,12 @@
 title: Architecture
 description: Project structure, data flow, and how the site is built.
 order: 2
-updated: '2026-09-20'
+updated: '2026-12-04'
 ---
 
 The site is a Next.js 16 application (App Router) built as static HTML at
-build time, styled with the YuTheme design language, deployed on Vercel.
-There is no server runtime.
+build time, styled with the Loom design language (a living canvas fiber
+field), deployed on Vercel. There is no server runtime.
 
 ## Stack
 
@@ -17,12 +17,12 @@ There is no server runtime.
 - pnpm (package manager, version pinned via `packageManager`)
 - Turborepo monorepo (`apps/`, `packages/`)
 - next-intl for the seven locales, `localePrefix: as-needed`
-- YuTheme tokens and editorial conventions (see [design.md](/docs/design))
+- The Loom design language (see [design.md](/docs/design))
 - Lucide icons via `lucide-react`
-- Fonts: Geist Variable and Geist Mono Variable via `next/font/local`
+- Fonts: Anton and Instrument Serif via `next/font/local`
 
-The only client JavaScript is a small amount of hydration: the header
-mobile menu, scrollspy, anchor smooth scrolling, and scroll reveals.
+Client JavaScript is small and deliberate: the fiber field engine, the
+header scrollspy, and the live clock. Everything else is static HTML.
 
 ## Structure
 
@@ -34,29 +34,34 @@ apps/web/src/
       page.tsx              single-page home
       docs/page.tsx         documentation index
       docs/[slug]/page.tsx  individual documentation pages
-      globals.css           YuTheme tokens, base styles, motion
+      globals.css           Loom tokens, base styles, motion
     sitemap.ts              sitemap for all locales
     robots.ts
   components/
     Analytics.tsx           Umami hook, env-gated, inert by default
+    Clock.tsx               live clock at the infrastructure, client-side
     Footer.tsx
-    Header.tsx              fixed header, scrollspy, mobile sheet
+    Header.tsx              fixed header, scrollspy
     Icon.tsx                Lucide icon map, typed icon names
-    Reveal.tsx              IntersectionObserver scroll reveal
+    Loom.tsx                canvas mount, section observer, click pulses
     sections/
-      Hero.tsx              headline + terminal card
+      Hero.tsx              woven name + supporting lines
       About.tsx
-      WhatIDo.tsx           card grid
+      WhatIDo.tsx           duty rows
       HowIWork.tsx
       WhereILive.tsx
       SelectedWork.tsx      public work list
   data/site.ts              site constants: URLs, navigation
   i18n/                     routing, request config, typed navigation
   lib/docs.ts               markdown pipeline for documentation pages
+  lib/loom/                 the field engine
+    engine.ts               WebGL2 instanced strand renderer
+    fallback.ts             Canvas2D renderer
+    mask.ts                 glyph mask builder (text to alpha canvas)
+    states.ts               per-section flow states and the diurnal wind
 packages/
   content/                  docs/ sources, read per locale with EN fallback
   i18n/                     locale list + messages for the seven locales
-  ui/styles/                canonical YuTheme CSS files, token reference
 ```
 
 ## Localization
@@ -100,5 +105,5 @@ page and repo files).
 - External links open in a new tab with `rel="noopener noreferrer"`.
 - Links rendered by next-intl never receive an already-prefixed href;
   the locale prefix is always added by the navigation helpers.
-- Reduced motion is respected everywhere: shimmer, reveals, and transitions
-  are gated behind `prefers-reduced-motion`.
+- Reduced motion is respected everywhere: the field renders one static
+  frame and DOM transitions are gated behind `prefers-reduced-motion`.

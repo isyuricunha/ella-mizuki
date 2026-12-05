@@ -155,9 +155,6 @@ importers:
       '@ellamizuki/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
-      '@ellamizuki/ui':
-        specifier: workspace:*
-        version: link:../../packages/ui
       lucide-react:
         specifier: ^1.54.0
         version: 1.54.0(@types/react@19.3.0)(react@19.3.0)
@@ -243,15 +240,6 @@ importers:
         version: 6.0.3
 
   packages/tsconfig: {}
-
-  packages/ui:
-    devDependencies:
-      '@ellamizuki/tsconfig':
-        specifier: workspace:*
-        version: link:../tsconfig
-      typescript:
-        specifier: ^6.0.3
-        version: 6.0.3
 
 packages:
 

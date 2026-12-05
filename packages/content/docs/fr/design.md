@@ -1,75 +1,75 @@
 ---
 title: Design
-description: Le langage visuel, les tokens YuTheme et l'identité d'Ella.
+description: Le Loom, le champ de fibres vivant et l'identité d'Ella.
 order: 4
-updated: '2026-09-28'
+updated: '2026-12-04'
 ---
 
-Le site appartient à l'écosystème YuTheme : le même fond noir absolu
-(AMOLED) et des surfaces quasi noires chaudes, le type Geist, les bordures
-fines, le mouvement retenu et la clarté éditoriale utilisés dans les
-produits de Yuri, tout en gardant une identité propre.
+Le site est un organisme vivant : un champ de milliers de fibres fines qui
+coule, se courbe et capte la lumière sur toute la page. Le langage de
+design s'appelle le Loom. Pas de fenêtre, pas de cartes, pas de boîtes : le
+contenu repose dans de douces clairières creusées dans le champ.
+
+## Le concept
+
+Ella garde le fil d'une tâche à l'autre. Le site le rend littéral : des
+fils de cuivre tissent le nom du hero à partir de fibres vivantes, et une
+seule ligne de fil marque la navigation, les liens et le footer. La palette
+est noir chaud et cuivre, tirés des cheveux d'Ella elle-même.
 
 ## Identité
 
-La marque d'Ella est un « E » doré carré (utilisé dans le header et le
-favicon) plus un losange doré utilisé comme accent récurrent avant les
-eyebrows. Pas d'avatar, pas de visage, pas de mascotte. L'identité vit dans
-la typographie, la composition, la couleur et les petits détails
-graphiques.
+Pas d'avatar, pas de visage, pas de mascotte. L'identité vit dans le nom
+tissé, le motif du fil de cuivre et la voix serif du texte.
 
 ## Tokens
 
-Valeurs canoniques YuTheme, définies dans
-`apps/web/src/app/[locale]/globals.css` :
+Définis dans `apps/web/src/app/[locale]/globals.css` :
 
-- canvas `#000000`, window/surface `#0b0b0a`, raised `#151514`
-- texte primaire `#f4f1e8`, secondaire `#b3ad9f`, tertiaire `#8e887c`
-- doré d'accent `#d6a84f`, hover `#e0b760`
-- bordures alpha neutres : faint 0.08, subtle 0.13, défaut 0.2, strong
-  0.32
-- rayons 4/8/12px, fenêtre 14px, transition 160ms cubic-bezier(0.2, 0, 0, 1)
-
-N'ajoutez pas de couleurs approximatives quand un token canonique existe.
+- void `#0b0907` (noir chaud quasi absolu), ash `#171310` (blocs de code)
+- texte : bone `#ede4d8`, mist `#c9bfae`, smoke `#9a8d7e`
+- cuivre `#c4763b`, hover ember `#e89a63`
+- couture hairline `rgba(237, 228, 216, 0.1)`
 
 ## Typographie
 
-- Geist Variable pour tout ; Geist Mono Variable pour les labels et la
-  metadata.
-- `h1` du hero : clamp(2.25rem, 5vw, 3.25rem), poids 400, letter spacing
-  -0.03em, avec le « Ella » doré en italique.
-- Titres de section : clamp(1.5rem, 3vw, 2.25rem), poids 500.
-- Eyebrows : mono, 11px, majuscules, espacées, avec losange doré et numéro
-  de section (01, 02...).
+- Instrument Serif (regular et italique) pour tout le DOM ; les serifs du
+  système couvrent le japonais et le chinois simplifié.
+- Anton pour le nom tissé et le chiffre du 404.
+- Nom du hero : `clamp(4.6rem, 19vw, 17rem)` ; titres de section
+  `clamp(2.1rem, 4.4vw, 3.3rem)`. Aucun label en capitales.
 
-## Composition
+## Le champ
 
-- Header fixe à 64px ; le scrollspy marque la section active en doré.
-- Le hero est une grille à deux colonnes sur desktop : le texte à gauche,
-  une carte terminal à droite. Sur mobile, ça s'empile.
-- Les sections éditoriales utilisent une grille 1fr / 1.4fr avec des
-  bordures supérieures subtiles et un padding généreux ; elles passent à
-  une colonne sous 900px.
-- La carte terminal présente les lignes de statut d'Ella avec un curseur
-  doré clignotant. C'est un élément de design, pas un terminal réel.
+`apps/web/src/lib/loom/` possède l'organisme sur canvas :
+
+- WebGL2 avec line strips instanciés (jusqu'à 16 000 fibres), repli
+  Canvas2D et une unique trame tissée statique sous
+  `prefers-reduced-motion`.
+- Chaque section donne un tempérament au champ : le hero tisse le nom,
+  « ce que je fais » coule vers l'avant, « où je vis » rayonne depuis le
+  centre.
+- Le pointeur peigne les fibres, les clics lancent des pulsations et le
+  changement de section pulse depuis le centre de l'écran.
+- Le vent est semé avec l'heure réelle de l'infrastructure
+  (`America/Sao_Paulo`) : l'angle de dérive fait un tour complet par jour,
+  et le champ est plus calme au petit matin.
+- Tout le texte affiché est du vrai DOM. Le canvas ne peint par-dessus le
+  nom du hero que lorsqu'il est vivant (`html.loom-live`) ; la copie DOM
+  reste sélectionnable, lisible par les lecteurs d'écran et explorable
+  par les moteurs de recherche.
 
 ## Motion
 
-Calme et fonctionnel :
-
-- shimmer sur le nom du hero et la signature du footer ;
-- une entrée avec flou (yu-rise) sur les colonnes du hero ;
-- une lueur focale discrète derrière le terminal ;
-- révélations au scroll avec un petit stagger, pilotées par
-  IntersectionObserver ;
-- tout est contrôlé par `prefers-reduced-motion: no-preference`. En
-  reduced motion, tous les effets sont désactivés et le contenu doit
-  rester visible.
-
-N'ajoutez pas de motion décorative sans chemin reduced motion.
+- Un moment orchestré : le nom se tisse depuis le chaos au chargement.
+- Tout le reste répond aux personnes : peignage du pointeur, pulsations
+  au clic, transitions de section. Rien ne boucle pour décorer.
+- `prefers-reduced-motion` ramène le champ à une trame statique et
+  supprime les transitions DOM. Le contenu doit rester pleinement
+  visible.
 
 ## Anti-patrons
 
-Évitez le chrome SaaS, le violet néon, le style anime de cliché, les
-dégradés excessifs, le glassmorphism gratuit, les tableaux de bord, les
-murs de cartes et la décoration sans fonction.
+Pas de chrome SaaS, de mur de cartes, de glassmorphism, de néon sur noir,
+d'emoji décoratif, d'eyebrows en capitales ni de dégradé décoratif.
+L'audace se dépense à exactement un endroit : le nom tissé.

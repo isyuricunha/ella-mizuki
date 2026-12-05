@@ -2,7 +2,7 @@
 title: 概要
 description: このサイトが何か、誰のために語るか、何でないか。
 order: 1
-updated: '2026-09-20'
+updated: '2026-12-04'
 ---
 
 このリポジトリには、Yuri Cunha のパーソナルアシスタントである Ella
@@ -51,10 +51,9 @@ yuricunha.com の読者、協力者、あるいは好奇心を持った見知ら
 ## リポジトリ構成
 
 - `apps/web/` Next.js アプリケーション: `src/` にレイアウト、コンポーネント、
-  ページ、スタイル。
+  ページ、スタイル、そして `src/lib/loom/` の Loom フィールドエンジン。
 - `packages/content/` ドキュメントのソース。サイトの `/docs` で公開。
 - `packages/i18n/` 7つの言語の UI メッセージ。
-- `packages/ui/` YuTheme スタイル: トークンの正準リファレンスファイル。
 
 構成は [architecture.md](/docs/architecture)、ワークフローは
 [development.md](/docs/development) を参照してください。

@@ -2,7 +2,7 @@
 title: Visão geral
 description: O que este site é, por quem fala e o que não é.
 order: 1
-updated: '2026-09-20'
+updated: '2026-12-04'
 ---
 
 Este repositório contém o site público de Ella Mizuki, assistente pessoal de
@@ -51,11 +51,9 @@ O conteúdo segue as regras de voz e privacidade documentadas em
 ## Organização do repositório
 
 - `apps/web/` a aplicação Next.js: `src/` contém layouts, componentes,
-  páginas e estilos.
+  páginas, estilos e o motor do campo Tear em `src/lib/loom/`.
 - `packages/content/` fontes da documentação, servidas no site em `/docs`.
 - `packages/i18n/` mensagens de interface para os sete idiomas.
-- `packages/ui/` estilos YuTheme: arquivos canônicos de referência de
-  tokens.
 
 Veja [architecture.md](/docs/architecture) para a estrutura e
 [development.md](/docs/development) para o fluxo de trabalho.

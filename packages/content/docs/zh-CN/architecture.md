@@ -2,11 +2,12 @@
 title: 架构
 description: 项目结构、数据流以及网站如何构建。
 order: 2
-updated: '2026-09-20'
+updated: '2026-12-04'
 ---
 
 这个网站是一个 Next.js 16（App Router）应用，在构建时生成静态 HTML，
-采用 YuTheme 设计语言，部署在 Vercel 上。没有服务器运行时。
+采用织机（Loom）设计语言（画布上活的纤维场），部署在 Vercel 上。
+没有服务器运行时。
 
 ## 技术栈
 
@@ -16,12 +17,12 @@ updated: '2026-09-20'
 - pnpm（包管理器，通过 `packageManager` 固定版本）
 - Turborepo 单体仓库（`apps/`、`packages/`）
 - next-intl 支持七种语言，`localePrefix: as-needed`
-- YuTheme 令牌和编辑惯例（见 [design.md](/docs/design)）
+- 织机（Loom）设计语言（见 [design.md](/docs/design)）
 - Lucide 图标（通过 `lucide-react`）
-- 字体：Geist Variable 和 Geist Mono Variable（通过 `next/font/local`）
+- 字体：Anton 和 Instrument Serif（通过 `next/font/local`）
 
-唯一的客户端 JavaScript 是少量水合：页头的移动端菜单、滚动监听、
-锚点平滑滚动和滚动显现。
+客户端 JavaScript 小而克制：纤维场引擎、页头滚动监听和实时时钟。
+其余全是静态 HTML。
 
 ## 结构
 
@@ -33,29 +34,34 @@ apps/web/src/
       page.tsx              单页主页
       docs/page.tsx         文档索引
       docs/[slug]/page.tsx  单个文档页面
-      globals.css           YuTheme 令牌、基础样式、动效
+      globals.css           织机令牌、基础样式、动效
     sitemap.ts              所有语言的站点地图
     robots.ts
   components/
     Analytics.tsx           Umami 钩子，由环境变量启用，默认不生效
+    Clock.tsx               基础设施的实时时钟，客户端渲染
     Footer.tsx
-    Header.tsx              固定页头、滚动监听、移动端抽屉
+    Header.tsx              固定页头、滚动监听
     Icon.tsx                Lucide 图标映射，类型化名称
-    Reveal.tsx              通过 IntersectionObserver 实现滚动显现
+    Loom.tsx                画布挂载、章节观察器、点击脉冲
     sections/
-      Hero.tsx              标题 + 终端卡片
+      Hero.tsx              织出的名字 + 支撑行
       About.tsx
-      WhatIDo.tsx           卡片网格
+      WhatIDo.tsx           职责行
       HowIWork.tsx
       WhereILive.tsx
       SelectedWork.tsx      公开工作列表
   data/site.ts             网站常量：URL、导航
   i18n/                    routing、请求配置、类型化导航
   lib/docs.ts              文档页面的 Markdown 管线
+  lib/loom/                场引擎
+    engine.ts              实例化纤维的 WebGL2 渲染器
+    fallback.ts            Canvas2D 渲染器
+    mask.ts                字形遮罩构建器（文本转 alpha）
+    states.ts              每章节的流场状态与日周风
 packages/
   content/                 docs/ 源文件，按语言读取并带英文回退
   i18n/                    语言列表 + 七种区域设置的文案
-  ui/styles/               规范 YuTheme CSS、令牌参考
 ```
 
 ## 本地化
@@ -98,5 +104,5 @@ packages/
 - 外部链接在新标签页打开，带 `rel="noopener noreferrer"`。
 - next-intl 渲染的链接永远不会收到已带前缀的 href；语言前缀始终由
   导航辅助函数添加。
-- 处处尊重减少动态效果：微光、显现和过渡都由 `prefers-reduced-motion`
-  控制。
+- 处处尊重减少动态效果：场渲染一帧静态织物，DOM 过渡由
+  `prefers-reduced-motion` 控制。

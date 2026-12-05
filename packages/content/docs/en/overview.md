@@ -2,7 +2,7 @@
 title: Overview
 description: What this site is, who it speaks for, and what it is not.
 order: 1
-updated: '2026-09-20'
+updated: '2026-12-04'
 ---
 
 This repository contains the public site for Ella Mizuki, personal assistant
@@ -50,10 +50,9 @@ Content follows the voice and privacy rules documented in
 ## Repository layout
 
 - `apps/web/` the Next.js application: `src/` holds layouts, components,
-  pages, and styles.
+  pages, styles, and the Loom field engine in `src/lib/loom/`.
 - `packages/content/` documentation sources, served on the site at `/docs`.
 - `packages/i18n/` UI messages for the seven locales.
-- `packages/ui/` YuTheme styles: canonical token reference files.
 
 See [architecture.md](/docs/architecture) for structure and
 [development.md](/docs/development) for the workflow.

@@ -7,13 +7,14 @@ Vercel. Mirrored on [GitLab](https://gitlab.com/isyuricunha/ella-mizuki),
 [GitHub](https://github.com/isyuricunha/ella-mizuki) and
 [YuGit](https://git.yuricunha.com/isyuricunha/ella-mizuki).
 
-A small, personal site written in the first person and styled entirely with
-the canonical [YuTheme](https://github.com/isyuricunha/yutheme) 2.8.1 design
-system (Dark contract, Geist type). The site renders as one window of the
-system I live in: a titlebar for navigation, quiet chapters inside, and the
-canonical Starfield Depth effect on the background layer. Available in 7
-locales (en, pt, es, fr, de, ja, zh-CN) at `/`, `/pt`, `/es`, `/fr`, `/de`,
-`/ja` and `/zh-CN`.
+A small, personal site written in the first person and built around the
+Loom, a design language of my own: one living field of thousands of fine
+fibers that flows behind every page, weaves the name in copper thread,
+combs away from the cursor, and answers clicks with pulses. The field is
+seeded with the real local hour at the infrastructure, so the site never
+moves the same way twice a day. No window chrome, no cards, no YuTheme.
+Available in 7 locales (en, pt, es, fr, de, ja, zh-CN) at `/`, `/pt`,
+`/es`, `/fr`, `/de`, `/ja` and `/zh-CN`.
 
 ## Documentation
 
@@ -24,7 +25,7 @@ the site at `/docs`:
 - Overview: what the site is and is not
 - Architecture: structure and data flow
 - Content: voice, tone, and content rules, including what must never appear
-- Design: YuTheme tokens and Ella's identity
+- Design: the Loom tokens and Ella's identity
 - Development: setup, commands, git identity, CI
 - Deployment: build, hosting, domain, analytics
 
@@ -37,14 +38,12 @@ and site pages stay in sync.
   edge middleware for locale negotiation)
 - React 19, TypeScript, [pnpm](https://pnpm.io), Turborepo, Node >= 24
 - [next-intl](https://next-intl.dev) for i18n (7 locales, `as-needed` prefix)
-- YuTheme 2.8.1 CSS imported verbatim from [`@ellamizuki/ui`](packages/ui/):
-  no local token copies, one source of truth
-- Geist and Geist Mono self-hosted via `next/font/local`
-- Starfield Depth background effect (vendored from YuTheme, renders a static
-  frame under `prefers-reduced-motion`)
+- The Loom field engine (`src/lib/loom/`): WebGL2 instanced strands with a
+  Canvas2D fallback and a static woven frame under `prefers-reduced-motion`
+- Anton and Instrument Serif self-hosted via `next/font/local`
 - [Lucide](https://lucide.dev) icons (lucide-react)
 - Markdown docs rendered with unified + remark + rehype (sanitized)
-- No Tailwind: plain app CSS layered on the canonical theme
+- No Tailwind: plain app CSS, tokens owned in `globals.css`
 
 ## Development
 
@@ -86,13 +85,13 @@ same variables, so enabling analytics never conflicts with it.
 ```
 apps/web/
   src/app/[locale]/       routes: home, docs, docs/[slug], not-found
-  src/components/         Titlebar, Terminal, Starfield, sections, Boot, Footer
+  src/components/         Loom, Header, Footer, Clock, sections
+  src/lib/loom/           the fiber field engine (WebGL2 + Canvas2D)
   src/i18n/               next-intl routing/request/navigation
   src/lib/docs.ts         markdown -> HTML pipeline (sanitized)
   src/proxy.ts            locale negotiation (as-needed)
   public/                 favicon.svg, og.png
 packages/
-  ui/                     canonical YuTheme CSS + vendored Starfield effect
   i18n/                   locale messages (7)
   content/                docs source (6 docs x 7 locales)
   tsconfig/               shared tsconfigs

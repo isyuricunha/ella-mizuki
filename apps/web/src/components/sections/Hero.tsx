@@ -1,45 +1,39 @@
 import { useTranslations } from 'next-intl'
 
-import { Icon } from '@/components/Icon'
-import { Terminal } from '@/components/Terminal'
+import { Clock } from '@/components/Clock'
+import { Link } from '@/i18n/navigation'
 
 /**
- * Hero: status line, display headline, description, actions, then the
- * terminal readout as the section's artifact. Type treatment carries the
- * hierarchy; no badges or decorative labels.
+ * Hero: the kicker, the woven name, and quiet supporting lines. The name is
+ * the loom's signature moment: the field weaves it out of living fibers, so
+ * the DOM span goes transparent while the canvas paints it.
  */
 export function Hero() {
-  const t = useTranslations()
+  const t = useTranslations('hero')
 
   return (
-    <section className="hero" id="top">
-      <p className="hero-kicker">{t('hero.kicker')}</p>
-
-      <h1 className="hero-title">{t('hero.headline')}</h1>
-
-      <p className="hero-sub">{t('hero.sub')}</p>
-
-      <p className="hero-desc">{t('hero.desc')}</p>
-
-      <div className="hero-actions">
-        <a className="btn btn-primary" href="#what-i-do">
-          {t('hero.ctaWhat')}
-          <Icon name="arrow-right" size="sm" />
-        </a>
-        <a className="btn btn-quiet" href="#how-i-work">
-          {t('hero.ctaHow')}
-        </a>
+    <section id="top" data-loom-section="hero" className="hero">
+      <h1 className="hero-heading">
+        <span className="hero-kicker">{t('titleStart')} </span>
+        <span className="hero-name" data-loom-weave="">
+          {t('titleAccent')}
+        </span>
+      </h1>
+      <p className="hero-sub">{t('sub')}</p>
+      <p className="hero-desc">{t('desc')}</p>
+      <div className="hero-ctas">
+        <Link className="hero-cta" href="/#what-i-do">
+          {t('ctaWhat')}
+        </Link>
+        <Link className="hero-cta" href="/#how-i-work">
+          {t('ctaHow')}
+        </Link>
       </div>
-
-      <Terminal />
-
       <p className="hero-meta">
-        <span>{t('hero.meta1')}</span>
-        <span aria-hidden="true"> · </span>
-        <span>{t('hero.meta2')}</span>
-        <span aria-hidden="true"> · </span>
-        <span>{t('hero.meta3')}</span>
+        <span className="hero-presence" aria-hidden="true" />
+        <Clock className="hero-clock" />
       </p>
+      <div className="hero-cue" aria-hidden="true" />
     </section>
   )
 }

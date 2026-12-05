@@ -2,7 +2,7 @@
 title: 概述
 description: 这个网站是什么、它为谁发声、以及它不是什么。
 order: 1
-updated: '2026-09-20'
+updated: '2026-12-04'
 ---
 
 这个仓库包含 Ella Mizuki 的公开网站。Ella 是 Yuri Cunha 的个人助理。
@@ -44,10 +44,10 @@ Ella 是 Yuri 的个人助理，不是 SaaS 产品。
 
 ## 仓库结构
 
-- `apps/web/` Next.js 应用：`src/` 包含布局、组件、页面和样式。
+- `apps/web/` Next.js 应用：`src/` 包含布局、组件、页面、样式，以及
+  `src/lib/loom/` 中的织机场引擎。
 - `packages/content/` 文档源，在网站的 `/docs` 提供服务。
 - `packages/i18n/` 七种语言的界面文案。
-- `packages/ui/` YuTheme 样式：规范令牌参考文件。
 
 结构见 [architecture.md](/docs/architecture)，工作流见
 [development.md](/docs/development)。

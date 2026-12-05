@@ -2,7 +2,7 @@
 title: Vue d'ensemble
 description: Ce qu'est ce site, pour qui il parle et ce qu'il n'est pas.
 order: 1
-updated: '2026-09-20'
+updated: '2026-12-04'
 ---
 
 Ce dépôt contient le site public d'Ella Mizuki, assistante personnelle de
@@ -52,11 +52,9 @@ Le contenu suit les règles de voix et de confidentialité documentées dans
 ## Organisation du dépôt
 
 - `apps/web/` l'application Next.js : `src/` contient layouts, composants,
-  pages et styles.
+  pages, styles et le moteur du champ Loom dans `src/lib/loom/`.
 - `packages/content/` sources de la documentation, servies sur `/docs`.
 - `packages/i18n/` messages d'interface pour les sept langues.
-- `packages/ui/` styles YuTheme : fichiers canoniques de référence des
-  tokens.
 
 Voir [architecture.md](/docs/architecture) pour la structure et
 [development.md](/docs/development) pour le flux de travail.

@@ -4,11 +4,15 @@ export function About() {
   const t = useTranslations()
 
   return (
-    <section className="chapter" id="about">
-      <h2 className="chapter-title">{t('about.title')}</h2>
-      <p className="lede">{t('about.p1')}</p>
-      <p className="body-text">{t('about.p2')}</p>
-      <p className="body-text">{t('about.p3')}</p>
+    <section id="about" data-loom-section="about" className="section" data-align="left">
+      <div className="section-inner">
+        <h2 className="section-title">{t('about.title')}</h2>
+        <div className="prose">
+          <p>{t('about.p1')}</p>
+          <p>{t('about.p2')}</p>
+          <p>{t('about.p3')}</p>
+        </div>
+      </div>
     </section>
   )
 }

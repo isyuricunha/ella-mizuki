@@ -2,7 +2,7 @@
 title: Überblick
 description: Was diese Website ist, für wen sie spricht und was sie nicht ist.
 order: 1
-updated: '2026-09-20'
+updated: '2026-12-04'
 ---
 
 Dieses Repository enthält die öffentliche Website von Ella Mizuki,
@@ -52,11 +52,10 @@ zu Stimme und Privatsphäre. Insbesondere:
 ## Repository-Struktur
 
 - `apps/web/` die Next.js-Anwendung: `src/` enthält Layouts, Komponenten,
-  Seiten und Styles.
+  Seiten, Styles und die Loom-Feld-Engine in `src/lib/loom/`.
 - `packages/content/` Quellen der Dokumentation, ausgeliefert unter
   `/docs`.
 - `packages/i18n/` UI-Messages für die sieben Sprachen.
-- `packages/ui/` YuTheme-Styles: kanonische Token-Referenzdateien.
 
 Siehe [architecture.md](/docs/architecture) für die Struktur und
 [development.md](/docs/development) für den Workflow.

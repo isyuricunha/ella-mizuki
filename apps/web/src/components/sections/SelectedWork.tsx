@@ -13,23 +13,24 @@ export function SelectedWork() {
   const t = useTranslations()
 
   return (
-    <section className="chapter" id="selected-work">
-      <h2 className="chapter-title">{t('selectedWork.title')}</h2>
-      <p className="lede">{t('selectedWork.lead')}</p>
-
-      <ul className="work-list">
-        {WORKS.map((work) => (
-          <li className="work-row" key={work.key}>
-            <a href={work.href} target="_blank" rel="noopener noreferrer">
-              <span className="work-name">
-                {t(`selectedWork.items.${work.key}.title`)}
-                <Icon name="arrow-up-right" size="sm" />
-              </span>
-              <span className="work-desc">{t(`selectedWork.items.${work.key}.desc`)}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+    <section id="work" data-loom-section="work" className="section" data-align="left">
+      <div className="section-inner">
+        <h2 className="section-title">{t('selectedWork.title')}</h2>
+        <p className="section-lead">{t('selectedWork.lead')}</p>
+        <ul className="work-list">
+          {WORKS.map((work) => (
+            <li className="work-row" key={work.key}>
+              <a href={work.href} target="_blank" rel="noopener noreferrer">
+                <span className="work-name">
+                  {t(`selectedWork.items.${work.key}.title`)}
+                  <Icon name="arrow-up-right" size="sm" />
+                </span>
+                <span className="work-desc">{t(`selectedWork.items.${work.key}.desc`)}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   )
 }

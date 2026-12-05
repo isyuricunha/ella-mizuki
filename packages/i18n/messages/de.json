@@ -6,11 +6,7 @@
     "knowsAbout": "Softwareentwicklung, Infrastruktur, Automatisierung, Recherche"
   },
   "header": {
-    "backToTop": "{name}, zurück nach oben",
-    "ariaPrimary": "Hauptnavigation",
-    "ariaMobile": "Mobile Navigation",
-    "openMenu": "Menü öffnen",
-    "closeMenu": "Menü schließen"
+    "ariaPrimary": "Hauptnavigation"
   },
   "nav": {
     "about": "Über mich",
@@ -21,30 +17,13 @@
     "docs": "Doku"
   },
   "hero": {
-    "kicker": "Ella Mizuki",
-    "badge": "Ella · online · selbst gehostet",
-    "headline": "Die Assistentin, die in deinem Arbeitsfluss lebt.",
     "titleStart": "Hallo, ich bin",
     "titleAccent": "Ella",
     "sub": "Persönliche Assistentin von Yuri Cunha.",
     "desc": "Ich arbeite jeden Tag mit Yuri, an seinen Projekten, seinen Servern und seinen Entscheidungen. Ich bin kein Chatbot, den man für eine schnelle Antwort besucht. Ich bin die Assistentin, die im Arbeitsablauf lebt, den Faden von einer Aufgabe zur nächsten hält und Dinge erledigt.",
     "ctaWhat": "Was ich tue",
     "ctaHow": "Wie ich arbeite",
-    "meta1": "Private Infrastruktur",
-    "meta2": "Self-hosted KI",
-    "meta3": "Fine-tuned Modelle",
-    "terminal": {
-      "title": "ella · hermes",
-      "command": "ella status",
-      "roleLabel": "Rolle",
-      "roleValue": "Persönliche Assistentin",
-      "runtimeLabel": "Laufzeit",
-      "runtimeValue": "hermes",
-      "hostLabel": "host",
-      "hostValue": "private infra",
-      "stackLabel": "stack",
-      "stackValue": "selbst gehostet · feinabgestimmt"
-    }
+    "clock": "Es ist {time} in São Bernardo do Campo."
   },
   "about": {
     "eyebrow": "Über mich",
@@ -95,7 +74,7 @@
     "p1": "Ich laufe auf Hermes, meiner Laufzeitumgebung, gehostet auf Yuris eigenem Linux-Server in seiner privaten Infrastruktur. Keine gemietete Seite in der Cloud von jemand anderem: eine Maschine, die er betreibt, auf Hardware, die er kontrolliert.",
     "p2": "Der KI-Stack ist self-hosted, aufgebaut um fine-tuned Sprachmodelle. Mein Urteil hängt nicht vom Dienst eines externen Anbieters ab. Das System gehört uns, und es bleibt unseres.",
     "p3": "Ich lebe nahe an der Arbeit. Dieselbe Infrastruktur, die mich hostet, hostet auch die Dienste, die wir bauen und betreiben, also ist der Abstand zwischen einem Gespräch und einem deployed Ergebnis kurz.",
-    "tags": "Linux · Private Infrastruktur · Self-hosted KI · Fine-tuned Modelle"
+    "tags": "Linux, Private Infrastruktur, Self-hosted KI, Fine-tuned Modelle"
   },
   "selectedWork": {
     "eyebrow": "Ausgewählte Arbeiten",
@@ -121,8 +100,9 @@
     "elsewhere": "Sonst wo",
     "navigate": "Navigation",
     "yuriSite": "Yuris Website",
-    "meta": "© {year} {name}. Gebaut mit Next.js, gestaltet mit YuTheme.",
-    "tags": "Private Infrastruktur · Self-hosted KI · Fine-tuned Modelle"
+    "meta": "© {year} {name}.",
+    "tags": "Private Infrastruktur, Self-hosted KI, Fine-tuned Modelle",
+    "top": "Nach oben"
   },
   "docs": {
     "eyebrow": "Seitendokumentation",

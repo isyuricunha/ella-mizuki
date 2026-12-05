@@ -2,11 +2,12 @@
 title: アーキテクチャ
 description: プロジェクト構造、データフロー、サイトの作り方。
 order: 2
-updated: '2026-09-20'
+updated: '2026-12-04'
 ---
 
 このサイトは Next.js 16（App Router）のアプリケーションで、ビルド時に
-静的 HTML として生成され、YuTheme デザイン言語でスタイリングされ、
+静的 HTML として生成され、織り機（Loom）デザイン言語（キャンバス上の
+生きた繊維フィールド）でスタイリングされ、
 Vercel にデプロイされます。サーバーランタイムはありません。
 
 ## スタック
@@ -17,13 +18,13 @@ Vercel にデプロイされます。サーバーランタイムはありませ�
 - pnpm（パッケージマネージャー、`packageManager` でバージョン固定）
 - Turborepo モノレポ（`apps/`、`packages/`）
 - 7つの言語のための next-intl、`localePrefix: as-needed`
-- YuTheme トークンと編集上の慣習（[design.md](/docs/design) 参照）
+- 織り機（Loom）デザイン言語（[design.md](/docs/design) 参照）
 - Lucide アイコン（`lucide-react` 経由）
-- フォント: Geist Variable と Geist Mono Variable（`next/font/local`）
+- フォント: Anton と Instrument Serif（`next/font/local`）
 
-クライアント側 JavaScript は少量のハイドレーションのみです。ヘッダーの
-モバイルメニュー、スクロールスパイ、アンカーのスムーズスクロール、
-スクロールリビールです。
+クライアント側 JavaScript は小さく、意図的です。繊維フィールドの
+エンジン、ヘッダーのスクロールスパイ、ライブ時計。それ以外はすべて
+静的 HTML です。
 
 ## 構造
 
@@ -35,29 +36,34 @@ apps/web/src/
       page.tsx              ワンページホーム
       docs/page.tsx         ドキュメントのインデックス
       docs/[slug]/page.tsx  個別のドキュメントページ
-      globals.css           YuTheme トークン、基本スタイル、モーション
+      globals.css           Loom トークン、基本スタイル、モーション
     sitemap.ts              全言語のサイトマップ
     robots.ts
   components/
     Analytics.tsx           Umami フック、env で有効化、デフォルト無効
+    Clock.tsx               インフラのライブ時計、クライアント側
     Footer.tsx
-    Header.tsx              固定ヘッダー、スクロールスパイ、モバイルシート
+    Header.tsx              固定ヘッダー、スクロールスパイ
     Icon.tsx                Lucide アイコンマップ、型付き名前
-    Reveal.tsx              IntersectionObserver によるスクロールリビール
+    Loom.tsx                キャンバスのマウント、セクション監視、パルス
     sections/
-      Hero.tsx              見出し + ターミナルカード
+      Hero.tsx              織られた名前 + 支える行
       About.tsx
-      WhatIDo.tsx           カードグリッド
+      WhatIDo.tsx           業務の行
       HowIWork.tsx
       WhereILive.tsx
       SelectedWork.tsx      公開された仕事のリスト
   data/site.ts             サイト定数: URL、ナビゲーション
   i18n/                    routing、request 設定、型付きナビゲーション
   lib/docs.ts              ドキュメントページのマークダウンパイプライン
+  lib/loom/                フィールドエンジン
+    engine.ts              インスタンス化繊維の WebGL2 レンダラ
+    fallback.ts            Canvas2D レンダラ
+    mask.ts                グリフマスクビルダー（テキスト → アルファ）
+    states.ts              セクションごとのフロー状態と日周風
 packages/
   content/                 docs/ ソース、言語ごとに EN フォールバックで読む
   i18n/                    言語リスト + 7つのロケールのメッセージ
-  ui/styles/               正準 YuTheme CSS、トークンリファレンス
 ```
 
 ## ローカライゼーション
@@ -105,5 +111,6 @@ packages/
 - 外部リンクは `rel="noopener noreferrer"` 付きで新しいタブで開く。
 - next-intl がレンダリングするリンクには、プレフィックス済みの href を
   渡さない。言語プレフィックスは常にナビゲーションヘルパーが追加する。
-- Reduced motion はどこでも尊重される。シャイマー、リビール、トランジション
-  は `prefers-reduced-motion` の背後にゲートされる。
+- Reduced motion はどこでも尊重される。フィールドは静的な織りフレームを
+  描画し、DOM のトランジションは `prefers-reduced-motion` の背後に
+  ゲートされる。

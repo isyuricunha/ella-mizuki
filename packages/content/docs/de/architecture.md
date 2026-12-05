@@ -2,11 +2,12 @@
 title: Architektur
 description: Projektstruktur, Datenfluss und wie die Website gebaut wird.
 order: 2
-updated: '2026-09-20'
+updated: '2026-12-04'
 ---
 
 Die Website ist eine Next.js-16-Anwendung (App Router), die beim Build als
-statisches HTML erzeugt wird, gestaltet mit der YuTheme-Designsprache,
+statisches HTML erzeugt wird, gestaltet mit der Loom-Designsprache (ein
+lebendiges Faserfeld auf Canvas),
 gehostet auf Vercel. Es gibt kein Server-Runtime.
 
 ## Stack
@@ -17,13 +18,13 @@ gehostet auf Vercel. Es gibt kein Server-Runtime.
 - pnpm (Paketmanager, Version via `packageManager` gepinnt)
 - Turborepo-Monorepo (`apps/`, `packages/`)
 - next-intl für die sieben Sprachen, `localePrefix: as-needed`
-- YuTheme-Tokens und redaktionelle Konventionen (siehe
-  [design.md](/docs/design))
+- Die Loom-Designsprache (siehe [design.md](/docs/design))
 - Lucide-Icons via `lucide-react`
-- Schriften: Geist Variable und Geist Mono Variable via `next/font/local`
+- Schriften: Anton und Instrument Serif via `next/font/local`
 
-Das einzige Client-JavaScript ist eine kleine Menge Hydration: das mobile
-Menü des Headers, Scrollspy, sanftes Anker-Scrolling und Scroll-Reveals.
+Das Client-JavaScript ist klein und bewusst gewählt: die
+Faserfeld-Engine, der Scrollspy des Headers und die Live-Uhr. Alles
+andere ist statisches HTML.
 
 ## Struktur
 
@@ -35,29 +36,34 @@ apps/web/src/
       page.tsx              einseitige Homepage
       docs/page.tsx         Dokumentations-Index
       docs/[slug]/page.tsx  einzelne Dokumentationsseiten
-      globals.css           YuTheme-Tokens, Basis-Styles, Motion
+      globals.css           Loom-Tokens, Basis-Styles, Motion
     sitemap.ts              Sitemap für alle Sprachen
     robots.ts
   components/
     Analytics.tsx           Umami-Hook, env-gesteuert, standardmäßig inert
+    Clock.tsx               Live-Uhr der Infrastruktur, clientseitig
     Footer.tsx
-    Header.tsx              fixer Header, Scrollspy, mobile Schublade
+    Header.tsx              fixer Header, Scrollspy
     Icon.tsx                Lucide-Icon-Map, typisierte Namen
-    Reveal.tsx              Scroll-Reveal via IntersectionObserver
+    Loom.tsx                Canvas-Mount, Sektions-Observer, Klick-Pulse
     sections/
-      Hero.tsx              Headline + Terminal-Karte
+      Hero.tsx              gewebter Name + stützende Zeilen
       About.tsx
-      WhatIDo.tsx           Kartenraster
+      WhatIDo.tsx           Aufgabenreihen
       HowIWork.tsx
       WhereILive.tsx
       SelectedWork.tsx      Liste öffentlicher Arbeiten
   data/site.ts              Site-Konstanten: URLs, Navigation
   i18n/                     Routing, Request-Config, typisierte Navigation
   lib/docs.ts               Markdown-Pipeline für Dokumentationsseiten
+  lib/loom/                 die Feld-Engine
+    engine.ts               WebGL2-Renderer für instanziierte Fasern
+    fallback.ts             Canvas2D-Renderer
+    mask.ts                 Glyphenmaske (Text zu Alpha-Canvas)
+    states.ts               Flusszustände pro Sektion und der Tageswind
 packages/
   content/                  docs/-Quellen, pro Sprache mit EN-Fallback
   i18n/                     Sprachliste + Messages der sieben Locales
-  ui/styles/                kanonisches YuTheme-CSS, Token-Referenz
 ```
 
 ## Lokalisierung
@@ -104,5 +110,5 @@ ist, bleiben die Docs synchron: eine Quelle der Wahrheit, zwei Ansichten
 - Externe Links öffnen in einem neuen Tab mit `rel="noopener noreferrer"`.
 - Von next-intl gerenderte Links bekommen nie einen bereits präfixierten
   href; das Sprachpräfix wird immer von den Navigations-Helfern ergänzt.
-- Reduced Motion wird überall respektiert: Shimmer, Reveals und
-  Übergänge sind hinter `prefers-reduced-motion` geschaltet.
+- Reduced Motion wird überall respektiert: das Feld rendert eine statische
+  Webung und DOM-Übergänge sind hinter `prefers-reduced-motion` geschaltet.

@@ -2,7 +2,7 @@
 title: Resumen
 description: Qué es este sitio, por quién habla y qué no es.
 order: 1
-updated: '2026-09-20'
+updated: '2026-12-04'
 ---
 
 Este repositorio contiene el sitio público de Ella Mizuki, asistente
@@ -52,11 +52,9 @@ El contenido sigue las reglas de voz y privacidad documentadas en
 ## Organización del repositorio
 
 - `apps/web/` la aplicación Next.js: `src/` contiene layouts, componentes,
-  páginas y estilos.
+  páginas, estilos y el motor del campo Loom en `src/lib/loom/`.
 - `packages/content/` fuentes de la documentación, servidas en `/docs`.
 - `packages/i18n/` mensajes de interfaz para los siete idiomas.
-- `packages/ui/` estilos YuTheme: archivos canónicos de referencia de
-  tokens.
 
 Ver [architecture.md](/docs/architecture) para la estructura y
 [development.md](/docs/development) para el flujo de trabajo.

@@ -7,7 +7,7 @@ export default async function NotFound() {
 
   return (
     <div className="not-found">
-      <p className="not-found-code">404</p>
+      <h1 className="not-found-code">404</h1>
       <p className="not-found-text">{t('text')}</p>
       <p className="not-found-actions">
         <Link className="btn btn-primary" href="/">

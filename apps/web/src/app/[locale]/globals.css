@@ -604,12 +604,15 @@ main {
 }
 
 .doc-list {
-  margin-top: 3.5rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 var(--gutter) clamp(4rem, 8vw, 7rem);
   display: grid;
 }
 
 .doc-row {
   padding-block: 1.7rem;
+  border-top: 1px solid var(--seam);
 }
 
 .doc-slug {
@@ -658,6 +661,7 @@ main {
 }
 
 .doc-back {
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -683,6 +687,7 @@ main {
 }
 
 .doc-body {
+  overflow-wrap: anywhere;
   margin-top: 2.8rem;
   font-size: 1.02rem;
   line-height: 1.8;

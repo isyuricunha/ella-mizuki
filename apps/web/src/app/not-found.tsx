@@ -5,11 +5,7 @@ import { useEffect, useSyncExternalStore } from 'react'
 
 import { resolveNotFoundCopy } from '@/lib/not-found-copy'
 
-const EN_COPY = {
-  lang: 'en',
-  text: 'This page wandered off. It is not here, but I am.',
-  cta: 'Back to home',
-}
+const SERVER_SNAPSHOT = resolveNotFoundCopy('/', 'en')
 
 const noopSubscribe = () => () => {}
 
@@ -22,7 +18,7 @@ function useDetected() {
   const { copy, homeHref } = useSyncExternalStore(
     noopSubscribe,
     () => resolveNotFoundCopy(window.location.pathname, navigator.language),
-    () => ({ copy: EN_COPY, homeHref: '/' }),
+    () => SERVER_SNAPSHOT,
   )
 
   useEffect(() => {
@@ -42,8 +38,8 @@ export default function RootNotFound() {
         * { box-sizing: border-box; }
         html, body { margin: 0; padding: 0; }
         body {
-          background: #17191c;
-          color: #e8e4dc;
+          background: #0b0907;
+          color: #ede4d8;
           font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
           min-height: 100dvh;
           display: flex;
@@ -56,22 +52,22 @@ export default function RootNotFound() {
           font-size: clamp(5rem, 18vw, 11rem);
           line-height: 1;
           letter-spacing: 0.04em;
-          color: #46c2b3;
+          color: #e89a63;
           margin: 0;
         }
         .nf-text {
           font-size: clamp(1.05rem, 2.6vw, 1.35rem);
           line-height: 1.6;
-          color: #e8e4dc;
+          color: #ede4d8;
           margin: 1.5rem 0 2.25rem;
         }
         .nf-cta {
           display: inline-block;
           padding: 0.7rem 1.4rem;
-          border: 1px solid #46c2b3;
+          border: 1px solid #e89a63;
           border-radius: 8px;
-          color: #0f1113;
-          background: #46c2b3;
+          color: #0b0907;
+          background: #e89a63;
           font-weight: 600;
           font-size: 0.95rem;
           text-decoration: none;
@@ -79,10 +75,10 @@ export default function RootNotFound() {
         }
         .nf-cta:hover {
           background: transparent;
-          color: #46c2b3;
+          color: #e89a63;
         }
         .nf-cta:focus-visible {
-          outline: 2px solid #46c2b3;
+          outline: 2px solid #e89a63;
           outline-offset: 3px;
         }
       `}</style>

@@ -3,7 +3,8 @@
 import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
 
-import { Link } from '@/i18n/navigation'
+import { Link, usePathname } from '@/i18n/navigation'
+import { observeReadingSection } from '@/lib/reading-section'
 import { SITE } from '@/data/site'
 
 const SECTIONS = [
@@ -21,21 +22,15 @@ const SECTIONS = [
 export function Header() {
   const t = useTranslations('nav')
   const h = useTranslations('header')
+  const pathname = usePathname()
+  const isHome = pathname === '/'
+  const isDocs = pathname === '/docs' || pathname.startsWith('/docs/')
   const [active, setActive] = useState('')
 
   useEffect(() => {
-    const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-loom-section]'))
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.getAttribute('data-loom-section') ?? '')
-        }
-      },
-      { rootMargin: '-40% 0px -40% 0px' },
-    )
-    sections.forEach((section) => observer.observe(section))
-    return () => observer.disconnect()
-  }, [])
+    if (!isHome) return
+    return observeReadingSection((section) => setActive(section.id))
+  }, [isHome])
 
   return (
     <header className="site-header">
@@ -46,14 +41,18 @@ export function Header() {
         {SECTIONS.map((section) => (
           <Link
             key={section.id}
-            className={`nav-link${active === section.id ? ' active' : ''}`}
-            aria-current={active === section.id ? 'true' : undefined}
+            className={`nav-link${isHome && active === section.id ? ' active' : ''}`}
+            aria-current={isHome && active === section.id ? 'location' : undefined}
             href={`/#${section.id}`}
           >
             {t(section.key)}
           </Link>
         ))}
-        <Link className={`nav-link${active === 'docs' ? ' active' : ''}`} href="/docs">
+        <Link
+          className={`nav-link${isDocs ? ' active' : ''}`}
+          aria-current={isDocs ? (pathname === '/docs' ? 'page' : 'location') : undefined}
+          href="/docs"
+        >
           {t('docs')}
         </Link>
       </nav>

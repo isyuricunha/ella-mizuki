@@ -2,6 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react'
 
+import { useSelectedLayoutSegment } from 'next/navigation'
+
+import { observeReadingSection } from '@/lib/reading-section'
 import { createLoom, type LoomHandle } from '@/lib/loom'
 
 /**
@@ -14,6 +17,8 @@ import { createLoom, type LoomHandle } from '@/lib/loom'
  * remounted and the engine restarts on the Canvas2D path once.
  */
 export function Loom({ maskText }: { maskText: string }) {
+  // Layouts persist during client navigation, but their section elements do not.
+  const isHome = useSelectedLayoutSegment() === null
   const [generation, setGeneration] = useState(0)
   const forceCpuRef = useRef(false)
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
@@ -35,7 +40,7 @@ export function Loom({ maskText }: { maskText: string }) {
       weaveElement: () => document.querySelector<HTMLElement>('[data-loom-weave]'),
       maskText,
       maskFontFamily: fontFamily(),
-      initialSection: 'hero',
+      initialSection: document.querySelector('[data-loom-weave]') ? 'hero' : 'rest',
       kind: forceCpuRef.current ? 'canvas2d' : undefined,
       onContextLost: () => {
         if (cancelled) return
@@ -54,19 +59,11 @@ export function Loom({ maskText }: { maskText: string }) {
       handle = result
       document.documentElement.classList.add('loom-live')
 
-      const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-loom-section]'))
-      const observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              handle?.setSection(entry.target.getAttribute('data-loom-section') ?? '')
-            }
-          }
-        },
-        { rootMargin: '-40% 0px -40% 0px' },
+      cleanups.push(
+        observeReadingSection((section) => {
+          handle?.setSection(section.dataset.loomSection ?? '')
+        }),
       )
-      sections.forEach((section) => observer.observe(section))
-      cleanups.push(() => observer.disconnect())
 
       const onClick = (event: MouseEvent) => {
         const target = event.target as HTMLElement | null
@@ -84,7 +81,7 @@ export function Loom({ maskText }: { maskText: string }) {
       handle = null
       document.documentElement.classList.remove('loom-live', 'loom-off')
     }
-  }, [maskText, generation])
+  }, [maskText, generation, isHome])
 
   return (
     <>

@@ -3,11 +3,7 @@ import { useTranslations } from 'next-intl'
 import { Clock } from '@/components/Clock'
 import { Link } from '@/i18n/navigation'
 
-/**
- * Hero: the kicker, the woven name, and quiet supporting lines. The name is
- * the loom's signature moment: the field weaves it out of living fibers, so
- * the DOM span goes transparent while the canvas paints it.
- */
+/** The readable wordmark also anchors the decorative thread field. */
 export function Hero() {
   const t = useTranslations('hero')
 

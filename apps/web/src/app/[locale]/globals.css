@@ -127,11 +127,12 @@ a {
   pointer-events: none;
 }
 
-/* While the field is live the canvas paints the name; the DOM copy stays
-   in place for selection, screen readers and crawlers. */
-html.loom-live .hero-name {
-  color: transparent;
-  transition: color 0.4s ease;
+/* The threads accent the wordmark; a reduced strand budget or context loss
+   must never make the assistant's name unreadable. */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html.loom-live .hero-name {
+    color: color-mix(in srgb, var(--bone) 88%, transparent);
+  }
 }
 
 main {
@@ -279,6 +280,8 @@ main {
 
 .hero-name {
   display: block;
+  width: fit-content;
+  max-width: 100%;
   font-family: var(--font-display);
   font-size: clamp(4.6rem, 19vw, 17rem);
   letter-spacing: 0.015em;

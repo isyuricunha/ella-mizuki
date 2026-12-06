@@ -167,12 +167,14 @@ class LoomController implements LoomHandle {
   private onReducedMotion = (): void => {
     if (this.reducedMotion.matches) {
       this.staticMode = true
+      this.maskStale = true
       this.stop()
       this.measure()
       this.rebuildMaskIfStale()
       this.renderFrame()
     } else {
       this.staticMode = false
+      this.maskStale = true
       this.start()
     }
   }
@@ -292,7 +294,7 @@ class LoomController implements LoomHandle {
   private rebuildMaskIfStale(): void {
     if (!this.maskStale) return
     this.maskStale = false
-    const element = this.options.weaveElement()
+    const element = this.staticMode ? null : this.options.weaveElement()
     const rect = element?.getBoundingClientRect()
     if (!element || !rect || rect.width < 8 || rect.height < 8) {
       this.mask = null
@@ -341,7 +343,7 @@ class LoomController implements LoomHandle {
   }
 
   private start(): void {
-    if (this.running || this.disposed || this.staticMode) return
+    if (this.running || this.disposed || this.staticMode || document.hidden) return
     this.running = true
     this.lastFrame = performance.now()
     this.frameSamples.length = 0
@@ -369,11 +371,9 @@ class LoomController implements LoomHandle {
     this.frameSamples.length = 0
     if (average > 0.022) {
       this.renderer.scaleStrands(0.5)
-      const element = this.options.weaveElement()
       if (this.mask) {
         this.renderer.biasSeeds(this.mask)
       }
-      void element
     }
   }
 
@@ -394,7 +394,7 @@ class LoomController implements LoomHandle {
     }
     const state = this.currentState()
     const weave = this.currentWeave()
-    const element = this.options.weaveElement()
+    const element = this.staticMode ? null : this.options.weaveElement()
     const rect = element?.getBoundingClientRect()
     const maskRect =
       this.mask && rect && rect.width > 8 && rect.height > 8

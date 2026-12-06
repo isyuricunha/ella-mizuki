@@ -58,6 +58,10 @@ pnpm format:check # prettier
 npx knip        # unused files, exports and dependencies
 ```
 
+For cross-origin development only, set `ELLA_DEV_HOSTNAME` to your exact
+development hostname or IPv4 address. Do not include a scheme, port, or
+wildcard. Same-origin local development needs no setting.
+
 ### Browser checks
 
 After `pnpm build`, run `pnpm exec playwright install firefox` once, then

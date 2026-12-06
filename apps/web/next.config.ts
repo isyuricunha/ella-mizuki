@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next'
 import createNextIntlPlugin from 'next-intl/plugin'
 
+import { developmentHosts } from './src/lib/dev-host'
 import { analyticsCspOrigins } from './src/lib/analytics'
 
 const nextConfig: NextConfig = {
@@ -8,9 +9,7 @@ const nextConfig: NextConfig = {
   // generated agent rule files are noise in a two-maintainer repo
   agentRules: false,
   serverExternalPackages: ['@ellamizuki/content'],
-  // Local E2E: the Ella browser (cloud-lab) reaches this dev server over
-  // Tailscale. Next blocks cross-origin HMR by default, so allow the host.
-  allowedDevOrigins: ['100.78.106.99'],
+  allowedDevOrigins: developmentHosts(process.env.ELLA_DEV_HOSTNAME),
   async headers() {
     // The analytics host origin is derived from the same env var that loads
     // the script, so enabling analytics never conflicts with this CSP.

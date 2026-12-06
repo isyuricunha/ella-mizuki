@@ -256,11 +256,31 @@ main {
 
 .hero {
   position: relative;
+  isolation: isolate;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   padding: 7rem var(--gutter) 5.5rem;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(95deg, rgba(11, 9, 7, 0.78), transparent 78%);
+}
+
+body:has(.doc-list, .doc-article) .loom-canvas {
+  opacity: 0.3;
+}
+
+@media (max-width: 48rem) {
+  .hero::before {
+    background: linear-gradient(90deg, rgba(11, 9, 7, 0.78), rgba(11, 9, 7, 0.36));
+  }
 }
 
 .hero-heading {
@@ -907,22 +927,102 @@ main {
   top: 0;
 }
 
-/* ---------- Responsive ---------- */
+/* A compact disclosure keeps all section names accessible at narrow widths,
+   including the longer translations and layouts at 200% zoom. */
+.mobile-nav {
+  display: none;
+}
 
-@media (max-width: 760px) {
+.language-links {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--seam);
+  padding-top: 1.5rem;
+}
+
+.language-label {
+  color: var(--smoke);
+  font-style: italic;
+}
+.language-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.2rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.language-links :is(a, [aria-current]) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.language-links a {
+  color: var(--mist);
+}
+.language-links :is(a:hover, a:focus-visible, [aria-current]) {
+  color: var(--ember);
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+
+@media (max-width: 64rem) {
   .site-header {
     align-items: center;
-    flex-wrap: wrap;
-    gap: 0.6rem 1.4rem;
-    padding-block: 0.9rem;
+    padding-block: 0.5rem;
   }
-
-  .site-nav {
-    width: 100%;
-    gap: 1.3rem;
-    padding-bottom: 0.3rem;
+  .desktop-nav {
+    display: none;
   }
+  .wordmark,
+  .mobile-nav summary {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .mobile-nav {
+    display: block;
+    position: relative;
+  }
+  .mobile-nav summary {
+    cursor: pointer;
+    gap: 0.65rem;
+    color: var(--bone);
+    list-style: none;
+  }
+  .mobile-nav summary::-webkit-details-marker {
+    display: none;
+  }
+  .mobile-nav summary::after {
+    content: '+';
+    font-family: var(--font-code);
+    color: var(--ember);
+  }
+  .mobile-nav[open] summary::after {
+    content: '−';
+  }
+  .mobile-nav .site-nav {
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    right: 0;
+    display: grid;
+    gap: 0;
+    width: max-content;
+    max-width: calc(100vw - 2 * var(--gutter));
+    max-height: calc(100svh - 5rem);
+    overflow: auto;
+    padding: 0.35rem 1.2rem;
+    border: 1px solid var(--seam);
+    background: var(--ash);
+  }
+  .mobile-nav .nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    white-space: normal;
+  }
+}
 
+@media (max-width: 760px) {
   .hero {
     padding-top: 8rem;
   }

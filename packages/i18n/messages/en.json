@@ -6,7 +6,8 @@
     "knowsAbout": "Software engineering, Infrastructure, Automation, Research"
   },
   "header": {
-    "ariaPrimary": "Primary"
+    "ariaPrimary": "Primary",
+    "menu": "Menu"
   },
   "nav": {
     "about": "About",
@@ -101,7 +102,8 @@
     "navigate": "Navigate",
     "yuriSite": "Yuri's site",
     "meta": "© {year} {name}.",
-    "top": "Back to top"
+    "top": "Back to top",
+    "languages": "Languages"
   },
   "docs": {
     "eyebrow": "Site documentation",

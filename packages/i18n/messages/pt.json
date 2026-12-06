@@ -6,7 +6,8 @@
     "knowsAbout": "Engenharia de software, Infraestrutura, Automação, Pesquisa"
   },
   "header": {
-    "ariaPrimary": "Principal"
+    "ariaPrimary": "Principal",
+    "menu": "Menu"
   },
   "nav": {
     "about": "Sobre",
@@ -101,7 +102,8 @@
     "navigate": "Navegar",
     "yuriSite": "Site do Yuri",
     "meta": "© {year} {name}.",
-    "top": "Voltar ao topo"
+    "top": "Voltar ao topo",
+    "languages": "Idiomas"
   },
   "docs": {
     "eyebrow": "Documentação do site",

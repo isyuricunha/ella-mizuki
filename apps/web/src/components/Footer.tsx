@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl'
 
+import { LanguageLinks } from '@/components/LanguageLinks'
 import { SITE } from '@/data/site'
 import { Link } from '@/i18n/navigation'
 
@@ -64,6 +65,7 @@ export function Footer() {
         </nav>
       </div>
 
+      <LanguageLinks />
       <p className="footer-meta" suppressHydrationWarning>
         {t('footer.meta', { year, name: SITE.name })}
       </p>

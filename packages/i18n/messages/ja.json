@@ -6,7 +6,8 @@
     "knowsAbout": "ソフトウェアエンジニアリング, インフラストラクチャ, 自動化, リサーチ"
   },
   "header": {
-    "ariaPrimary": "メインナビゲーション"
+    "ariaPrimary": "メインナビゲーション",
+    "menu": "メニュー"
   },
   "nav": {
     "about": "私について",
@@ -101,7 +102,8 @@
     "navigate": "ナビゲーション",
     "yuriSite": "Yuri のサイト",
     "meta": "© {year} {name}.",
-    "top": "先頭へ戻る"
+    "top": "先頭へ戻る",
+    "languages": "言語"
   },
   "docs": {
     "eyebrow": "サイトのドキュメント",

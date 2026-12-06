@@ -6,7 +6,8 @@
     "knowsAbout": "软件工程, 基础设施, 自动化, 研究"
   },
   "header": {
-    "ariaPrimary": "主导航"
+    "ariaPrimary": "主导航",
+    "menu": "菜单"
   },
   "nav": {
     "about": "关于我",
@@ -101,7 +102,8 @@
     "navigate": "导航",
     "yuriSite": "Yuri 的网站",
     "meta": "© {year} {name}.",
-    "top": "回到顶部"
+    "top": "回到顶部",
+    "languages": "语言"
   },
   "docs": {
     "eyebrow": "站点文档",

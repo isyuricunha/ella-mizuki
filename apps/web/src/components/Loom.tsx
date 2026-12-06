@@ -40,7 +40,8 @@ export function Loom({ maskText }: { maskText: string }) {
       weaveElement: () => document.querySelector<HTMLElement>('[data-loom-weave]'),
       maskText,
       maskFontFamily: fontFamily(),
-      initialSection: document.querySelector('[data-loom-weave]') ? 'hero' : 'rest',
+      initialSection: isHome ? 'hero' : 'rest',
+      readingMode: !isHome,
       kind: forceCpuRef.current ? 'canvas2d' : undefined,
       onContextLost: () => {
         if (cancelled) return

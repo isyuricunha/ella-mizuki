@@ -18,6 +18,8 @@ export interface LoomOptions {
   maskFontFamily: string
   initialSection: string
   timeZone?: string
+  /** Reading pages keep the decorative field still. */
+  readingMode?: boolean
   /** force a renderer kind; the component uses this after a GPU context loss */
   kind?: 'webgl' | 'canvas2d'
   /** called when the WebGL context is lost so the host can swap to 2D */
@@ -165,7 +167,7 @@ class LoomController implements LoomHandle {
   }
 
   private onReducedMotion = (): void => {
-    if (this.reducedMotion.matches) {
+    if (this.options.readingMode || this.reducedMotion.matches) {
       this.staticMode = true
       this.maskStale = true
       this.stop()
@@ -216,7 +218,7 @@ class LoomController implements LoomHandle {
     this.toState = this.fromState
 
     this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    if (this.reducedMotion.matches) this.staticMode = true
+    if (this.options.readingMode || this.reducedMotion.matches) this.staticMode = true
 
     this.reducedMotion.addEventListener('change', this.onReducedMotion)
     document.addEventListener('visibilitychange', this.onVisibility)

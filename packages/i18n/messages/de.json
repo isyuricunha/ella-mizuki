@@ -6,7 +6,8 @@
     "knowsAbout": "Softwareentwicklung, Infrastruktur, Automatisierung, Recherche"
   },
   "header": {
-    "ariaPrimary": "Hauptnavigation"
+    "ariaPrimary": "Hauptnavigation",
+    "menu": "Menü"
   },
   "nav": {
     "about": "Über mich",
@@ -101,7 +102,8 @@
     "navigate": "Navigation",
     "yuriSite": "Yuris Website",
     "meta": "© {year} {name}.",
-    "top": "Nach oben"
+    "top": "Nach oben",
+    "languages": "Sprachen"
   },
   "docs": {
     "eyebrow": "Seitendokumentation",

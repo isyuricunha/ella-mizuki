@@ -242,19 +242,28 @@ class LoomController implements LoomHandle {
     }
 
     if (options.kind !== 'canvas2d') {
-      const gpu = LoomGpu.create(options.canvas)
-      if (gpu) {
-        const controller = new LoomController(options, new GpuAdapter(gpu), 'webgl')
-        controller.begin()
-        return controller
+      let controller: LoomController | undefined
+      try {
+        const gpu = LoomGpu.create(options.canvas)
+        if (gpu) {
+          controller = new LoomController(options, new GpuAdapter(gpu), 'webgl')
+          controller.begin()
+          return controller
+        }
+      } catch {
+        controller?.destroy()
+        options.onContextLost?.()
+        return null
       }
     }
+    let controller: LoomController | undefined
     try {
       const cpu = new LoomCpu(options.canvas)
-      const controller = new LoomController(options, new CpuAdapter(cpu), 'canvas2d')
+      controller = new LoomController(options, new CpuAdapter(cpu), 'canvas2d')
       controller.begin()
       return controller
     } catch {
+      controller?.destroy()
       return null
     }
   }

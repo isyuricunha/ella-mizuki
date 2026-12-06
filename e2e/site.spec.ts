@@ -106,3 +106,31 @@ for (const locale of ['en', 'pt', 'es', 'fr', 'de', 'ja', 'zh-CN']) {
     expect(overflow).toEqual([])
   })
 }
+
+test('a failed WebGL context retries 2D on a fresh canvas without hiding the name', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext
+    const originalCanvases = new WeakSet<HTMLCanvasElement>()
+    HTMLCanvasElement.prototype.getContext = function (
+      this: HTMLCanvasElement,
+      ...args: Parameters<typeof original>
+    ) {
+      if (this.matches('.loom-canvas')) {
+        if (args[0] === 'webgl2') {
+          originalCanvases.add(this)
+          throw new DOMException('Context initialization failed', 'InvalidStateError')
+        }
+        if (originalCanvases.has(this)) throw new Error('2D retried on a WebGL-owned canvas')
+      }
+      return Reflect.apply(original, this, args)
+    } as typeof original
+  })
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto('/')
+  await expect(page.locator('html')).toHaveClass(/loom-live/)
+  await expect(page.locator('.hero-name')).toBeVisible()
+  expect(errors).toEqual([])
+})

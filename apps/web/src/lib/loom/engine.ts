@@ -299,11 +299,9 @@ export class LoomGpu {
       preserveDrawingBuffer: true,
     })
     if (!gl) return null
-    try {
-      return new LoomGpu(canvas, gl)
-    } catch {
-      return null
-    }
+    // Once a canvas owns a WebGL context, browsers prohibit opening 2D on
+    // that same element. Let the host remount if shader initialization fails.
+    return new LoomGpu(canvas, gl)
   }
 
   private build(vertSrc: string, fragSrc: string): WebGLProgram {

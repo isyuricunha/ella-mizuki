@@ -86,7 +86,7 @@ same variables, so enabling analytics never conflicts with it.
 
 ## SEO and accessibility
 
-- Open Graph and Twitter card metadata with `og.png`
+- Open Graph and Twitter card metadata with the dedicated 1200 × 630 Loom artwork in `og.png`. To regenerate it with the bundled typefaces, install Firefox as above and run `pnpm render:social-card`.
 - JSON-LD `Person` + `WebSite` schema per locale
 - Canonical URLs and hreflang alternates per locale
 - `sitemap.xml` (all locales) and `robots.txt`

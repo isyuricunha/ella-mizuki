@@ -14,7 +14,8 @@
     "test": "turbo test",
     "format:check": "prettier --check .",
     "format:write": "prettier --write .",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "render:social-card": "node scripts/render-social-card.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { localeHref, ogLocale, pageOpenGraph } from '@/lib/metadata'
+import { localeHref, ogLocale, pageSocialMetadata } from '@/lib/metadata'
 
 describe('open graph metadata helpers', () => {
   it('maps routing locales to the language_TERRITORY og:locale format', () => {
@@ -16,12 +16,24 @@ describe('open graph metadata helpers', () => {
     expect(ogLocale('xx')).toBe('en_US')
   })
 
-  it('builds page-level og:url per path, not the home URL', () => {
-    expect(pageOpenGraph('pt', '/docs/overview').url).toBe(
-      'https://ella.yuricunha.com/pt/docs/overview',
+  it('keeps a complete localized image card for every docs URL', () => {
+    const path = '/docs/overview'
+    const social = pageSocialMetadata(
+      'pt',
+      path,
+      'Visão geral',
+      'Sobre este site',
+      'Cartão da Ella',
     )
-    expect(pageOpenGraph('en', '/docs').url).toBe('https://ella.yuricunha.com/docs')
-    expect(pageOpenGraph('de').url).toBe('https://ella.yuricunha.com/de')
+    expect(social.openGraph).toMatchObject({
+      url: localeHref('pt', path),
+      locale: 'pt_BR',
+      title: 'Visão geral',
+      description: 'Sobre este site',
+      images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Cartão da Ella' }],
+    })
+    expect(social.twitter.images).toEqual(social.openGraph.images)
+    expect(social.twitter.title).toBe(social.openGraph.title)
   })
 
   it('keeps localeHref canonical rules stable', () => {

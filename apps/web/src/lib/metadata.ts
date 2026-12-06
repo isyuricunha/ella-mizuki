@@ -37,7 +37,25 @@ export function ogLocale(locale: string): string {
   return mapped ?? OG_LOCALES[routing.defaultLocale]
 }
 
-/** Page-level og:url override so doc pages do not inherit the layout's home URL. */
-export function pageOpenGraph(locale: string, path = '') {
-  return { url: localeHref(locale, path) }
+/** Nested metadata objects are replaced by Next, never merged with the layout. */
+export function pageSocialMetadata(
+  locale: string,
+  path: string,
+  title: string,
+  description: string,
+  imageAlt: string,
+) {
+  const image = { url: '/og.png', width: 1200, height: 630, alt: imageAlt }
+  return {
+    openGraph: {
+      type: 'website' as const,
+      siteName: SITE.name,
+      title,
+      description,
+      url: localeHref(locale, path),
+      locale: ogLocale(locale),
+      images: [image],
+    },
+    twitter: { card: 'summary_large_image' as const, title, description, images: [image] },
+  }
 }

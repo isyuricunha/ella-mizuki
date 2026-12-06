@@ -6,7 +6,7 @@ import { Icon } from '@/components/Icon'
 import { Link } from '@/i18n/navigation'
 import { isLocale } from '@ellamizuki/i18n'
 import { listDocsFor } from '@/lib/docs'
-import { pageAlternates, pageOpenGraph } from '@/lib/metadata'
+import { pageAlternates, pageSocialMetadata } from '@/lib/metadata'
 
 export async function generateMetadata({
   params,
@@ -16,11 +16,18 @@ export async function generateMetadata({
   const { locale } = await params
   if (!isLocale(locale)) return {}
   const t = await getTranslations({ locale, namespace: 'docs' })
+  const meta = await getTranslations({ locale, namespace: 'meta' })
   return {
     title: t('pageTitle'),
     description: t('pageDescription'),
     alternates: pageAlternates(locale, '/docs'),
-    openGraph: pageOpenGraph(locale, '/docs'),
+    ...pageSocialMetadata(
+      locale,
+      '/docs',
+      t('pageTitle'),
+      t('pageDescription'),
+      meta('ogImageAlt'),
+    ),
   }
 }
 

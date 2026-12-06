@@ -7,7 +7,7 @@ import { Link } from '@/i18n/navigation'
 import { isLocale, locales } from '@ellamizuki/i18n'
 import { DOC_SLUGS } from '@ellamizuki/content'
 import { getDocHtml, listDocsFor } from '@/lib/docs'
-import { pageAlternates, pageOpenGraph } from '@/lib/metadata'
+import { pageAlternates, pageSocialMetadata } from '@/lib/metadata'
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>
@@ -22,11 +22,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isLocale(locale)) return {}
   const doc = await getDocHtml(locale, slug)
   if (!doc) return {}
+  const meta = await getTranslations({ locale, namespace: 'meta' })
   return {
     title: doc.doc.title,
     description: doc.doc.description,
     alternates: pageAlternates(locale, `/docs/${slug}`),
-    openGraph: pageOpenGraph(locale, `/docs/${slug}`),
+    ...pageSocialMetadata(
+      locale,
+      `/docs/${slug}`,
+      doc.doc.title,
+      doc.doc.description,
+      meta('ogImageAlt'),
+    ),
   }
 }
 

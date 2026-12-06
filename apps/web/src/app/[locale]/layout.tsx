@@ -11,7 +11,7 @@ import { Loom } from '@/components/Loom'
 import { SITE } from '@/data/site'
 import { isLocale } from '@ellamizuki/i18n'
 import { routing } from '@/i18n/routing'
-import { localeHref, ogLocale } from '@/lib/metadata'
+import { pageSocialMetadata } from '@/lib/metadata'
 
 import './globals.css'
 
@@ -63,21 +63,7 @@ export async function generateMetadata({
       'max-snippet': -1,
       'max-video-preview': -1,
     },
-    openGraph: {
-      type: 'website',
-      siteName: SITE.name,
-      title: SITE.name,
-      description: t('description'),
-      url: localeHref(locale),
-      images: [{ url: '/og.png', width: 1200, height: 630, alt: t('ogImageAlt') }],
-      locale: ogLocale(locale),
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: SITE.name,
-      description: t('description'),
-      images: ['/og.png'],
-    },
+    ...pageSocialMetadata(locale, '', SITE.name, t('description'), t('ogImageAlt')),
   }
 }
 

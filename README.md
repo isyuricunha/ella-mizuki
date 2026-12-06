@@ -58,6 +58,15 @@ pnpm format:check # prettier
 npx knip        # unused files, exports and dependencies
 ```
 
+### Browser checks
+
+After `pnpm build`, run `pnpm exec playwright install firefox` once, then
+`pnpm test:browser`. Firefox checks the built pages, responsive navigation,
+locale links, reading layout, and image decoding without opening a local
+server. This mode checks prerendered content, not HTTP middleware. To run
+the same suite against an already running preview or production deployment,
+set `E2E_BASE_URL` to its origin.
+
 ## Analytics (Umami)
 
 Analytics are inert by default. To enable, set both at build time:

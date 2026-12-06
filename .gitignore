@@ -36,3 +36,7 @@ pnpm-debug.log*
 *.tsbuildinfo
 .vercel
 .env*
+
+# Browser test artifacts
+/test-results/
+/playwright-report/
